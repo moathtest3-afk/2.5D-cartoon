@@ -190,7 +190,10 @@ if STILLS:
     for t in STILLS: Image.fromarray(frame(int(t * FPS))).save(f"{D}/cs_{t:.2f}.jpg", quality=88)
     sys.exit()
 out = f"{D}/video.mp4"
+# loudness: the voice alone has a high crest factor, so loudnorm alone stopped ~1 LU short (true-peak bound).
+# gentle compression + peak limiter first, then loudnorm → about -14 LUFS, -1 dBTP
+LN = 'acompressor=threshold=0.08:ratio=3:attack=6:release=100:makeup=2,alimiter=limit=0.6:attack=3:release=40:level=0,loudnorm=I=-14:TP=-1.0:LRA=11'
 p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-i', f'{D}/work/mix.wav', '-c:v', 'libx264', '-preset', 'medium', '-crf', '21', '-maxrate', '9M', '-bufsize', '18M', '-pix_fmt', 'yuv420p',
-                      '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11', '-ar', '48000', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', CFG['out']], stdin=subprocess.PIPE)
+                      '-af', LN, '-ar', '48000', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', CFG['out']], stdin=subprocess.PIPE)
 for fi in range(NF): p.stdin.write(frame(fi).tobytes())
 p.stdin.close(); p.wait(); print('OUT', CFG['out'], DUR)
