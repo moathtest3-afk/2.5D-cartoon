@@ -1,0 +1,12 @@
+#!/bin/bash
+# مشروع فيديو جديد من مثال موجود.
+# الاستعمال: bash x/new_project.sh <اسم> [المثال=offer]
+set -e
+D="$(cd "$(dirname "$0")/.." && pwd)"; n="$1"; from="${2:-offer}"
+[ -n "$n" ] || { echo "اكتب اسم المشروع"; exit 1; }
+[ -e "$D/$n/web/story.js" ] && { echo "المشروع موجود: $D/$n"; exit 1; }
+mkdir -p "$D/$n/web" "$D/$n/work"
+cp "$D/$from/web/story.js" "$D/$n/web/story.js"
+[ -f "$D/$from/spec.json" ] && cp "$D/$from/spec.json" "$D/$n/spec.json"
+bash "$D/x/link.sh" "$n"
+echo "جاهز: $D/$n — عدّل spec.json ثم web/story.js"

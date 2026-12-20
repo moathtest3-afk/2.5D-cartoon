@@ -1,0 +1,28 @@
+node_modules/
+__pycache__/
+# نواتج الرندر والصوت
+fr/
+fr*/
+seg*/
+st/
+t[0-9]*/
+work/*.wav
+work/l.txt
+*.log
+*.mp4
+cs_*.jpg
+# روابط المحرّك داخل المشاريع (ينشئها x/link.sh)
+/*/web/fonts
+/*/web/lib
+/khor/web/index.html
+/nego/web/index.html
+/rail/web/index.html
+/offer/web/index.html
+/*/web/main.js
+/*/web/motion.js
+/*/web/paint.js
+/*/web/sets.js
+/*/web/sk.js
+/*/web/toon.js
+!/x/web/**
+!/fig/web/main.js

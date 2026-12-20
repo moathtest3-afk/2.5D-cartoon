@@ -1,0 +1,9 @@
+#!/bin/bash
+# يربط ملفات المحرّك المشتركة داخل web/ مال المشروع.
+# الاستعمال: bash x/link.sh <مشروع>
+set -e
+D="$(cd "$(dirname "$0")/.." && pwd)"; p="$1"
+[ -n "$p" ] || { echo "اكتب اسم المشروع"; exit 1; }
+mkdir -p "$D/$p/web"; cd "$D/$p/web"
+if [ "$p" = fig ]; then L="lib fonts"; else L="fonts index.html lib main.js motion.js paint.js sets.js sk.js toon.js"; fi
+for f in $L; do ln -sfn "../../x/web/$f" "$f"; done
