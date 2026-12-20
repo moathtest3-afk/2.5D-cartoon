@@ -134,6 +134,7 @@ const sign = (lines, w, h, parent, x, y, z, o = {}) => {
 const E = { THREE, scene, world, add, box, tbox, toon, texM, M, P, col, textTex, sign, grad, T, cfg: STORY.CFG || {}, use: STORY.USE || null };
 const SETS = buildSets(E);
 if (E.use && E.use.includes('street')) SETS.street = await (await import('./street.js')).buildStreet(E); // loaded only when a story asks for it
+if (E.use && E.use.some((u) => ['cabin', 'terminal', 'flight'].includes(u))) Object.assign(SETS, await (await import('./air.js')).buildAir(E)); // المطار والطيارة
 for (const k in SETS) world.add(SETS[k].g);
 // ---------- cards ----------
 const CW = 1200, CH = 2000, CM = 2.25; // canvas px, card height in metres (design 600x1000 -> 2.25 m)

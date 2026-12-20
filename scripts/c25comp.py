@@ -86,7 +86,8 @@ def seg_at(t):
         if s['t0'] <= t < s['t1']: return s
     return SEGS[-1]
 def draw_speaker(c, t, fi):
-    s = seg_at(t); lt = t - s['t0']; sc = 0.6 + 0.4 * back(lt / 0.3); a = ease(lt / 0.15)
+    if t < SPK_FROM: return
+    s = seg_at(t); lt = t - max(s['t0'], SPK_FROM); sc = 0.6 + 0.4 * back(lt / 0.3); a = ease(lt / 0.15)
     img = (live_crop(s, t) if s['kind'] == 'live' else HAT)
     if img is None: img = HAT
     lvl = BE[min(fi, NF - 1)].mean(); sc *= 1 + 0.035 * lvl
@@ -101,6 +102,36 @@ def draw_speaker(c, t, fi):
         blit(c, NAMEP, CX - NAMEP.shape[1] / 2, y + 96, a); blit(c, NAME, CX - NAME.shape[1] / 2, y + 96 + (52 - NAME.shape[0]) / 2 - 1, a)
     else:
         blit(c, XP, CX - 125, y + 96, a); blit(c, XM1, CX - XM1.shape[1] / 2, y + 92, a); blit(c, XM2, CX - XM2.shape[1] / 2, y + 142, a)
+# ---------- opening headline (optional) ----------
+# CFG.title = {"text": "...", "kicker": "...", "t0": 0.2, "t1": 5.0}: news headline over the first shot, wipes in from the right
+# CFG.spk_from = seconds: the speaker circle waits until then (the opening is the news itself, not the presenter)
+TT = CFG.get('title'); SPK_FROM = CFG.get('spk_from', 0)
+if TT:
+    _ts = 108; _tf = F('lx', _ts)
+    while _ts > 64 and ImageDraw.Draw(Image.new('L', (1, 1))).textlength(TT['text'], font=_tf, direction='rtl') > 920: _ts -= 6; _tf = F('lx', _ts)
+    TTI = text_im(TT['text'], _tf, (255, 255, 255), stroke=5, sfill=(12, 10, 10), pad=16)
+    TKI = text_im(TT['kicker'], F('c8', 40), (255, 255, 255), pad=8) if TT.get('kicker') else None
+def draw_title(c, t):
+    if not TT or t < TT['t0'] or t > TT['t1'] + 0.45: return
+    lt = t - TT['t0']; out = ease((t - TT['t1']) / 0.45); a = 1 - out
+    bh = TTI.shape[0] + 36; y0 = int(236 - 50 * out); bw = int(W * ease(lt / 0.32))
+    if bw > 2:
+        reg = c[y0:y0 + bh, W - bw:W].astype(np.float32); c[y0:y0 + bh, W - bw:W] = (reg * (1 - 0.74 * a) + np.array([16, 13, 12], np.float32) * 0.74 * a).astype(np.uint8)
+        st = c[y0 + bh - 9:y0 + bh, W - bw:W].astype(np.float32); c[y0 + bh - 9:y0 + bh, W - bw:W] = (st * (1 - a) + np.array(OR, np.float32) * a).astype(np.uint8)
+    if TKI is not None:
+        ka = a * ease((lt - 0.18) / 0.2); kp = pill(TKI.shape[1] + 36, 66, OR); kx = W - 56 - kp.shape[1]
+        blit(c, kp, kx, y0 - 40, ka); blit(c, TKI, kx + 18, y0 - 40 + (66 - TKI.shape[0]) / 2, ka)
+    tw = TTI.shape[1]; vis = int(tw * ease((lt - 0.22) / 0.55))
+    if vis > 2: blit(c, np.ascontiguousarray(TTI[:, tw - vis:]), W / 2 + tw / 2 - vis, y0 + 18 + (bh - 18 - TTI.shape[0]) / 2, a)
+# ---------- source notes (optional): CFG.notes = [[t0, t1, "المصدر: ..."], ...] small pill under the captions ----------
+NOTES = []
+for _a, _b, _tx in CFG.get('notes', []):
+    _im = text_im(_tx, F('c6', 30), (255, 238, 220), pad=8); NOTES.append((_a, _b, _im, pill(_im.shape[1] + 34, _im.shape[0] + 8, (18, 16, 15), 205)))
+def draw_notes(c, t):
+    for a_, b_, im, pp in NOTES:
+        if a_ <= t <= b_:
+            al = ease((t - a_) / 0.3) * (1 - ease((t - b_ + 0.3) / 0.3)); x = W / 2 - pp.shape[1] / 2; y = 1448
+            blit(c, pp, x, y, al); blit(c, im, x + 17, y + 4, al)
 # ---------- captions ----------
 CAPS = CFG['caps']   # [[t, text, hot?], ...] one entry per word
 GR = []; i = 0
@@ -149,6 +180,8 @@ def frame(fi):
     if c.shape[0] != H: c = cv2.resize(c, (W, H), interpolation=cv2.INTER_CUBIC)
     # soft bloom
     sm_ = cv2.GaussianBlur(cv2.resize(c, (270, 480)), (0, 0), 6); gl = cv2.resize(np.clip((sm_.astype(np.float32) - 150) * 2.2, 0, 255).astype(np.uint8), (W, H)); c = cv2.add(c, (gl * 0.22).astype(np.uint8))
+    draw_title(c, t)
+    if t < T_END: draw_notes(c, t)
     if t < T_END + 0.4: draw_speaker(c, t, fi)
     if t >= T_END: end_card(c, t, fi)
     if t < T_END or not EQ or t < EQ_T: draw_caption(c, t, 1345 if t < T_END else 1560)
