@@ -7,6 +7,8 @@ D="$(cd "$(dirname "$0")/.." && pwd)"; n="$1"; from="${2:-offer}"
 [ -e "$D/$n/web/story.js" ] && { echo "المشروع موجود: $D/$n"; exit 1; }
 mkdir -p "$D/$n/web" "$D/$n/work"
 cp "$D/$from/web/story.js" "$D/$n/web/story.js"
+# env.js مؤقت من المثال حتى تشتغل لقطات الفحص؛ c25prep.py يكتبه من جديد من صوت الفيديو
+cp "$D/$from/web/env.js" "$D/$n/web/env.js"
 [ -f "$D/$from/spec.json" ] && cp "$D/$from/spec.json" "$D/$n/spec.json"
 bash "$D/x/link.sh" "$n"
 echo "جاهز: $D/$n — عدّل spec.json ثم web/story.js"
