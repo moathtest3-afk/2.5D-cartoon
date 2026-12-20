@@ -395,6 +395,44 @@ export function buildSets(E) {
     SETS.press.anim = (f) => { waveFlags(f * 0.3); H.flashes.forEach((fl, i) => { const ph = (f + i * 11) % 31; fl.visible = ph < 2; }); };
   }
 
+  // ---------- old riverside village (جرف النهر القديم): calm sand / palm / teal palette, mud-brick houses with shanasheel, reeds, lanterns, balam boats ----------
+  // Same bank layout as shatt (banks at |x| > 8, ground top y = 0.7). CFG.jurf.brand = text on the wooden boards; CFG.jurf.boards = z of the lantern posts that carry one.
+  if (want('jurf')) { const g = new THREE.Group(), H = {}; SETS.jurf = { g, H, water: true }; const cj = cf('jurf'), WD = '#5e4230', WD2 = '#7a5236', MUD = ['#dcc39a', '#d2b488', '#e3cda6'], TRIM = '#b99a70', GLOW = '#f6d48a';
+    for (const s of [-1, 1]) { add(tbox(56, 1.4, 190, 6), mats.dirt, s * 36, 0.0, -50, g); add(tbox(40, 1.42, 190, 8), mats.grass, s * 48, 0.02, -50, g, { cast: false }); B(g, 0.7, 0.36, 190, '#cbb48c', s * 8.25, 0.86, -50); B(g, 0.9, 0.08, 190, '#b99a70', s * 8.25, 1.07, -50); }
+    B(g, 5.6, 0.03, 190, '#e6d3ad', -11.6, 0.705, -50, { cast: false }); for (const x of [-14.5, -8.75]) B(g, 0.16, 0.05, 190, '#c4a97c', x, 0.72, -50, { cast: false });
+    const glow = (p, w, h, x, y, z, ry = 0) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: GLOW })); m.position.set(x, y, z); m.rotation.y = ry; p.add(m); return m; };
+    const beit = (x, z, w, h, d, c, two) => { const p = G(g, x, 0.7, z); B(p, w, h, d, c, 0, h / 2, 0); B(p, w + 0.26, 0.3, d + 0.26, TRIM, 0, h + 0.15, 0); for (let i = -2; i <= 2; i++) B(p, 0.42, 0.26, 0.2, TRIM, i * w * 0.2, h + 0.42, d / 2);
+      B(p, 1.05, 1.75, 0.12, WD, -w * 0.24, 0.875, d / 2 + 0.04); const ar = C(p, 0.525, 0.525, 0.12, WD, -w * 0.24, 1.75, d / 2 + 0.04, 16); ar.rotation.x = Math.PI / 2; S(p, 0.06, '#c9a23a', -w * 0.24 + 0.3, 0.95, d / 2 + 0.12);
+      const win = (wx, wy, ww = 0.8, wh = 1.05) => { B(p, ww + 0.22, wh + 0.22, 0.08, WD2, wx, wy, d / 2 + 0.03); glow(p, ww, wh, wx, wy, d / 2 + 0.075); B(p, 0.05, wh, 0.03, WD2, wx, wy, d / 2 + 0.09); B(p, ww, 0.05, 0.03, WD2, wx, wy, d / 2 + 0.09); };
+      if (two) { const sy = h - 1.3, sw = w * 0.5, sx = w * 0.2; B(p, sw, 1.7, 0.8, WD2, sx, sy, d / 2 + 0.4); B(p, sw + 0.24, 0.12, 1.0, WD, sx, sy + 0.9, d / 2 + 0.45); B(p, sw + 0.1, 0.12, 0.9, WD, sx, sy - 0.9, d / 2 + 0.42); for (const k of [-1, 1]) { B(p, 0.12, 0.5, 0.6, WD, sx + k * (sw / 2 - 0.15), sy - 1.2, d / 2 + 0.3).rotation.x = 0.5; glow(p, sw * 0.34, 1.05, sx + k * sw * 0.24, sy + 0.05, d / 2 + 0.81); } B(p, 0.06, 1.2, 0.03, WD, sx, sy + 0.05, d / 2 + 0.82); win(-w * 0.24, h - 1.3, 0.7, 0.9); win(w * 0.2, 1.5); }
+      else win(w * 0.22, h * 0.58);
+      B(p, 0.08, 1.1, 0.9, WD2, w / 2 + 0.03, h - 1.3, 0); glow(p, 0.7, 0.9, w / 2 + 0.08, h - 1.3, 0, Math.PI / 2); return p; };
+    [[-19.5, 11, 5.2, 5.6, 5, 0, 1], [-20.5, 1, 4.6, 3.3, 4.6, 1, 0], [-19.2, -20, 5.4, 5.8, 5, 2, 1], [-21, -30, 4.6, 3.4, 4.6, 0, 0], [-19.4, -36.5, 5.2, 5.6, 5, 1, 1], [-20.6, -48, 4.8, 3.3, 4.6, 2, 0], [-19.6, -60, 5.4, 5.8, 5, 0, 1], [-20.8, -74, 4.6, 3.4, 4.6, 1, 0],
+      [18.5, 14, 5, 3.4, 4.6, 1, 0], [19.5, 0, 5.4, 5.6, 5, 0, 1], [18.4, -16, 4.8, 3.3, 4.6, 2, 0], [19.6, -32, 5.2, 5.8, 5, 1, 1], [18.6, -48, 4.8, 3.4, 4.6, 0, 0]].forEach(([x, z, w, h, d, ci, two]) => beit(x, z, w, h, d, MUD[ci], two));
+    for (let i = 0; i < 16; i++) { palm(g, -27 - (i % 2) * 3.5, 22 - i * 6.6, 6.5 + (i % 3), 0.7); palm(g, 12.2 + (i % 2) * 1.6, 24 - i * 6.2, 5.5 + (i % 3) * 0.8, 0.7); palm(g, 26 + (i % 2) * 4, 20 - i * 6.6, 6.5 + (i % 3), 0.7); }
+    for (const z of [14.5, -4, -16.5, -31.5, -43, -55, -68]) palm(g, -16.4, z, 6.2 + (r() * 1.5), 0.7);
+    // the mosque across the river: the one turquoise accent of the set
+    { const mq = G(g, 17.5, 0.7, -70); B(mq, 9, 5, 8, '#eadbbd', 0, 2.5, 0); B(mq, 9.4, 0.4, 8.4, '#cdb891', 0, 5.2, 0); S(mq, 3.3, '#3d9c98', 0, 5.3, 0, 1, 1.08, 1); C(mq, 0.07, 0.07, 1.3, '#c9a23a', 0, 9.3, 0, 6); S(mq, 0.2, '#c9a23a', 0, 10.0, 0);
+      B(mq, 1.4, 2.4, 0.12, WD, -4.52, 1.2, 0).rotation.y = Math.PI / 2; C(mq, 0.72, 0.88, 11, '#eadbbd', -3.4, 5.5, 5.4, 14); C(mq, 1.08, 1.08, 0.36, '#cdb891', -3.4, 8.9, 5.4, 14); C(mq, 0.56, 0.62, 2.2, '#eadbbd', -3.4, 12.0, 5.4, 14); add(new THREE.ConeGeometry(0.72, 1.5, 14), col('#3d9c98'), -3.4, 13.85, 5.4, mq); for (const z of [-2, 0, 2]) glow(mq, 0.9, 1.6, -4.53, 3.2, z, -Math.PI / 2); }
+    // reeds along both edges (kept away from the three stages on the left bank, where the camera sits low over the water)
+    const reed = (x, z) => { const p = G(g, x, 0, z); for (let i = 0; i < 5; i++) { const h = 1.25 + r() * 1.0, rx = (r() - 0.5) * 0.7, rz = (r() - 0.5) * 0.8; const m = add(new THREE.ConeGeometry(0.075, h, 5), col(i % 2 ? '#7f9a52' : '#6a8744'), rx, h / 2 - 0.05, rz, p); m.rotation.z = (r() - 0.5) * 0.22; if (i % 2 === 0) C(p, 0.055, 0.055, 0.34, '#8a6a45', rx, h - 0.2, rz, 6); } };
+    const stages = cj.stages || [19, -12, -27], nearStage = (z) => stages.some((s) => z > s - 7 && z < s + 13);
+    for (let z = 34; z > -110; z -= 1.9 + r() * 1.6) { if (!nearStage(z) && r() < 0.8) reed(-7.55 + r() * 0.25, z); if (r() < 0.72) reed(7.55 - r() * 0.25, z); }
+    // lantern posts on the left edge; the ones in CFG.boards carry a hanging wooden board
+    const boards = cj.boards || [];
+    H.posts = (cj.posts || [16, 5, -15, -30, -45, -60, -76]).map((z) => { const p = G(g, -8.95, 0.7, z); C(p, 0.09, 0.115, 3.5, WD, 0, 1.75, 0, 8); B(p, 2.0, 0.09, 0.09, WD, -0.05, 3.32, 0); B(p, 0.02, 0.28, 0.02, '#2a2420', 0.82, 3.15, 0); B(p, 0.32, 0.06, 0.32, '#2a2420', 0.82, 3.0, 0);
+      const gl = new THREE.Mesh(new THREE.SphereGeometry(0.17, 10, 8), new THREE.MeshBasicMaterial({ color: '#ffdf9a' })); gl.position.set(0.82, 2.8, 0); p.add(gl); B(p, 0.32, 0.05, 0.32, '#2a2420', 0.82, 2.6, 0);
+      if (boards.includes(z) && cj.brand) { for (const k of [-1, 1]) B(p, 0.02, 0.3, 0.02, '#2a2420', -0.85 + k * 0.6, 3.13, 0); sign([cj.brand], 1.7, 0.56, p, -0.85, 2.72, 0, { bg: WD, fg: '#fff3d6', frameCol: '#2a2420', frame: 0.1 }); } return p; });
+    // jetty + balam boats
+    { const j = G(g, -5.9, 0, cj.jetty ?? 6); B(j, 4.6, 0.14, 1.7, mats.wood, 0, 0.72, 0); for (const x of [-1.8, 0, 1.8]) for (const z of [-0.75, 0.75]) C(j, 0.09, 0.09, 1.6, WD, x, 0.1, z, 8); }
+    H.moored = []; const balam = (x, z, ry, c = '#6a4a32') => { const b = G(g, x, 0, z); b.rotation.y = ry; B(b, 1.2, 0.5, 5.0, c, 0, 0.2, 0); B(b, 1.3, 0.08, 5.1, '#8a6a45', 0, 0.47, 0); for (const s of [-1, 1]) B(b, 0.85, 0.42, 1.3, c, 0, 0.44, s * 2.8).rotation.x = -s * 0.5; B(b, 1.0, 0.06, 0.3, '#c9a878', 0, 0.5, 0.9); B(b, 1.0, 0.06, 0.3, '#c9a878', 0, 0.5, -0.9); const pl = C(b, 0.035, 0.035, 4.2, '#8a6a45', 0.25, 1.2, 0.3, 6); pl.rotation.x = 1.3; H.moored.push(b); return b; };
+    balam(-4.7, (cj.jetty ?? 6) - 2.4, 0.08); balam(6.6, -8, -0.1, '#5e4230'); balam(-6.6, -44, 0.05); balam(6.7, -40, 0.1, '#7a5236');
+    for (let i = 0; i < 5; i++) cloud(g, -110 + i * 52, 46 + (i % 2) * 12, -215 - (i % 2) * 25, 1.5 + (i % 3) * 0.4);
+    H.stars = G(g, 0, 0, 0); { const sm_ = new THREE.MeshBasicMaterial({ color: '#fff6d8', fog: false }); for (let i = 0; i < 110; i++) { const m = new THREE.Mesh(new THREE.SphereGeometry(0.28 + r() * 0.42, 6, 4), sm_); m.position.set(-270 + r() * 540, 26 + r() * 170, -250 - r() * 30); m.userData.ndSkip = true; H.stars.add(m); } } H.stars.visible = false;
+    H.birds = birds(g, 4, 0, 11, -30);
+    SETS.jurf.anim = (f, night) => { H.stars.visible = !!night; flyBirds(H.birds, f, 0, 12, -34, 10); H.moored.forEach((b, i) => { b.position.y = Math.sin(f * 0.08 + i * 2) * 0.06; b.rotation.z = Math.sin(f * 0.06 + i) * 0.04; }); };
+  }
+
   // generic story signs: CFG[set].signs = { id: [lines, w, h, opts] }  -> H.s[id] (hidden until the story places it)
   for (const k in SETS) { const st = SETS[k]; st.H.s = {}; const sg = cf(k).signs || {};
     for (const id in sg) { const [lines, w, h, o = {}] = sg[id]; const sn = sign(lines, w, h, st.g, 0, 0, 0, o);
