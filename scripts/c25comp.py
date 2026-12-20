@@ -137,7 +137,7 @@ CAPS = CFG['caps']   # [[t, text, hot?], ...] one entry per word
 GR = []; i = 0
 while i < len(CAPS):
     g = [CAPS[i]]
-    if i + 1 < len(CAPS) and CAPS[i + 1][0] - CAPS[i][0] < 0.9 and not CAPS[i][1].rstrip().endswith(('؟', '!', '،', '.')) and len(CAPS[i][1]) + len(CAPS[i + 1][1]) < 17 and not (len(CAPS[i]) > 3 and CAPS[i][3]): g.append(CAPS[i + 1]); i += 1
+    if i + 1 < len(CAPS) and CAPS[i + 1][0] - CAPS[i][0] < 0.9 and not CAPS[i][1].rstrip().endswith(('؟', '!', '،', '.', ':', '…')) and len(CAPS[i][1]) + len(CAPS[i + 1][1]) < 17 and not (len(CAPS[i]) > 3 and CAPS[i][3]): g.append(CAPS[i + 1]); i += 1
     GR.append(g); i += 1
 _cc = {}
 def cap_sprite(k):
