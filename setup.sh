@@ -15,7 +15,7 @@ cp "$R"/data/tr/*.json "$W/tr/"
 for p in khor nego rail offer fig; do bash "$T/x/link.sh" "$p"; done
 cd "$T/x"
 # playwright: النسخة العامة إذا موجودة (تطابق المتصفح المنصّب)، وإلا تنزيل
-if ! node -e "require.resolve('playwright')" 2>/dev/null; then
+if [ ! -e node_modules/playwright ]; then
   G="$(npm root -g 2>/dev/null)/playwright"
   if [ -d "$G" ]; then mkdir -p node_modules && ln -sfn "$G" node_modules/playwright
   else npm i playwright --no-audit --no-fund --silent && npx playwright install chromium; fi
