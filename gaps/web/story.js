@@ -47,7 +47,10 @@ const CAMS = {
 const TIKS = [1048, 1064, 1079, 1088];
 const KICKS = [{ f: 60, a: 0.02 }, { f: 641, a: 0.05 }, { f: 650, a: 0.04 }, { f: 800, a: 0.04 }, ...TIKS.map((f) => ({ f, a: 0.035 })), { f: 1104, a: 0.03 }, { f: 1118, a: 0.03 }, { f: 1130, a: 0.03 }, { f: 1540, a: 0.06 }, { f: 1548, a: 0.05 }, { f: 1630, a: 0.05 }, { f: 1936, a: 0.04 }, { f: 2120, a: 0.03 }];
 const ST = mkStory({ SHOTS, CAMS, KICKS, FOVK: 1.5, dof: { hook: 4, race: 1.5, prize: 2, purple: 6, bridge: 3, tik: 4, close: 5, heat: 5, paper: 3, leave: 2.5, all: 2.5, snake: 1.5, straight: 2, mirror: 4 } });
-export const { shotAt, camAt } = ST;
+export const { shotAt } = ST;
+// the shadow frustum stays put for the whole shot (a frustum that follows the handheld camera makes every shadow edge crawl)
+const SHADOW = {}; for (const S of SHOTS) { const K0 = CAMS[S.id], l = K0[K0.length - 1].look; SHADOW[S.id] = [Math.round(l[0]), 0, Math.round(l[2])]; }
+export const camAt = (f) => { const c = ST.camAt(f); c.shadowAt = SHADOW[shotAt(f).id]; return c; };
 export const dofAt = (f) => { const d = ST.dofAt(f); d.cinf = Math.min(d.cinf, 6); return d; };
 // summer arrives during the thermometer shot and stays
 const hx = (a, b, t) => { const pa = parseInt(a.slice(1), 16), pb = parseInt(b.slice(1), 16); return '#' + [16, 8, 0].map((s) => Math.round(lerp((pa >> s) & 255, (pb >> s) & 255, t)).toString(16).padStart(2, '0')).join(''); };

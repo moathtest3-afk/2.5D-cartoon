@@ -4,8 +4,8 @@
 import * as BGU from './lib/BufferGeometryUtils.js';
 import { createKit } from './kaykit.js';
 export const WX = 0, EX = 50, RAILY = 0.6, BRZ = -90, SEG = 12;
-export const CANYON_LIGHT = { az: 128, el: 44, sky: '#cfe0ff', ground: '#d08a62', hemi: 1.55, sun: '#ffe6bd', sunI: 2.7, fog: '#bcd0f2', fogNear: 60, fogFar: 430, skyTop: '#2f8ff0', skyHor: '#d9ecff', sat: 1.16, waterDeep: '#1f6fa0', waterShal: '#4fb4d4', glint: '#f2fbff', vig: 0.2, shadowExt: 24 };
-export const SUMMER_LIGHT = { ...CANYON_LIGHT, az: 100, el: 68, sky: '#fff0c8', ground: '#e88a4a', hemi: 1.7, sun: '#fff0b0', sunI: 3.3, fog: '#ffd9a0', fogNear: 40, fogFar: 330, skyTop: '#3aa0f5', skyHor: '#ffe9b8', sat: 1.22, sunDisc: '#fff6c8', sunSize: 0.012 };
+export const CANYON_LIGHT = { az: 128, el: 44, sky: '#e3ebf6', ground: '#b9ab98', hemi: 1.5, sun: '#fff0d8', sunI: 2.5, fog: '#cdd8e6', fogNear: 60, fogFar: 430, skyTop: '#4a97e6', skyHor: '#dcebfa', sat: 1.06, inkNear: 30, inkFar: 110, waterDeep: '#1f6fa0', waterShal: '#4fb4d4', glint: '#f2fbff', vig: 0.2, shadowExt: 24 };
+export const SUMMER_LIGHT = { ...CANYON_LIGHT, az: 100, el: 68, sky: '#fff4dc', ground: '#d6bd9a', hemi: 1.65, sun: '#fff2c2', sunI: 3.1, fog: '#f1e2c6', fogNear: 40, fogFar: 330, skyTop: '#4aa3f0', skyHor: '#fbedd0', sat: 1.1, sunDisc: '#fff6c8', sunSize: 0.012 };
 export const STATION_LIGHT = { ...CANYON_LIGHT, az: 60, el: 52, hemi: 1.7, sunI: 2.5, fog: '#d6e4f6', fogNear: 50, fogFar: 300, shadowExt: 22 };
 
 export async function buildCanyon(E) {
@@ -21,10 +21,17 @@ export async function buildCanyon(E) {
   /** many boxes as one mesh: [w,h,d,x,y,z,ry,rx,rz] */
   const MB = (g, list, mat, o = {}) => { if (!list.length) return null; const gs = list.map(([w, h, d, x, y, z, ry = 0, rx = 0, rz = 0]) => { const b = o.t ? tbox(w, h, d, o.t) : box(w, h, d); if (rx || ry || rz) b.applyMatrix4(new THREE.Matrix4().makeRotationFromEuler(new THREE.Euler(rx, ry, rz))); b.translate(x, y, z); return b; });
     const m = new THREE.Mesh(merge(gs), typeof mat === 'string' ? col(mat) : mat); m.castShadow = o.cast ?? true; m.receiveShadow = true; g.add(m); return m; };
-  const mat = { gnd: texM(P.dirt(31), 6, 6, '#f3c898'), gnd2: texM(P.dirt(32), 6, 6, '#edba8a'), ballast: texM(P.dirt(35), 2, 10, '#b3aca0'), sleeper: texM(P.beam(36, [24, 40, 24]), 1, 1), plank: texM(P.planks(37), 3, 3, '#f6dcb4'),
-    mud: texM(P.plaster(38, 32), 2, 2, '#f0cf9e'), cream: texM(P.plaster(39, 44), 3, 3), rail: col('#6d7178'), shine: col('#dfe4ea') };
-  const STRATA = ['#d2603c', '#e07a44', '#c24a32', '#eb9a5e', '#b83e2e', '#f0b27c', '#cf5a3a', '#a8362c', '#e58a50', '#c0452f', '#9c3230', '#7a2c3a'];
-  const rockM = STRATA.map((c, i) => texM(P.plaster(50 + i, 18), 4, 1, c));
+  /** big soft blotches only: nothing fine enough to crawl when the camera drifts */
+  const soft = (seed, amp = 0.07, n = 22) => { const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'), q = P.rng(seed); g.fillStyle = '#ffffff'; g.fillRect(0, 0, 256, 256);
+    for (let i = 0; i < n; i++) { const x = q() * 256, y = q() * 256, rad = 40 + q() * 80, dk = q() < 0.6; for (const [ox, oy] of [[0, 0], [256, 0], [-256, 0], [0, 256], [0, -256]]) { const gr = g.createRadialGradient(x + ox, y + oy, 0, x + ox, y + oy, rad); gr.addColorStop(0, dk ? `rgba(120,105,90,${amp * 2})` : `rgba(255,255,255,${amp * 3})`); gr.addColorStop(1, 'rgba(160,150,140,0)'); g.fillStyle = gr; g.fillRect(0, 0, 256, 256); } } return c; };
+  const SM = (seed, color, rx = 1, ry = 1, amp) => texM(soft(seed, amp), rx, ry, color);
+  const mat = { gnd: SM(31, '#cbc2b3', 3, 3), gnd2: SM(32, '#c5bcad', 3, 3), ballast: SM(35, '#9d978d', 1, 6), sleeper: col('#5f4b3c'), plank: SM(37, '#d8c3a2', 2, 2, 0.05),
+    mud: SM(38, '#e8d2aa', 1, 1, 0.05), cream: SM(39, '#efe6d3', 2, 1, 0.04), floor: SM(40, '#ddd5c6', 2, 6, 0.05), rail: col('#6d7178'), shine: col('#aab0b9') };
+  // sandstone in four close tones, cooling and darkening with depth: the same band at the same height everywhere
+  const mixc = (a, b, t) => '#' + new THREE.Color(a).lerp(new THREE.Color(b), t).getHexString();
+  const TONES = ['#bdab95', '#ad9a85', '#c6b5a0', '#a3907c'], DEEP = '#66707f', STRATA = TONES;
+  const rockAt = (k, n = 8) => mixc(TONES[k % 4], DEEP, Math.pow(k / (n - 1), 1.3) * 0.72);
+  const rockM = Array.from({ length: 8 }, (_, k) => SM(50 + k, rockAt(k), 3, 1, 0.05));
 
   // ---------- shared pieces ----------
   const cloud = (g, x, y, z, s) => { const c = G(g, x, y, z); for (const [dx, dy, dz, q] of [[0, 0, 0, 1], [1.3, -0.1, 0.2, 0.75], [-1.3, -0.15, 0.1, 0.8], [0.5, 0.45, -0.2, 0.7], [-0.5, 0.35, 0.1, 0.6]]) { const m = new THREE.Mesh(new THREE.SphereGeometry(4 * q * s, 12, 8), basic('#ffffff', { fog: false })); m.position.set(dx * 4 * s, dy * 4 * s, dz * 4 * s); m.scale.y = 0.55; m.userData.ndSkip = true; c.add(m); } return c; };
@@ -32,9 +39,9 @@ export async function buildCanyon(E) {
     const top = G(p, lean, h * 0.93, 0); for (let i = 0; i < 9; i++) { const a = i / 9 * PI * 2 + 0.3, f = S(top, 1, i % 2 ? '#4f9a3e' : '#3f8a36', Math.cos(a) * 1.25, -0.25, Math.sin(a) * 1.25, 1.5, 0.09, 0.36); f.rotation.set(0, -a, -0.42); }
     for (let i = 0; i < 5; i++) S(top, 0.18, '#d98a2a', Math.cos(i * 1.3) * 0.3, -0.35, Math.sin(i * 1.3) * 0.3); return p; };
   const bush = (g, x, z, s = 1) => { S(g, 0.5 * s, '#9a9a52', x, 0.25 * s, z, 1.3, 0.7, 1.1); S(g, 0.36 * s, '#b0a85a', x + 0.4 * s, 0.2 * s, z + 0.2 * s, 1.1, 0.7, 1); };
-  const ROCKC = ['#b5533a', '#a8482f', '#c66a45', '#9c4a3a', '#c97a52']; const rock = (g, x, y, z, s) => { const m = add(new THREE.DodecahedronGeometry(s, 0), col(ROCKC[Math.floor(r() * 5)]), x, y + s * 0.25, z, g); m.scale.set(rr(0.9, 1.5), rr(0.55, 1.0), rr(0.8, 1.3)); m.rotation.y = r() * 3; return m; };
-  const mesa = (g, x, z, w, h, d) => { const L = []; for (let i = 0; i < 5; i++) { const k = 1 - i * 0.11; rockLayer(g, w * k, h / 5, d * k, x + rr(-1, 1), h / 5 * (i + 0.5), z + rr(-1, 1), i * 2 + (Math.floor(Math.abs(x)) % 3)); } return L; };
-  const rockLayer = (g, w, h, d, x, y, z, ci) => add(tbox(w, h, d, 9), rockM[((ci % 10) + 10) % 10], x, y, z, g, { cast: false });
+  const ROCKC = ['#a39480', '#8f816f', '#b5a691', '#99897a', '#ada08c']; const rock = (g, x, y, z, s) => { const m = add(new THREE.DodecahedronGeometry(s, 0), col(ROCKC[Math.floor(r() * 5)]), x, y + s * 0.25, z, g); m.scale.set(rr(0.9, 1.5), rr(0.55, 1.0), rr(0.8, 1.3)); m.rotation.y = r() * 3; return m; };
+  const mesa = (g, x, z, w, h, d) => { const L = []; for (let i = 0; i < 5; i++) { const k = 1 - i * 0.11; rockLayer(g, w * k, h / 5, d * k, x + rr(-1, 1), h / 5 * (i + 0.5), z + rr(-1, 1), 4 - i); } return L; };
+  const rockLayer = (g, w, h, d, x, y, z, ci) => add(tbox(w, h, d, 30), rockM[Math.max(0, Math.min(3, ci))], x, y, z, g, { cast: false });
   const barrel = (g, x, z, c = '#8a5a34') => { C(g, 0.34, 0.3, 0.86, c, x, 0.43, z, 12); for (const y of [0.18, 0.68]) C(g, 0.35, 0.35, 0.06, '#3a3d45', x, y, z, 12); };
   const crate = (g, x, y, z, s = 0.8, c = '#b88a54') => { const m = B(g, s, s, s, c, x, y + s / 2, z); B(g, s + 0.03, 0.08, s + 0.03, '#7a5434', x, y + s * 0.2, z); B(g, s + 0.03, 0.08, s + 0.03, '#7a5434', x, y + s * 0.8, z); m.rotation.y = r() * 0.4; return m; };
   const pole = (g, x, z) => { C(g, 0.09, 0.12, 6.2, '#6a4a32', x, 3.1, z, 8); B(g, 1.6, 0.12, 0.12, '#6a4a32', x, 5.6, z); for (const dx of [-0.6, 0.6]) C(g, 0.05, 0.07, 0.16, '#cfe8e0', x + dx, 5.74, z, 8); };
@@ -75,13 +82,13 @@ export async function buildCanyon(E) {
     // plateaus
     add(tbox(170, 1, 440, 30), mat.gnd, -79, -0.5, -70, g, { cast: false }); add(tbox(170, 1, 440, 30), mat.gnd2, 129, -0.5, -70, g, { cast: false });
     // canyon walls: stacked strata, stepping in as they go down
-    for (const side of [-1, 1]) { const lists = STRATA.map(() => []); let z = 150; while (z > -290) { const len = rr(12, 26); for (let k = 0; k < 12; k++) { const inset = k * 0.95 + rr(0, 2.0) + (k % 3 === 0 ? 1.2 : 0); const x = side < 0 ? 6 + inset - 15 : 44 - inset + 15; lists[(k + (Math.floor(z / 40) & 1)) % 12].push([30, 5.6, len + 0.4, x, -2.8 - k * 5.6, z - len / 2]); } z -= len; }
-      lists.forEach((L, i) => MB(g, L, rockM[i % rockM.length], { t: 9, cast: false })); }
+    for (const side of [-1, 1]) { const lists = rockM.map(() => []), LH = 8.3; let z = 150; while (z > -290) { const len = rr(26, 58), butt = r() < 0.3 ? rr(1.5, 3.2) : 0; for (let k = 0; k < 8; k++) { const inset = k * 1.35 + rr(0, 0.9) + butt * (k > 1 ? 1 : 0.3); const x = side < 0 ? 6 + inset - 15 : 44 - inset + 15; lists[k].push([30, LH + 0.02, len + 0.2, x, -0.06 - LH / 2 - k * LH, z - len / 2]); } z -= len; }
+      lists.forEach((L, k) => MB(g, L, rockM[k], { t: 30, cast: false })); }
     // rim lips and loose rocks along both edges
-    for (let z = 60; z > -240; z -= rr(3, 7)) { rock(g, 5.2 + rr(-0.5, 0.6), 0.1, z, rr(0.5, 1.2)); rock(g, 44.8 + rr(-0.6, 0.5), 0.1, z, rr(0.5, 1.2)); }
+    for (let z = 60; z > -240; z -= rr(7, 15)) { rock(g, 5.0 + rr(-0.5, 0.4), 0.05, z, rr(0.5, 1.1)); rock(g, 45.0 + rr(-0.4, 0.5), 0.05, z + rr(-3, 3), rr(0.5, 1.1)); }
     // the abyss: blue floor, a thin river and haze sheets so the bottom is never seen
-    B(g, 60, 0.4, 460, '#243a8a', 25, -66, -70, { cast: false }); const riv = new THREE.Mesh(box(5, 0.1, 460), basic('#4f7fe0')); riv.position.set(25, -65.7, -70); g.add(riv);
-    for (const [y, o] of [[-22, 0.22], [-34, 0.3], [-46, 0.38], [-57, 0.5]]) { const hz = new THREE.Mesh(new THREE.PlaneGeometry(50, 460), basic('#2a3f9a', { transparent: true, opacity: o, depthWrite: false })); hz.rotation.x = -PI / 2; hz.position.set(25, y, -70); hz.userData.ndSkip = true; g.add(hz); }
+    B(g, 60, 0.4, 460, '#44586c', 25, -66.6, -70, { cast: false }); const riv = new THREE.Mesh(box(5, 0.1, 460), basic('#86b4d2')); riv.position.set(25, -65.7, -70); g.add(riv);
+    for (const [y, o] of [[-22, 0.22], [-34, 0.3], [-46, 0.38], [-57, 0.5]]) { const hz = new THREE.Mesh(new THREE.PlaneGeometry(50, 460), basic('#8fa2b6', { transparent: true, opacity: o, depthWrite: false })); hz.rotation.x = -PI / 2; hz.position.set(25, y, -70); hz.userData.ndSkip = true; g.add(hz); }
     // far mesas and buttes
     for (const [x, z, w, h, d] of [[-70, -150, 60, 34, 50], [-120, -40, 50, 26, 70], [-60, -260, 90, 44, 40], [120, -170, 70, 38, 60], [150, -30, 50, 28, 80], [110, -280, 100, 48, 40], [25, -330, 140, 30, 30], [-34, -70, 16, 15, 20], [-40, 22, 20, 12, 26], [86, -80, 18, 17, 22], [92, 10, 24, 13, 30], [-30, -120, 12, 20, 12], [78, -140, 12, 23, 12]]) mesa(g, x, z, w, h, d);
     H.clouds = []; for (let i = 0; i < 9; i++) H.clouds.push(cloud(g, -160 + i * 42, 62 + (i % 3) * 12, -210 - (i % 2) * 50, 1.3 + (i % 3) * 0.5));
@@ -170,7 +177,7 @@ export async function buildCanyon(E) {
   // ================= STATION =================
   { const g = new THREE.Group(), H = { s: {} }; SETS.station = { g, H }; const PY = 0.9;
     add(tbox(260, 1, 260, 30), mat.gnd, 0, -0.5, -30, g, { cast: false });
-    add(tbox(13, PY, 50, 3), texM(P.stone(61, 38, 20, 80, 96, 96), 5, 5), 0, PY / 2, -8, g); B(g, 13.3, 0.14, 50.3, '#7a5434', 0, PY - 0.14, -8, { cast: false }); for (const sx of [-1, 1]) B(g, 0.3, 0.05, 50, '#f0c040', sx * 6.2, PY + 0.03, -8, { cast: false });
+    add(tbox(13, PY, 50, 30), mat.floor, 0, PY / 2, -8, g); B(g, 13.3, 0.14, 50.3, '#7a5434', 0, PY - 0.14, -8, { cast: false }); for (const sx of [-1, 1]) B(g, 0.3, 0.05, 50, '#f0c040', sx * 6.2, PY + 0.03, -8, { cast: false });
     for (const sx of [-1, 1]) { bed(g, sx * 9.3, 40, -80); for (const s2 of [-1, 1]) railBox(g, sx * 9.3 + s2 * 0.76, 40, -80); }
     // canopy
     const L = [], RF = []; for (let z = 12; z >= -28; z -= 8) { for (const sx of [-1, 1]) { L.push([0.26, 4.6, 0.26, sx * 4.6, PY + 2.3, z]); L.push([0.5, 0.2, 0.5, sx * 4.6, PY + 0.1, z]); L.push([1.6, 0.14, 0.14, sx * 5.2, PY + 4.2, z, 0, 0, sx * -0.6]); } L.push([11.6, 0.2, 0.2, 0, PY + 4.6, z]); L.push([0.16, 1.2, 0.16, 0, PY + 5.2, z]); }
