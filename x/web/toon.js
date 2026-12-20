@@ -3226,6 +3226,16 @@ export const CASTX = {
   saaluwa:  { rig: "beast", fur: "#5f6b3f", belly: "#b3b783", skin: "#eef1e0", hair: "#1c2a1f", halfHair: true, strays: "#1c2a1f", ears: "#7b8552", horns: "#a8743f", skirt: true, tail: true, legL: "hoof", legR: "claw", browCol: "#1c2a1f", mon: { eyes: ["#e0382d", "#f2c230"], nose: "#e0382d", teeth: 4 } },
   saalu:    { rig: "beast", size: 0.84, hunch: 1.6, fur: "#7d786e", belly: "#c8c2b0", skin: "#efeee6", strays: "#a9a398", ears: "#958f83", horns: "#8a6a48", hornK: 0.6, tail: true, legL: "hoof", legR: "hoof", beard: "#e6e2d8", browCol: "#8f8a80", mon: { eyes: ["#f2c230", "#f2c230"], nose: "#c9654a", teeth: 1, eyeK: 0.92 } },
   salfooti: { rig: "bird", size: 0.68, fur: "#7a5236", breast: "#e9dcc0", disc: "#eef1e0", wings: "#5f3f2a", feet: "#f2b23b", tufts: "#4a3122", shawl: true, browCol: "#2e1c12", mon: { eyes: ["#f59a23", "#f59a23"], eyeK: 1.22, nose: "#b9564a", teeth: 4 } },
+  // قصة «سكّة الوادي» (الفواصل بين القضبان)
+  saif:    { outfit: "overalls", top: "#1f8a8f", hat: "hardhat", hatCol: "#f5c02e", hair: "#1e1714" },
+  abujasim:{ outfit: "suit", top: "#8a5524", shirt: "#f6f3ee", tie: "#2f5f4a", hat: "sidara", moustache: "#1e1714" },
+  ghani:   { outfit: "tailored", top: "#5c2a63", shirt: "#f6f3ee", tie: "#d9a520", hair: "#d8d4cc", hairStyle: "parted", moustache: "#d8d4cc", browCol: "#6a6460", shoes: "#16130f", pro: true },
+  nazim:   { outfit: "vest", top: "#b8332b", hat: "hardhat", hatCol: "#f7f4ee", glasses: "round", goatee: "#2a2320", moustache: "#2a2320" },
+  usta:    { outfit: "overalls", top: "#d9703a", hat: "straw", beard: "#cfc8bd" },
+  hammal:  { outfit: "tee", top: "#6a7a4a", pants: "#4a3a32", hat: "flatcap", moustache: "#3a2a22" },
+  jaridi:  { kid: true, outfit: "tee", top: "#e0a530", pants: "#3b4a6a", hat: "cap", hatCol: "#b8332b" },
+  wazir:   { outfit: "suit", top: "#1f3a5f", shirt: "#f6f3ee", tie: "#b8332b", hairStyle: "bald", glasses: "round", moustache: "#8a8478" },
+  rakba:   { outfit: "dress", top: "#2f6f8a", hairStyle: "long", hair: "#2a1a14" },
 };
 const K_CH = 1.1;
 export const drawChar = (g, who, o = {}) => { const c = CASTX[who] || CASTX.cit1; if (c.rig) { g.save(); g.translate(300, 975); RIGS[c.rig](g, c, o); g.restore(); return; }   // creatures: their own rig
