@@ -183,4 +183,4 @@ ffmpeg -framerate 30 -i fr/f%05d.jpg -c:v libx264 -crf 17 -pix_fmt yuv420p out.m
 
 ## المشاهد السينمائية (`cinematic/`)
 
-يحط شخصياتنا الـ2D داخل مشاهد [cinematic-city-blender](https://github.com/Prithvi-Web/cinematic-city-blender) الواقعية، بكاميرا تتحرك بعمق حقيقي. مشهد الميناء جاهز ويترندر بلا بلندر: `node cinematic/engine/render.mjs cinematic/scenes/harbour-test stills 0,36,71`. الشرح الكامل والحدود: [`cinematic/README.md`](cinematic/README.md). مصادر ثانية للمشاهد والأصول: [`SOURCES.md`](SOURCES.md).
+يحط شخصياتنا الـ2D داخل مشاهد [cinematic-city-blender](https://github.com/Prithvi-Web/cinematic-city-blender) الواقعية، بكاميرا تتحرك بعمق حقيقي. زاويتين جاهزات بلا بلندر: الميناء `harbour-test`، وتقاطع مانهاتن بالغروب بسيارات تمشي `city-crossing`: `node cinematic/engine/render.mjs cinematic/scenes/harbour-test stills 0,36,71`. الشرح الكامل والحدود: [`cinematic/README.md`](cinematic/README.md). مصادر ثانية للمشاهد والأصول: [`SOURCES.md`](SOURCES.md).

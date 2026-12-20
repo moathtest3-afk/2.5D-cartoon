@@ -14,9 +14,10 @@ if [ ! -f "$P/.ready" ]; then rm -rf "$P"; mkdir -p "$(dirname "$P")"
   cp -R --update=none "$CINE_HOME/textures/." "$P/textures/"; touch "$P/.ready"; fi
 cd "$P"; cp "$D/look.json" look.json; "$PYTHON" "$H/shot_for_blender.py" "$D/shot.json" shot.json
 FR="$("$PYTHON" "$H/shot_for_blender.py" "$D/shot.json" --frames)"; echo "plates at frames $FR"
-rm -rf plate; ./assemble.sh plate.blend | grep -v WARN | tail -3
-"$PYTHON" "$H/export_set.py" "$P/plate.blend" "$D/shot.json" "$D/web"
+[ -f world.blend ] || ./assemble.sh world.blend | grep -v WARN | tail -3                     # the world itself, once per machine
+rm -rf plate movers.json; "$PYTHON" "$H/relight.py" world.blend "$D/shot.json" plate.blend 2>&1 | grep -E 'Error|Traceback' && exit 4
+rm -f "$D"/web/m*.*; "$PYTHON" "$H/export_set.py" "$P/plate.blend" "$D/shot.json" "$D/web" 2>&1 | grep -E 'MESHES|MOVERS|Error|Traceback'
 "$BLENDER" -b --factory-startup --python pipeline/cam_export.py >/dev/null 2>&1
-./pass.sh plate.blend sunmap --w 4096 --out plate/sun | grep -v WARN
-for f in $FR; do ./pass.sh plate.blend beauty --w "$W" --spp "$Q" --min 8 --frames "$f" --out plate/b | grep FRAME; "$PYTHON" pipeline/comp.py plate/b plate/c --sun plate/sun --nosteam --frames "$f" --bits 8 --force; done
-"$PYTHON" "$H/toon.py" "$P" "$D/shot.json" "$D/web"; echo "SET READY $D/web"
+./pass.sh plate.blend sunmap --w "$([ "$S" = city ] && echo 2048 || echo 4096)" --out plate/sun | grep -E 'Traceback|Killed' && exit 4
+for f in $FR; do for k in clean $([ -f movers.json ] && echo full); do "$BLENDER" -b plate.blend --python "$H/plate_pass.py" -- "$f" $k plate/$k "$W" "$Q" 2>&1 | grep -E 'FRAME|Traceback'; done; done
+"$H/regrade.sh" "$S" "$D"; echo "SET READY $D/web"

@@ -4,7 +4,7 @@
 
 | المشروع | شنو يفيدنا | الرخصة | الحالة |
 |---|---|---|---|
-| [Prithvi-Web/cinematic-city-blender](https://github.com/Prithvi-Web/cinematic-city-blender) | ميناء، قرية ثلجية، مانهاتن | MIT | الميناء مجرّب |
+| [Prithvi-Web/cinematic-city-blender](https://github.com/Prithvi-Web/cinematic-city-blender) | ميناء، قرية ثلجية، مانهاتن | MIT | الميناء ومانهاتن مجرّبات |
 | [NoirConseil/noir-blender-scripts](https://github.com/NoirConseil/noir-blender-scripts) | قرية شتوية بالليل، محرّك سيارة مقطوع، كارت شاشة، كيبورد، ساعة. كلها كود بايثون | MIT | غير مجرّب |
 | [KayKit City Builder Bits](https://github.com/KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0) | 41 ملف glTF: بنايات وشوارع وسيارات كرتونية، تدخل three.js مباشرة | CC0 | غير مجرّب |
 | [doorlessai/explainer-video](https://github.com/doorlessai/explainer-video) | 132 قالب Three.js وCanvas لفيديوهات الشرح | MIT | غير مجرّب |

@@ -8,62 +8,63 @@
   {
    "at": 0,
    "loc": [
-    0,
-    -40,
-    60
+    -14.2,
+    -14.5,
+    1.75
    ],
    "look": [
-    0,
-    150,
-    10
+    -8.5,
+    50,
+    13
    ]
   },
   {
    "at": 1,
    "loc": [
-    0,
-    -30,
-    58
+    -13.2,
+    -11.6,
+    1.95
    ],
    "look": [
-    0,
-    150,
-    10
+    -8.6,
+    50,
+    10.5
    ]
   }
  ],
- "lens": 26,
+ "lens": 25,
  "ease": true,
  "clip": [
-  1,
+  0.2,
   9000
  ],
  "plates": [
   0,
-  0.5,
   1
  ],
+ "freeze": 36,
+ "movers": "traffic",
  "sun": {
-  "elevation": 27.0,
-  "shadow_direction": -57.5,
-  "strength": 6.9,
+  "elevation": 15.0,
+  "shadow_direction": -84,
+  "strength": 6.2,
   "color": [
    1,
-   0.83,
-   0.64
+   0.7,
+   0.42
   ]
  },
  "sky": {
-  "strength": 0.115,
-  "saturation": 0.52
+  "strength": 0.15,
+  "saturation": 0.8
  },
  "sunmap": {
   "center": [
-   10,
-   30,
-   60
+   0,
+   90,
+   50
   ],
-  "size": 460
+  "size": 420
  },
  "modules": [
   "tower",
@@ -86,7 +87,23 @@
   "traffic",
   "people"
  ],
- "remove": [],
+ "remove": [
+  "crowd",
+  "gulls",
+  "pigeons",
+  "paper"
+ ],
  "reflection": 0,
- "shadow": 0.45
+ "shadow": 0.5,
+ "ground": {
+  "z0": -0.1,
+  "z1": 0.22,
+  "xmax": 1000000000.0,
+  "z": 0.02
+ },
+ "toon": {
+  "gamma": 1.04,
+  "contrast": 0.06,
+  "saturation": 1.32
+ }
 }

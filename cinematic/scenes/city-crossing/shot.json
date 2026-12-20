@@ -1,0 +1,109 @@
+{
+ "fps": 24,
+ "frames": 72,
+ "aspect": 0.5625,
+ "solve": "",
+ "float": 0,
+ "camera_keys": [
+  {
+   "at": 0,
+   "loc": [
+    -14.2,
+    -14.5,
+    1.75
+   ],
+   "look": [
+    -8.5,
+    50,
+    13
+   ]
+  },
+  {
+   "at": 1,
+   "loc": [
+    -13.2,
+    -11.6,
+    1.95
+   ],
+   "look": [
+    -8.6,
+    50,
+    10.5
+   ]
+  }
+ ],
+ "lens": 25,
+ "ease": true,
+ "clip": [
+  0.2,
+  9000
+ ],
+ "plates": [
+  0,
+  1
+ ],
+ "freeze": 36,
+ "movers": "traffic",
+ "sun": {
+  "elevation": 15.0,
+  "shadow_direction": -84,
+  "strength": 6.2,
+  "color": [
+   1,
+   0.7,
+   0.42
+  ]
+ },
+ "sky": {
+  "strength": 0.15,
+  "saturation": 0.8
+ },
+ "sunmap": {
+  "center": [
+   0,
+   90,
+   50
+  ],
+  "size": 420
+ },
+ "modules": [
+  "tower",
+  "tower_roof",
+  "r1",
+  "r1_roof",
+  "r2",
+  "r2_roof",
+  "signs",
+  "mid",
+  "triple",
+  "backdrop",
+  "street",
+  "trees",
+  "traffic",
+  "people",
+  "casters"
+ ],
+ "moving_collections": [
+  "traffic",
+  "people"
+ ],
+ "remove": [
+  "crowd",
+  "gulls",
+  "pigeons",
+  "paper"
+ ],
+ "reflection": 0,
+ "shadow": 0.5,
+ "ground": {
+  "z0": -0.1,
+  "z1": 0.22,
+  "xmax": 1000000000.0,
+  "z": 0.02
+ },
+ "toon": {
+  "gamma": 1.04,
+  "contrast": 0.06,
+  "saturation": 1.32
+ }
+}
