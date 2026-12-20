@@ -87,7 +87,7 @@ const face = (g, cx, cy, expr, look = 0, o = {}) => {
     const ek = o.blink && !['dash', 'happy', 'chev', 'wink'].includes(F.eyes[i]) ? 'dash' : F.eyes[i];
     EYES[ek](g, cx + s * ex + lx, ey, s);
     if (!o.noBrows) { const [di, dout, arch] = F.brows[i], by = ey - 38, a = [cx + s * 12 + lx, by + di], b = [cx + s * 46 + lx, by + dout];
-      line(g, qc(a, [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2 - arch], b), 7.5, o.browCol ?? FC); }
+      const bp = qc(a, [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2 - arch], b); if (o.taper) limbStroke(g, bp, 9.2, 5.2, o.browCol ?? FC); else line(g, bp, 7.5, o.browCol ?? FC); }
   });
   if (F.sweat) { P(g, [[cx + 62, cy - 52], [cx + 54, cy - 36], [cx + 62, cy - 28], [cx + 70, cy - 36]]); fillLine(g, "#8fd0f5", 3.5, FC); }
   const mx = cx + lx * 0.6, my = cy + 28;

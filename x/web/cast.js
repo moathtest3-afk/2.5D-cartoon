@@ -32,6 +32,38 @@ OUTFIT.stripe = (g, b, o) => { g.fillStyle = "#ffd23f"; g.fillRect(b.x0 - 20, b.
   g.fillStyle = "#2f5fa8"; g.fillRect(b.x0 - 20, b.y1 - 40, b.w + 40, 60); line(g, [[b.x0 - 20, b.y1 - 40], [b.x1 + 20, b.y1 - 40]], 4);
   for (const s of [-1, 1]) { P(g, [[b.cx + s * 34, b.y0 - 10], [b.cx + s * 50, b.y0 - 10], [b.cx + s * 52, b.y0 + 110], [b.cx + s * 38, b.y0 + 110]]); fillLine(g, "#24a08c", 3.5); } };
 PROPS.istikan = (g, x, y) => { ell(g, x, y + 20, 26, 7, "#f4f0ff", 3.5); P(g, [[x - 14, y - 26], [x + 14, y - 26], [x + 8, y - 4], [x + 13, y + 16], [x - 13, y + 16], [x - 8, y - 4]]); fillLine(g, "#b5401c", 4, FC); g.fillStyle = "#ffe9c9"; g.fillRect(x - 11, y - 24, 22, 7); };
+// ---------- tailored suit (pro): real construction, front and back ----------
+// line weights: silhouette 11-14 (rig), construction 3 (lapel, collar, hem), stitching and seams 2.2 in a darker tint of the cloth, never black
+const goldAnchor = (g, x, y, k = 1) => { const pa = () => { g.beginPath(); g.moveTo(x, y - 5 * k); g.lineTo(x, y + 10 * k); g.moveTo(x - 5.5 * k, y - 2 * k); g.lineTo(x + 5.5 * k, y - 2 * k); g.moveTo(x - 9 * k, y + 3 * k); g.quadraticCurveTo(x - 8 * k, y + 11 * k, x, y + 11 * k); g.quadraticCurveTo(x + 8 * k, y + 11 * k, x + 9 * k, y + 3 * k); g.moveTo(x + 3.6 * k, y - 8.6 * k); g.arc(x, y - 8.6 * k, 3.6 * k, 0, 7); };
+  g.lineCap = "round"; g.lineJoin = "round"; pa(); g.lineWidth = 6.6 * k; g.strokeStyle = "#2a1c12"; g.stroke(); pa(); g.lineWidth = 3.3 * k; g.strokeStyle = "#f2c230"; g.stroke(); g.fillStyle = "rgba(255,250,220,0.9)"; g.beginPath(); g.arc(x - 1.2 * k, y - 0.5 * k, 1.1 * k, 0, 7); g.fill(); };
+OUTFIT.tailored = (g, b, o) => { const c = o.top ?? "#2b2f3d", y = b.y0, cx = b.cx, hem = b.y1 - 44, pants = o.pants ?? mulc(c, 0.74), seam = mulc(c, 0.55), lap = mulc(c, 1.2), sh = o.shirt ?? "#f6f3ee";
+  g.fillStyle = c; g.fillRect(b.x0 - 20, y - 20, b.w + 40, b.h + 40);
+  // trousers under the jacket hem, with the open quarters at the front
+  g.fillStyle = pants; g.fillRect(b.x0 - 20, hem, b.w + 40, 80); P(g, [[cx - 15, hem + 1], [cx + 1, hem - 40], [cx + 17, hem + 1]]); g.fill();
+  line(g, [[cx + 1, hem - 2], [cx + 1, b.y1 + 10]], 2.2, mulc(pants, 0.62));
+  line(g, [[b.x0 - 20, hem], [cx - 15, hem]], 3.4); line(g, [[cx + 17, hem], [b.x1 + 20, hem]], 3.4);
+  line(g, qc([cx - 15, hem], [cx - 3, hem - 14], [cx - 1, hem - 52]), 3); line(g, qc([cx + 17, hem], [cx + 4, hem - 12], [cx + 1, hem - 40]), 3);
+  // shirt, collar and tie (the knot sits below the chin so it is seen)
+  P(g, [[cx - 46, y + 16], [cx + 46, y + 16], [cx, y + 124]]); fillLine(g, sh, 0);
+  if (o.tie) { const t = o.tie, bl = [[cx - 6.5, y + 58], [cx + 6.5, y + 58], [cx + 13, y + 104], [cx, y + 120], [cx - 13, y + 104]]; P(g, bl); fillLine(g, t, 3);
+    clip(g, bl, () => { for (let k = 0; k < 4; k++) line(g, [[cx - 20, y + 64 + k * 17], [cx + 20, y + 80 + k * 17]], 3.2, mulc(t, 0.72)); });
+    P(g, [[cx - 11.5, y + 39], [cx + 11.5, y + 39], [cx + 7.5, y + 59], [cx - 7.5, y + 59]]); fillLine(g, mulc(t, 1.12), 3); line(g, [[cx - 2, y + 62], [cx + 1, y + 72]], 2, mulc(t, 0.62)); }
+  for (const s of [-1, 1]) { P(g, [[cx + s * 4, y + 34], [cx + s * 36, y + 24], [cx + s * 27, y + 64], [cx + s * 10, y + 52]]); fillLine(g, "#ffffff", 2.6); }
+  // notch lapels with a soft drop shadow so they read as a raised layer; wearer's left over right
+  const lapel = (s) => [[cx + s * 46, y + 14], [cx + s * 64, y + 20], [cx + s * 49, y + 54], [cx + s * 36, y + 60], [cx + s * 49, y + 75], [cx - s * 2, y + 128]];
+  for (const s of [-1, 1]) { P(g, lapel(s).map(([px, py]) => [px + s * 3, py + 4.5])); g.fillStyle = mulc(c, 0.66); g.fill(); P(g, lapel(s)); fillLine(g, lap, 3); line(g, [[cx + s * 36, y + 60], [cx + s * 26, y + 55]], 2.6); }
+  // buttons, pockets, pocket square, lapel pin
+  for (const by of [y + 138, y + 163]) { ell(g, cx - 1, by, 5.2, 5.2, mulc(c, 0.48), 2.2); ell(g, cx - 2.6, by - 1.6, 1.5, 1.5, "rgba(255,255,255,0.6)", 0); }
+  for (const s of [-1, 1]) { P(g, [[cx + s * 27, y + 150], [cx + s * 64, y + 147], [cx + s * 64, y + 160], [cx + s * 28, y + 163]]); fillLine(g, mulc(c, 1.09), 2.2, seam); }
+  P(g, [[cx + 32, y + 100], [cx + 32, y + 92.5], [cx + 58, y + 89], [cx + 58, y + 97]]); fillLine(g, "#fdfcf8", 2.2); line(g, [[cx + 29, y + 101], [cx + 60, y + 97]], 3, seam);
+  if (o.pin) goldAnchor(g, cx + 33, y + 76, 0.95); };
+OUTFIT_BACK.tailored = (g, b, o) => { const c = o.top ?? "#2b2f3d", y = b.y0, cx = b.cx, hem = b.y1 - 44, seam = mulc(c, 0.55), top = (x) => y + 51 - 15 * (x / 50) ** 2, xs = Array.from({ length: 33 }, (_, i) => -72 + i * 4.5);
+  // shirt collar peeking over the jacket collar, centre seam, shaped side seams, single vent, trouser crease
+  P(g, [...xs.map((x) => [cx + x, top(x) - 6.5]), ...[...xs].reverse().map((x) => [cx + x, top(x) + 2])]); fillLine(g, "#ffffff", 2.4);
+  P(g, [...xs.map((x) => [cx + x, top(x)]), ...[...xs].reverse().map((x) => [cx + x, top(x) + 16])]); fillLine(g, mulc(c, 1.2), 3);
+  line(g, [[cx, y + 68], [cx, hem - 50]], 2.2, seam); for (const s of [-1, 1]) line(g, qc([cx + s * 44, y + 66], [cx + s * 30, y + 118], [cx + s * 40, hem - 2]), 2.2, seam);
+  P(g, [[cx, hem - 50], [cx + 9, hem + 1], [cx, hem + 1]]); fillLine(g, mulc(c, 0.7), 0); line(g, [[cx, hem - 50], [cx, hem]], 3); line(g, [[cx, hem - 50], [cx + 9, hem]], 2.2, seam);
+  line(g, [[cx, hem + 2], [cx, b.y1 + 10]], 2.2, mulc(o.pants ?? mulc(c, 0.74), 0.62)); };
 export const CASTX = {
   // street cast (burger)
   thief:  { kid: true, outfit: "stripe", hat: "cap", hatCol: "#2f7fe0", backpack: "#24a08c" },
@@ -40,7 +72,8 @@ export const CASTX = {
   lady:   { outfit: "dress", top: "#e0457b", hairStyle: "long", hair: "#5a2f22" },
   builder: { outfit: "vest", top: "#ff8a1f", hat: "hardhat", hatCol: "#f5c02e", moustache: "#3a2a22" },
   teen:   { outfit: "hoodie", top: "#2aa7b8", hairStyle: "curly", hair: "#1e1714" },
-  amer:   { outfit: "suit", top: "#1f2c4d", shirt: "#f6f3ee", tie: "#9b2335", hair: "#b9b6b0", shoes: "#16130f", pin: true },
+  amer:   { outfit: "tailored", top: "#1f2c4d", shirt: "#f6f3ee", tie: "#9b2335", hair: "#b9b6b0", hairStyle: "parted", browCol: "#4a4440", shoes: "#16130f", pin: true, pro: true },
+  amer0:  { outfit: "suit", top: "#1f2c4d", shirt: "#f6f3ee", tie: "#9b2335", hair: "#b9b6b0", shoes: "#16130f", pin: true },   // the design before the pro pass, kept for comparison
   pm:     { outfit: "suit", top: "#3a3d45", shirt: "#eef2f6", tie: "#2f6fb0", hair: "#2a2320", moustache: "#2a2320", shoes: "#16130f" },
   aide1:  { outfit: "suit", top: "#5a4a3a", shirt: "#f6f3ee", tie: "#d08a2a", hair: "#3a2a22", glasses: "round" },
   aide2:  { outfit: "suit", top: "#2f5a4a", shirt: "#f6f3ee", tie: "#e0c14e", hairStyle: "bald", moustache: "#5a4a40" },
@@ -81,7 +114,7 @@ export const CASTX = {
 };
 const K_CH = 1.1;
 export const drawChar = (g, who, o = {}) => { const c = CASTX[who] || CASTX.cit1; g.save(); g.translate(300, o.pose === "sit" ? 790 : 975); g.scale(K_CH, K_CH);
-  if (NEEDS_TURN(o)) { rickTurn(g, c, o); g.restore(); return; }
+  if (NEEDS_TURN(o) || c.pro) { rickTurn(g, c, o); g.restore(); return; }   // pro details only exist in the turning rig
   rick(g, c, o);
   if (c.pin) { const by = (o.pose === "sit" ? -225 : -480) + 74; ell(g, 40, by, 10, 10, "#f0c040", 3); ell(g, 40, by, 4.5, 4.5, "#e0641a", 0); }
   g.restore(); };
