@@ -25,22 +25,25 @@ export async function buildCanyon(E) {
   const soft = (seed, amp = 0.07, n = 22) => { const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'), q = P.rng(seed); g.fillStyle = '#ffffff'; g.fillRect(0, 0, 256, 256);
     for (let i = 0; i < n; i++) { const x = q() * 256, y = q() * 256, rad = 40 + q() * 80, dk = q() < 0.6; for (const [ox, oy] of [[0, 0], [256, 0], [-256, 0], [0, 256], [0, -256]]) { const gr = g.createRadialGradient(x + ox, y + oy, 0, x + ox, y + oy, rad); gr.addColorStop(0, dk ? `rgba(120,105,90,${amp * 2})` : `rgba(255,255,255,${amp * 3})`); gr.addColorStop(1, 'rgba(160,150,140,0)'); g.fillStyle = gr; g.fillRect(0, 0, 256, 256); } } return c; };
   const SM = (seed, color, rx = 1, ry = 1, amp) => texM(soft(seed, amp), rx, ry, color);
-  const mat = { gnd: SM(31, '#cbc2b3', 3, 3), gnd2: SM(32, '#c5bcad', 3, 3), ballast: SM(35, '#9d978d', 1, 6), sleeper: col('#5f4b3c'), plank: SM(37, '#d8c3a2', 2, 2, 0.05),
-    mud: SM(38, '#e8d2aa', 1, 1, 0.05), cream: SM(39, '#efe6d3', 2, 1, 0.04), floor: SM(40, '#ddd5c6', 2, 6, 0.05), rail: col('#6d7178'), shine: col('#aab0b9') };
+  const MT = cfg.theme === 'mountain', TH = (a, b) => (MT ? b : a);
+  const mat = { gnd: SM(31, TH('#cbc2b3', '#a9b28f'), 3, 3), gnd2: SM(32, TH('#c5bcad', '#a2ab89'), 3, 3), ballast: SM(35, '#9d978d', 1, 6), sleeper: col('#5f4b3c'), plank: SM(37, '#d8c3a2', 2, 2, 0.05),
+    mud: SM(38, TH('#e8d2aa', '#cfc8b8'), 1, 1, 0.05), cream: SM(39, '#efe6d3', 2, 1, 0.04), floor: SM(40, '#ddd5c6', 2, 6, 0.05), rail: col('#6d7178'), shine: col('#aab0b9') };
   // sandstone in four close tones, cooling and darkening with depth: the same band at the same height everywhere
   const mixc = (a, b, t) => '#' + new THREE.Color(a).lerp(new THREE.Color(b), t).getHexString();
-  const TONES = ['#bdab95', '#ad9a85', '#c6b5a0', '#a3907c'], DEEP = '#66707f', STRATA = TONES;
+  const TONES = MT ? ['#9d9d93', '#8c8e86', '#a7a79c', '#878a83'] : ['#bdab95', '#ad9a85', '#c6b5a0', '#a3907c'], DEEP = MT ? '#55606b' : '#66707f', STRATA = TONES;
   const rockAt = (k, n = 8) => mixc(TONES[k % 4], DEEP, Math.pow(k / (n - 1), 1.3) * 0.72);
   const rockM = Array.from({ length: 8 }, (_, k) => SM(50 + k, rockAt(k), 3, 1, 0.05));
 
   // ---------- shared pieces ----------
   const cloud = (g, x, y, z, s) => { const c = G(g, x, y, z); for (const [dx, dy, dz, q] of [[0, 0, 0, 1], [1.3, -0.1, 0.2, 0.75], [-1.3, -0.15, 0.1, 0.8], [0.5, 0.45, -0.2, 0.7], [-0.5, 0.35, 0.1, 0.6]]) { const m = new THREE.Mesh(new THREE.SphereGeometry(4 * q * s, 12, 8), basic('#ffffff', { fog: false })); m.position.set(dx * 4 * s, dy * 4 * s, dz * 4 * s); m.scale.y = 0.55; m.userData.ndSkip = true; c.add(m); } return c; };
-  const palm = (g, x, z, h = 6, lean = 0.5) => { const p = G(g, x, 0, z); const n = 7; for (let i = 0; i < n; i++) { const t = i / (n - 1); C(p, 0.26 - t * 0.08, 0.3 - t * 0.08, h / n + 0.06, i % 2 ? '#8a6038' : '#7a5230', lean * t * t, h * (t + 0.5 / n) * (n - 1) / n, 0, 9); }
+  const tree = (g, x, z, h = 6) => { const p = G(g, x, 0, z), k = h / 6; C(p, 0.18 * k, 0.26 * k, 1.6 * k, '#6a4a32', 0, 0.8 * k, 0, 8); if ((Math.abs(x * 7 + z * 3) | 0) % 3) { for (let i = 0; i < 3; i++) add(new THREE.ConeGeometry((1.7 - i * 0.42) * k, 2.0 * k, 9), col(i % 2 ? '#4d7a46' : '#43703f'), 0, (1.9 + i * 1.15) * k, 0, p); } else { S(p, 1.5 * k, '#5a8a4a', 0, 2.9 * k, 0, 1, 0.9, 1); S(p, 1.0 * k, '#4f7f42', 0.8 * k, 2.4 * k, 0.4 * k); } return p; };
+  const palm = (g, x, z, h = 6, lean = 0.5) => { if (MT) return tree(g, x, z, h); const p = G(g, x, 0, z); const n = 7; for (let i = 0; i < n; i++) { const t = i / (n - 1); C(p, 0.26 - t * 0.08, 0.3 - t * 0.08, h / n + 0.06, i % 2 ? '#8a6038' : '#7a5230', lean * t * t, h * (t + 0.5 / n) * (n - 1) / n, 0, 9); }
     const top = G(p, lean, h * 0.93, 0); for (let i = 0; i < 9; i++) { const a = i / 9 * PI * 2 + 0.3, f = S(top, 1, i % 2 ? '#4f9a3e' : '#3f8a36', Math.cos(a) * 1.25, -0.25, Math.sin(a) * 1.25, 1.5, 0.09, 0.36); f.rotation.set(0, -a, -0.42); }
     for (let i = 0; i < 5; i++) S(top, 0.18, '#d98a2a', Math.cos(i * 1.3) * 0.3, -0.35, Math.sin(i * 1.3) * 0.3); return p; };
-  const bush = (g, x, z, s = 1) => { S(g, 0.5 * s, '#9a9a52', x, 0.25 * s, z, 1.3, 0.7, 1.1); S(g, 0.36 * s, '#b0a85a', x + 0.4 * s, 0.2 * s, z + 0.2 * s, 1.1, 0.7, 1); };
-  const ROCKC = ['#a39480', '#8f816f', '#b5a691', '#99897a', '#ada08c']; const rock = (g, x, y, z, s) => { const m = add(new THREE.DodecahedronGeometry(s, 0), col(ROCKC[Math.floor(r() * 5)]), x, y + s * 0.25, z, g); m.scale.set(rr(0.9, 1.5), rr(0.55, 1.0), rr(0.8, 1.3)); m.rotation.y = r() * 3; return m; };
-  const mesa = (g, x, z, w, h, d) => { const L = []; for (let i = 0; i < 5; i++) { const k = 1 - i * 0.11; rockLayer(g, w * k, h / 5, d * k, x + rr(-1, 1), h / 5 * (i + 0.5), z + rr(-1, 1), 4 - i); } return L; };
+  const bush = (g, x, z, s = 1) => { S(g, 0.5 * s, TH('#9a9a52', '#6f8f4e'), x, 0.25 * s, z, 1.3, 0.7, 1.1); S(g, 0.36 * s, TH('#b0a85a', '#7f9c58'), x + 0.4 * s, 0.2 * s, z + 0.2 * s, 1.1, 0.7, 1); };
+  const ROCKC = MT ? ['#8f9088', '#7e8079', '#a0a096', '#88897f', '#979990'] : ['#a39480', '#8f816f', '#b5a691', '#99897a', '#ada08c']; const rock = (g, x, y, z, s) => { const m = add(new THREE.DodecahedronGeometry(s, 0), col(ROCKC[Math.floor(r() * 5)]), x, y + s * 0.25, z, g); m.scale.set(rr(0.9, 1.5), rr(0.55, 1.0), rr(0.8, 1.3)); m.rotation.y = r() * 3; return m; };
+  const peak = (g, x, z, w, h) => { const m = add(new THREE.ConeGeometry(w * 0.55, h * 1.7, 7), rockM[2], x, h * 0.85, z, g, { cast: false }); m.rotation.y = r() * 3; const sn = add(new THREE.ConeGeometry(w * 0.55 * 0.3, h * 1.7 * 0.3, 7), col('#f4f6f8'), x, h * 1.7 - h * 0.255 + 0.05, z, g, { cast: false }); sn.rotation.y = m.rotation.y; const gr = add(new THREE.ConeGeometry(w * 0.62, h * 0.5, 7), col('#7d9466'), x, h * 0.25, z, g, { cast: false }); gr.rotation.y = m.rotation.y; };
+  const mesa = (g, x, z, w, h, d) => { if (MT) return peak(g, x, z, Math.max(w, d), h * 1.4); const L = []; for (let i = 0; i < 5; i++) { const k = 1 - i * 0.11; rockLayer(g, w * k, h / 5, d * k, x + rr(-1, 1), h / 5 * (i + 0.5), z + rr(-1, 1), 4 - i); } return L; };
   const rockLayer = (g, w, h, d, x, y, z, ci) => add(tbox(w, h, d, 30), rockM[Math.max(0, Math.min(3, ci))], x, y, z, g, { cast: false });
   const barrel = (g, x, z, c = '#8a5a34') => { C(g, 0.34, 0.3, 0.86, c, x, 0.43, z, 12); for (const y of [0.18, 0.68]) C(g, 0.35, 0.35, 0.06, '#3a3d45', x, y, z, 12); };
   const crate = (g, x, y, z, s = 0.8, c = '#b88a54') => { const m = B(g, s, s, s, c, x, y + s / 2, z); B(g, s + 0.03, 0.08, s + 0.03, '#7a5434', x, y + s * 0.2, z); B(g, s + 0.03, 0.08, s + 0.03, '#7a5434', x, y + s * 0.8, z); m.rotation.y = r() * 0.4; return m; };
@@ -87,8 +90,8 @@ export async function buildCanyon(E) {
     // rim lips and loose rocks along both edges
     for (let z = 60; z > -240; z -= rr(7, 15)) { rock(g, 5.0 + rr(-0.5, 0.4), 0.05, z, rr(0.5, 1.1)); rock(g, 45.0 + rr(-0.4, 0.5), 0.05, z + rr(-3, 3), rr(0.5, 1.1)); }
     // the abyss: blue floor, a thin river and haze sheets so the bottom is never seen
-    B(g, 60, 0.4, 460, '#44586c', 25, -66.6, -70, { cast: false }); const riv = new THREE.Mesh(box(5, 0.1, 460), basic('#86b4d2')); riv.position.set(25, -65.7, -70); g.add(riv);
-    for (const [y, o] of [[-22, 0.22], [-34, 0.3], [-46, 0.38], [-57, 0.5]]) { const hz = new THREE.Mesh(new THREE.PlaneGeometry(50, 460), basic('#8fa2b6', { transparent: true, opacity: o, depthWrite: false })); hz.rotation.x = -PI / 2; hz.position.set(25, y, -70); hz.userData.ndSkip = true; g.add(hz); }
+    B(g, 60, 0.4, 460, TH('#44586c', '#3f5f5a'), 25, -66.6, -70, { cast: false }); const riv = new THREE.Mesh(box(MT ? 9 : 5, 0.1, 460), basic(TH('#86b4d2', '#8fd0d6'))); riv.position.set(25, -65.7, -70); g.add(riv);
+    for (const [y, o] of [[-22, 0.22], [-34, 0.3], [-46, 0.38], [-57, 0.5]]) { const hz = new THREE.Mesh(new THREE.PlaneGeometry(50, 460), basic(TH('#8fa2b6', '#9fb8b4'), { transparent: true, opacity: o, depthWrite: false })); hz.rotation.x = -PI / 2; hz.position.set(25, y, -70); hz.userData.ndSkip = true; g.add(hz); }
     // far mesas and buttes
     for (const [x, z, w, h, d] of [[-70, -150, 60, 34, 50], [-120, -40, 50, 26, 70], [-60, -260, 90, 44, 40], [120, -170, 70, 38, 60], [150, -30, 50, 28, 80], [110, -280, 100, 48, 40], [25, -330, 140, 30, 30], [-34, -70, 16, 15, 20], [-40, 22, 20, 12, 26], [86, -80, 18, 17, 22], [92, 10, 24, 13, 30], [-30, -120, 12, 20, 12], [78, -140, 12, 23, 12]]) mesa(g, x, z, w, h, d);
     H.clouds = []; for (let i = 0; i < 9; i++) H.clouds.push(cloud(g, -160 + i * 42, 62 + (i % 3) * 12, -210 - (i % 2) * 50, 1.3 + (i % 3) * 0.5));
@@ -108,6 +111,7 @@ export async function buildCanyon(E) {
     { const wb = G(g, -3.6, 0, -2.6); B(wb, 0.7, 0.3, 1.0, '#5a7a8a', 0, 0.55, 0); const w = C(wb, 0.25, 0.25, 0.1, '#26262c', 0, 0.25, -0.65, 12); w.rotation.z = PI / 2; for (const sx of [-1, 1]) { const b = B(wb, 0.05, 0.05, 1.3, '#7a5434', sx * 0.3, 0.5, 0.55); b.rotation.x = 0.2; } wb.rotation.y = 0.5; }
     for (const [x, z, c] of [[-11, -14, '#f7f0dc'], [-15, -8, '#e9d9b0'], [-13.5, -19, '#f7f0dc']]) { const t = add(new THREE.ConeGeometry(2.1, 2.5, 4), col(c), x, 1.25, z, g); t.rotation.y = PI / 4 + r() * 0.3; B(g, 0.5, 1.1, 0.06, '#5a3a24', x, 0.55, z + 1.52); C(g, 0.04, 0.04, 0.5, '#7a5434', x, 2.7, z, 6); }
     for (const [x, z, h] of [[-9, 16, 6.5], [-16.5, 3, 7.5], [-20, -14, 6], [-11, -44, 7], [-22, 26, 6.5], [-7.5, -62, 6], [-18, -70, 7.5]]) palm(g, x, z, h, x % 2 ? 0.6 : -0.5);
+    if (MT) { for (let i = 0; i < 34; i++) tree(g, rr(-70, -24), rr(-170, 30), rr(5, 9)); for (let i = 0; i < 30; i++) tree(g, rr(EX + 24, EX + 70), rr(-170, 30), rr(5, 9)); }
     for (let i = 0; i < 26; i++) bush(g, rr(-40, -3.5), rr(-120, 40), rr(0.7, 1.5)); for (let i = 0; i < 16; i++) rock(g, rr(-36, -4), 0.05, rr(-110, 40), rr(0.25, 0.6));
     sign(['شركة سكك الرافدين'], 4.4, 0.95, g, -4.6, 3.3, -20, { bg: '#1f8a8f', fg: '#fff6d8', frameCol: '#f0c040', frame: 0.16 }); for (const dx of [-1.8, 1.8]) C(g, 0.08, 0.1, 2.9, '#6a4a32', -4.6 + dx, 1.45, -20.06, 8);
     // the contract stage: first line home takes it all
