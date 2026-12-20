@@ -26,3 +26,8 @@ cs_*.jpg
 /*/web/toon.js
 !/x/web/**
 !/fig/web/main.js
+# cinematic/
+cinematic/scenes/*/stills/
+cinematic/scenes/*/frames/
+!cinematic/scenes/*/demo.mp4
+*.blend

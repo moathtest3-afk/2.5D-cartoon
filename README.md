@@ -116,3 +116,7 @@ ffmpeg -framerate 30 -i fr/f%05d.jpg -c:v libx264 -crf 17 -pix_fmt yuv420p out.m
 ## الرخصة
 
 عدّة الستايل الأصلية (Ricks Clips Style Kit) من @caesarscales برخصة MIT — شوف `LICENSE` و `THIRD_PARTY_NOTICES.md`. القصص والمشاهد والشخصيات هنا أصلية.
+
+## المشاهد السينمائية (`cinematic/`)
+
+يحط شخصياتنا الـ2D داخل مشاهد [cinematic-city-blender](https://github.com/Prithvi-Web/cinematic-city-blender) الواقعية، بكاميرا تتحرك بعمق حقيقي. مشهد الميناء جاهز ويترندر بلا بلندر: `node cinematic/engine/render.mjs cinematic/scenes/harbour-test stills 0,36,71`. الشرح الكامل والحدود: [`cinematic/README.md`](cinematic/README.md). مصادر ثانية للمشاهد والأصول: [`SOURCES.md`](SOURCES.md).
