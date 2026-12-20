@@ -18,6 +18,6 @@ rep('  if (o.laurel) HATS.laurel(g, hcx, hcy, o);',
     '  if (hk && hk !== "bald") { g.save(); g.globalAlpha = 0.42; line(g, qc([hcx - 74, hcy - 50], [hcx - 62, hcy - 92], [hcx - 24, hcy - 104]), 8, "#ffffff"); g.globalAlpha = 0.6; ell(g, hcx - 78, hcy - 30, 4, 6, "#ffffff", 0); g.restore(); }\n'
     '  else { g.save(); g.globalAlpha = 0.9; line(g, qc([hcx - 70, hcy - 44], [hcx - 58, hcy - 78], [hcx - 30, hcy - 88]), 6, "#ffffff"); g.restore(); }\n'
     '  if (o.laurel) HATS.laurel(g, hcx, hcy, o);')
-ext=open(ROOT + '/characters/rick_ext.js').read(); views=open(ROOT + '/characters/rick_views.js').read(); cast=open(ROOT + '/x/web/cast.js').read()
-open(ROOT + '/x/web/toon.js','w').write(base+r+ext+views+cast)
+ext=open(ROOT + '/characters/rick_ext.js').read(); views=open(ROOT + '/characters/rick_views.js').read(); beasts=open(ROOT + '/characters/beasts.js').read(); cast=open(ROOT + '/x/web/cast.js').read()
+open(ROOT + '/x/web/toon.js','w').write(base+r+ext+views+beasts+cast)
 print('toon built')
