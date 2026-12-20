@@ -46,6 +46,7 @@ x/                 المحرّك المشترك
   web/sk.js        عدّة القصة: cam, mkActors, arm, pop, nod, put, mkStory, talkOf, LIGHTS
   web/cast.js      طاقم الشخصيات (CASTX) و drawChar
   web/toon.js      ناتج build_toon.py (جاهز)
+burger/ views/     مشهد سرقة البركر (3 ث) وتجربة الجهات (4 ث)، بلا صوت
 khor/ nego/ rail/ offer/   المشاريع الأربعة: story.js, env.js, spec/segs/comp.json, track.json
 fig/web/main.js    مجسم ثلاثي الأبعاد حقيقي (شخصية النائب عامر على القاعدة) — 90 فريم
 scripts/           خط التركيب
@@ -67,12 +68,15 @@ assets/ data/      صور، خطوط، تصحيحات الكلمات، تتبّ�
 | `rail` | سكة وقطار وبوابة حدود وتقاطع صفوان | `train` `wheels` `boom` `red` `arrow` `trucks` |
 | `oil` | مصفى وبراميل | `barrels` `coins` `arrowUp` `flame` |
 | `press` | مؤتمر صحفي | `trophy` `flashes` |
+| `street` | شارع عراقي ببسطة بركر (تفاصيله تحت) | `burger` `crate` `toms` `taxi` `pigeons` ... |
 
 لافتات القصة العامة: `CFG[set].signs = { id: [lines, w, h, opts] }` وتطلع بـ `H.s[id]` (`opts.tail` ذيل فقاعة، `opts.pole` عمود).
 
 أعلام `flag`: `iq` `kw` `tr` `ir` `cn` أو لون. مجسّمات جاهزة: `palm` `ship` `house` `crane` `contStack` `trophy` `chair` `shelf` `chandelier` `mic` `tree` `cloud` `birds` `paperDoc` `stampMesh`.
 
 ## الشخصيات (`cast.js`)
+
+طاقم الشارع: `thief` (الولد) `chef` `haji` `lady` `builder` `teen`
 
 `amer` `pm` `aide1-2` `iq1-2` `kw1-3` `judge1-3` `clerk` `fisher` `worker` `cit1-3` `ng` `ir1-3` `captain` `eng` `doctor` `prof` `oilman` `boss` `boss2` `boss3` `surveyor` `cn1-2` `press1-3` `gov1-2`
 
@@ -81,6 +85,63 @@ assets/ data/      صور، خطوط، تصحيحات الكلمات، تتبّ�
 - الأغراض: `book` `briefcase` `clipboard` `coffee` `coin` `flask` `magnifier` `phone` `pipe` `scroll` `wrench` `bill` `cash` `cigar` `envelope` `folder` `gavel` `paper`.
 - القبعات: `hair` `bald` `spiky` `hardhat` `pilot` `straw` `flatcap` `cap` `long` `ghutra`.
 - بعد أي تعديل على `cast.js`: `python3 ~/c25d/x/build_toon.py`.
+
+## الشخصية من كل الجهات (`characters/rick_views.js`)
+
+![كل الجهات](docs/turnaround.jpg)
+
+كل شخصية بالطاقم (القديمة والجديدة) تلتف 360 درجة: قدّام، 45، جانب، 45 من ورا، ظهر، وكل زاوية بينهم. ما تحتاج رسمة جديدة لكل جهة: الوجه ينلف على كرة والملابس على أسطوانة، والأيدي والرجلين والقبعات محسوبة 3D.
+
+**القاعدة: أي شخصية تمشي أو تركض أو تحچي ويّا أحد لازم تلتفت لجهتها. ممنوع المشي الجانبي بوجه أمامي.**
+
+```js
+import { headingOf, viewTo, turn } from './sk.js';
+const cp = camAt(f).pos, p = path(f);
+A('amer', { view: viewTo(cp, p, headingOf(path, f)), walk: metres / 1.1 % 1, run: 0, L: 'swing', R: 'swing', lean: 3 }, p);
+```
+
+| الخيار | شنو يسوي |
+|---|---|
+| `view` | درجة الالتفات: 0 قدّام، 45، 90 جانب لليمين، 180 ظهر، والسالب لليسار |
+| `viewTo(كاميرا, موقع, اتجاه)` | يحسب `view` لحاله من اتجاه الشخصية بالعالم وموقع الكاميرا |
+| `headingOf(path, f)` | اتجاه المشي من المسار |
+| `turn(من, إلى, t)` | التفاتة ناعمة بين اتجاهين |
+| `walk` + `run` | طور الخطوة (من المسافة حتى ما تزحلق الرجل: دورة ≈ 0.6م مشي، 1.1م ركض) وقوة الركض 0–1 |
+| أذرع `swing` و`fwd` | تمرجح ويّا المشي، ومد اليد لقدّام (تأشير، مسك، دفع) |
+| `lean` | ميلان الجسم باتجاه الركض |
+
+- بدون `view` ترسم الشخصية بالرسمة الأمامية الأصلية، فالمشاريع القديمة ما تتغيّر (مفحوصة: فرق صفر).
+- بالجانب الوجه يبقى مايل شوية للكاميرا (`FACETURN`) حتى تبين عين وحلگ.
+- ورقة جهات لأي شخصية: `node x/turnaround.mjs out.jpg amer,pm "0,45,90,135,180"`. سوّيها لأي شخصية جديدة قبل الفيديو.
+- مثال كامل: `views/` (ملاحقة حول صندوق، الكل يلتفت).
+
+## الشارع العراقي (`street.js`) وموديلات KayKit (`kaykit.js`)
+
+![سرقة البركر](docs/burger.jpg)
+
+`USE: ['street']` بالقصة يكفي. الإضاءة: `lightFor = () => STREET_LIGHT`. الأسماء من `CFG.street = { stand, taxi, shops: [4], blades: [4], signs }`. بـ`animate` ابدي بـ`SETS.street.anim(f)`.
+
+مقابض `H`: `burger` `crate` `toms[20]` `taxi` `wheels` `farCar` `stand` `palms` `flags` `pigeons` `smoke` `dust` `bang` `crumbs`، ودوال `H.puff` (غبار) `H.fly` (الحمام يطير) `H.set`. المشهد المثال: `burger/`.
+
+**اللي انبنى بالكود:** بسطة البركر بمظلتها وشوّايتها، اللافتات العربية، النخل، السبالت، الزينة، الغسيل، القبة والمنارتين، الحمام، البالوعات، أرصفة ملوّنة، الغيوم، الدخان والغبار والشرار، وطبقة رسم (طابوگ، تشقق أسفلت، ظل تحت البنايات) فوق ألوان الموديلات.
+
+**اللي مستورد:** موديلات KayKit، رخصة CC0 (تجاري بلا ذكر مصدر)، داخل `x/web/models/kaykit/`:
+
+| الاسم | شنو بيها | الحالة |
+|---|---|---|
+| `city` | 41: بنايات، شوارع، سيارات، أعمدة | مرفوعة هنا |
+| `restaurant` | 144: أكل، صناديق خضرة، مطبخ، طاولات | مرفوعة هنا |
+| `furniture` | 53: غرف، أسرّة، مكاتب، رفوف | مرفوعة هنا |
+| `halloween` | 63: مقبرة وأجواء ليل | مرفوعة هنا |
+| `medieval` | 221: قرية وقلاع وطبيعة | `bash x/kaykit_fetch.sh medieval` |
+| `dungeon` | 203: سراديب، كنوز، براميل | `bash x/kaykit_fetch.sh dungeon` |
+| `space` | 57: قاعدة فضاء | `bash x/kaykit_fetch.sh space` |
+| `prototype` | 72: أشكال أساسية | `bash x/kaykit_fetch.sh prototype` |
+| `adventurers` `skeletons` | شخصيات 3D وأدواتها | `bash x/kaykit_fetch.sh adventurers` |
+
+بأي مشهد: `const kit = await createKit(E); await kit.put('furniture', 'couch', g, x, y, z, 0.75, rotY)`. الأسماء والأحجام بـ`x/web/models/kaykit/index.json`.
+
+**مصادر ثانية (مو مرفوعة):** [Quaternius](https://quaternius.com) CC0: مدينة حديثة (فوق 300 قطعة) وقرية قديمة، و[Kenney](https://kenney.nl/assets) CC0. تنزيلها من الموقع، وملفات glTF تنحط بمجلد جديد جوّا `models/kaykit/` وبعدها `python3 x/kaykit_index.py`.
 
 ## مجسم ثلاثي الأبعاد (`fig/`)
 
@@ -112,6 +173,9 @@ ffmpeg -framerate 30 -i fr/f%05d.jpg -c:v libx264 -crf 17 -pix_fmt yuv420p out.m
 - مجموعات الكابشن لا تعبر بين جملتين: علم القطع، أو فراغ أكبر من 0.85 ث.
 - إذا مصدر مقطع البث مو صالح (تصوير شخص ثاني يهتز): خيار `still` بالتركيب يحط صورة ثابتة بزوم بطيء.
 - المجسم: خطوط تقاطع المجسمات تتسنّن حتى ويّا MSAA، فالتنعيم ×2 (رندر بضعف الحجم وتصغير). الحد الأسود بطريقة الهيكل المقلوب (`BackSide`).
+
+- الجهات: لا ترسم أعمدة الوجه مباشرة على الكارت (تطلع خطوط شفافة): لفّها على شبكة بكسل صحيحة وبعدها ارسمها مرة وحدة.
+- موديلات KayKit: تأثير الانفجار والغبار خلف الشخصية مو قدّام وجهها، والغبار والغيوم بلا حبر (`ndSkip`) حتى ما تبين مثل البيض.
 
 ## الرخصة
 

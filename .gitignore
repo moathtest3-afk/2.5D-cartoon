@@ -24,6 +24,11 @@ cs_*.jpg
 /*/web/sets.js
 /*/web/sk.js
 /*/web/toon.js
+/*/web/street.js
+/*/web/kaykit.js
+/*/web/models
+/burger/web/index.html
+/views/web/index.html
 !/x/web/**
 !/fig/web/main.js
 # cinematic/

@@ -35,3 +35,11 @@ export const mkStory = ({ SHOTS, CAMS, KICKS = [], FOVK = 1.5, offs = {}, dof = 
   return { shotAt, camAt, dofAt, lightFor };
 };
 export const talkOf = (ENV) => (f) => { const e = ENV[f] || 0; return e > 0.55 ? 1 : e > 0.2 ? 0.4 : 0; };
+
+// ---------- direction: which side of the character the camera sees ----------
+/** heading (degrees) of a path fn f -> [x, y, z]: 0 = walking toward +z, 90 = toward +x */
+export const headingOf = (path, f, d = 1.5) => { const a = path(f - d), b = path(f + d); return Math.atan2(b[0] - a[0], b[2] - a[2]) * 180 / Math.PI; };
+/** opts.view for a character at pos heading h, seen from camera position cp. Stepped by 3 degrees so the card redraws only when it matters */
+export const viewTo = (cp, pos, h) => { let v = h - Math.atan2(cp[0] - pos[0], cp[2] - pos[2]) * 180 / Math.PI; v = ((v + 180) % 360 + 360) % 360 - 180; return Math.round(v / 3) * 3 || 0.01; }; // never exactly 0: the turning rig stays on, so nothing pops
+/** turn smoothly between headings (shortest way) */
+export const turn = (h0, h1, t) => { const d = ((h1 - h0 + 540) % 360) - 180; return h0 + d * sm(clamp(t)); };
