@@ -430,7 +430,12 @@ export function buildSets(E) {
     for (let i = 0; i < 5; i++) cloud(g, -110 + i * 52, 46 + (i % 2) * 12, -215 - (i % 2) * 25, 1.5 + (i % 3) * 0.4);
     H.stars = G(g, 0, 0, 0); { const sm_ = new THREE.MeshBasicMaterial({ color: '#fff6d8', fog: false }); for (let i = 0; i < 110; i++) { const m = new THREE.Mesh(new THREE.SphereGeometry(0.28 + r() * 0.42, 6, 4), sm_); m.position.set(-270 + r() * 540, 26 + r() * 170, -250 - r() * 30); m.userData.ndSkip = true; H.stars.add(m); } } H.stars.visible = false;
     H.birds = birds(g, 4, 0, 11, -30);
-    SETS.jurf.anim = (f, night) => { H.stars.visible = !!night; flyBirds(H.birds, f, 0, 12, -34, 10); H.moored.forEach((b, i) => { b.position.y = Math.sin(f * 0.08 + i * 2) * 0.06; b.rotation.z = Math.sin(f * 0.06 + i) * 0.04; }); };
+    // a moon to crane to, and water effects the story places itself: H.rip (flat rings) and H.drops (splash drops)
+    H.moon = new THREE.Mesh(new THREE.SphereGeometry(9, 24, 16), new THREE.MeshBasicMaterial({ color: '#f6f0d2', fog: false })); H.moon.position.set(...(cj.moon || [-34, 74, -235])); H.moon.userData.ndSkip = true; g.add(H.moon); H.moon.visible = false;
+    { const c1 = new THREE.Mesh(new THREE.SphereGeometry(2.2, 12, 8), new THREE.MeshBasicMaterial({ color: '#e2d9b4', fog: false })); c1.position.set(-2.5, 2, 8); c1.scale.z = 0.2; H.moon.add(c1); const c2 = c1.clone(); c2.position.set(3, -3, 8); c2.scale.setScalar(0.6); c2.scale.z = 0.12; H.moon.add(c2); H.moon.children.forEach((m) => (m.userData.ndSkip = true)); }
+    H.rip = []; for (let i = 0; i < 10; i++) { const m = new THREE.Mesh(new THREE.RingGeometry(0.82, 1, 28), new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0.7, side: THREE.DoubleSide, depthWrite: false })); m.rotation.x = -Math.PI / 2; m.userData.ndSkip = true; m.visible = false; g.add(m); H.rip.push(m); }
+    H.drops = []; for (let i = 0; i < 18; i++) { const m = new THREE.Mesh(new THREE.SphereGeometry(0.12, 8, 6), new THREE.MeshBasicMaterial({ color: '#f4fbff', transparent: true, opacity: 0.9 })); m.userData.ndSkip = true; m.visible = false; g.add(m); H.drops.push(m); }
+    SETS.jurf.anim = (f, night) => { H.stars.visible = H.moon.visible = !!night; flyBirds(H.birds, f, 0, 12, -34, 10); H.moored.forEach((b, i) => { b.position.y = Math.sin(f * 0.08 + i * 2) * 0.06; b.rotation.z = Math.sin(f * 0.06 + i) * 0.04; }); };
   }
 
   // generic story signs: CFG[set].signs = { id: [lines, w, h, opts] }  -> H.s[id] (hidden until the story places it)
