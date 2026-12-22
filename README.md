@@ -129,6 +129,16 @@ assets/ data/      صور، خطوط، تصحيحات الكلمات، تتبّ�
 - خيارات وجه جديدة: `mst: "handlebar"` أو `"walrus"` لشكل الشوارب، `loupe: true` عدسة ساعاتي، `smear: true` لطخة على الخد. كلها اختيارية، وباقي الطاقم مفحوص: بلا أي تغيير.
 - درس: النقشة على الثوب لا تعبر |x| = 62، لأن الحافة تنمط بالجانب وتطلع خطوط.
 
+## طاقم المدينة الثلجية القديمة
+
+![المدينة الثلجية](docs/snowtown_people.jpg)
+
+`henry` `martha` `otto` `greta` `edmund` `hakim`. الورقة: `node x/castsheet.mjs x/sheets/snowtown_people.json out.jpg`.
+
+- لبس (قدّام وظهر): `dafina` `widow` `nightshirt` `robdesham` `shawl` `hakim`. قبعات: `mobcap` `mourning`. أغراض: `misha` (مسحاة) `teacup` `shobak` `shahada`.
+- خيارات وجه: `monocle` `sleepmask` `lashes` `earrings` و`braid: "#لون"` ضفيرة على الكتف.
+- درس: `hairStyle: "long"` يطلع من قدّام مثل اللحية جوّه الحنچ، استعمل `braid` للنساء.
+
 ## الشخصية من كل الجهات (`characters/rick_views.js`)
 
 ![كل الجهات](docs/turnaround.jpg)
