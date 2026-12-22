@@ -136,6 +136,7 @@ const SETS = buildSets(E);
 if (E.use && E.use.includes('street')) SETS.street = await (await import('./street.js')).buildStreet(E); // loaded only when a story asks for it
 if (E.use && E.use.includes('canyon')) Object.assign(SETS, await (await import('./canyon.js')).buildCanyon(E)); // وادي السكة والمحطة
 if (E.use && E.use.some((u) => ['cabin', 'terminal', 'flight'].includes(u))) Object.assign(SETS, await (await import('./air.js')).buildAir(E)); // المطار والطيارة
+if (E.use && E.use.includes('ship')) Object.assign(SETS, await (await import('./ship.js')).buildShip(E)); // سفينة وبحر متحرك
 for (const k in SETS) world.add(SETS[k].g);
 // ---------- cards ----------
 const CW = 1200, CH = 2000, CM = 2.25; // canvas px, card height in metres (design 600x1000 -> 2.25 m)
