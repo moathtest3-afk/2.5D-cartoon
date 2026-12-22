@@ -136,6 +136,8 @@ const SETS = buildSets(E);
 if (E.use && E.use.includes('street')) SETS.street = await (await import('./street.js')).buildStreet(E); // loaded only when a story asks for it
 if (E.use && E.use.includes('canyon')) Object.assign(SETS, await (await import('./canyon.js')).buildCanyon(E)); // وادي السكة والمحطة
 if (E.use && E.use.some((u) => ['cabin', 'terminal', 'flight'].includes(u))) Object.assign(SETS, await (await import('./air.js')).buildAir(E)); // المطار والطيارة
+if (E.use && E.use.includes('snowtown')) Object.assign(SETS, await (await import('./snowtown.js')).buildSnowtown(E)); // المدينة الثلجية القديمة
+if (E.use && E.use.includes('treeroad')) Object.assign(SETS, await (await import('./treeroad.js')).buildTreeroad(E)); // شارع الشجرة
 if (E.use && E.use.includes('ship')) Object.assign(SETS, await (await import('./ship.js')).buildShip(E)); // سفينة وبحر متحرك
 for (const k in SETS) world.add(SETS[k].g);
 // ---------- cards ----------
@@ -237,6 +239,7 @@ function drawActors(list, cam) {
     c.mesh.visible = true; c.mesh.position.set(a.x, a.y, a.z);
     const s = a.s || 1; c.mesh.scale.set(s * (a.flip ? -1 : 1), s, s);
     c.mesh.rotation.set(0, Math.atan2(cam.position.x - a.x, cam.position.z - a.z) + (a.yaw || 0), a.roll || 0);
+    if (a.rot) c.mesh.rotation.set(...a.rot); // lying flat, or any fixed direction
     c.mat.color.set(a.tint || '#ffffff'); c.mat.opacity = a.alpha ?? 1;
     c.mesh.castShadow = a.shadow !== false; c.mesh.renderOrder = a.order || 2;
     if (a.blob !== false) { c.blob.visible = true; c.blob.position.set(a.x, (a.ground ?? 0) + 0.02, a.z); c.blob.scale.set(0.95 * s, 0.6 * s, 1); }
@@ -265,6 +268,7 @@ window.renderFrame = (f) => {
   STORY.animate(f, SETS, E);
   placeSun(L, new THREE.Vector3(...(C.shadowAt || C.look)));
   drawActors(STORY.actorsAt(f, T), camera);
+  if (SETS[S.set].face) SETS[S.set].face(camera); // halos turn to the camera
   sky.position.copy(camera.position);
   const D = STORY.dofAt(f);
   // pass A: colour
