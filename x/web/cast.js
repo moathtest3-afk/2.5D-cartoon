@@ -233,6 +233,7 @@ PROPS.goldneedle = (g, x, y) => { g.save(); g.translate(x, y); g.rotate(0.5); li
 PROPS.scissors = (g, x, y) => { g.save(); g.translate(x, y); g.rotate(0.35); for (const s of [-1, 1]) { ell(g, s * 19, 34, 17, 21, null, 8); P(g, [[s * 9, 14], [s * -2, 14], [s * -17, -92], [s * -9, -88]]); fillLine(g, "#dfe5ec", 5, FC); } ell(g, 0, 4, 6, 6, "#c9a23a", 3); g.restore(); };
 PROPS.threads = (g, x, y) => { for (const [i, c] of [[0, "#7fa6cf"], [1, "#e9edf2"], [2, "#c9d9ea"]]) { const q = qc([x - 34 + i * 6, y - 14 + i * 12], [x + 4, y + 46 + i * 10], [x + 40 - i * 5, y - 12 + i * 12]); line(g, q, 14, FC); line(g, q, 7.5, c); } };
 PROPS.onethread = (g, x, y) => { const q = [...qc([x, y + 34], [x - 34, y - 24], [x + 4, y - 60]), ...qc([x + 4, y - 60], [x + 40, y - 96], [x + 6, y - 140])]; line(g, q, 16, FC); line(g, q, 8.5, "#7fa6cf"); };
+PROPS.orange = (g, x, y) => { ell(g, x, y - 14, 34, 33, "#f08a2a", 6); ell(g, x - 10, y - 26, 8, 6, "rgba(255,255,255,0.55)", 0); ell(g, x + 8, y - 48, 14, 7, "#4f9a48", 4); };
 PROPS.breadp = (g, x, y) => { ell(g, x, y - 8, 46, 26, "#d9964a", 6); line(g, [[x - 20, y - 12], [x - 6, y + 2]], 4, "#a8642a"); line(g, [[x + 2, y - 18], [x + 16, y - 4]], 4, "#a8642a"); };
 // ================= طاقم «زيت العاصفة» (بحّارة البصرة والقراصنة) =================
 HATS.laffa = (g, cx, cy, o) => { const c = o.hatCol ?? "#fbf6e8", k = o.hatPat ?? "#d8a93f"; g.save(); g.translate(cx, cy);
