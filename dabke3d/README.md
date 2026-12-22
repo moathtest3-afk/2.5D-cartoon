@@ -4,8 +4,9 @@
 
 - `web/rig.js` الهيكل: وركبة وكوع بـ IK، ملابس (بنطرون، دشداشة، عباية)، وجوه `happy neutral shock stern sly`.
 - `web/cast.js` الطاقم: `jasim` شرطي المرور، `sattar` أبو الكباب، `hajja`، `kid`، `alien` (عگاله يضوي أخضر/أحمر بـ `agal`)، `drummer`، `piper`، و`man(i)` ناس عشوائيين.
-- `web/moves.js` الرقصات على الضربة: `chobi` (8 ضربات)، `copDance`، `bellyDance`، `hajjaDance`، `alienDance`، و`walk clap cheer scared`.
+- `web/moves.js` الرقصات على الضربة: `chobi` (8 ضربات: خطوات ورفسة، وبعدها نزلة بالركب ويه هز چتاف)، `copDance`، `bellyDance`، `hajjaDance`، `alienDance`، و`walk clap cheer scared`.
 - `web/world.js` الساحة والسفينة والفضاء والقصاصات والغبار. `sign(نص, عرض, ارتفاع, خلفية, لون)` لأي لافتة.
+- الكابشن جمل من `tl.json`: `lines:[{a,b,w:[{s,a,b,c?,br?}]}]`، والكلمة المنطوقة تنوّر.
 - `web/story.js` مثال قصير. ثابت الإيقاع `B` (ثانية للضربة) لازم يطابق الموسيقى.
 
 التشغيل: `npm i three@0.170` وبعدها `node render.mjs stills 1,5,9,13 out` أو `node render.mjs video 0 540 fr`.

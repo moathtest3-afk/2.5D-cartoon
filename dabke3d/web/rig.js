@@ -90,11 +90,21 @@ export class Rig{
     const bm=mat('#2a1638');this.brows=[-1,1].map(s=>{const b=rbox(h*.24,h*.055,h*.06,h*.025,bm,s*h*.2,h*.7,h*.43);b.rotation.y=s*.35;H.add(b);return b});
     const mg=this.stache=new THREE.Group();for(const k of[-1,1]){const pts=[[0,0],[.12,.02],[.24,-.03],[.34,.05],[.38,.13]];const cv=new THREE.CatmullRomCurve3(pts.map(p=>V(k*p[0]*h,p[1]*h,-Math.abs(p[0])*h*.35)));for(let i=0;i<14;i++){const t=i/13;const p=cv.getPoint(t);const r=h*lerp(.062,.015,t*t);const m=sph(r,bm,p.x,p.y,p.z);mg.add(m)}}mg.position.set(0,h*.29,h*.47);H.add(mg);
     this.mouth=sph(h*.09,mat('#4a1030'),0,h*.17,h*.385,1.3,.5,.5);H.add(this.mouth);
-    // shmagh + glowing agal
-    const cm=mat('#fff',{map:shmaghTex(9),side:THREE.DoubleSide});const cap=new THREE.Mesh(new THREE.SphereGeometry(h*.535,36,16,0,7,0,Math.PI*.36),cm);cap.position.y=h*.5;cap.scale.set(1.05,1.02,1);cap.castShadow=true;H.add(cap);
-    this.drape=new Loft(6,26,2.4,cm);{const uv=[];for(let r=0;r<6;r++)for(let s=0;s<=26;s++)uv.push(s/26*.9,r/6*.45);uv.push(0,0,0,0);this.drape.g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2))}
-    H.add(this.drape.mesh);this.drape.set([0,1,2,3,4,5].map(i=>{const t=i/5;return{o:V(0,h*lerp(.7,-.16,t),-h*lerp(.03,.26,Math.sqrt(t))),x:V(1,0,0),z:V(0,0,1),w:h*lerp(.5,.6,t),d:h*lerp(.47,.36,t)}}));
-    this.ag=[-1,1].map(s=>{const m=new THREE.MeshBasicMaterial({color:'#222'});const g=new THREE.Group();for(const y of[0,.075]){const t=new THREE.Mesh(new THREE.TorusGeometry(h*.475,h*.036,12,30,Math.PI),m);t.rotation.set(Math.PI/2,0,s>0?-Math.PI/2:Math.PI/2);t.position.y=y*h;t.scale.set(1.03,1,1);g.add(t)}g.position.y=h*.8;H.add(g);return m});
+    // shmagh: folded cloth with a front crease and a white fringe
+    const cm=mat('#fff',{map:shmaghTex(9),side:THREE.DoubleSide,shininess:12});const cg=new THREE.SphereGeometry(h*.535,64,22,0,7,0,Math.PI*.345);{const p=cg.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i);const t=clamp(1-(y/(h*.535)-.35)/.65),a=Math.atan2(x,z);const f=1+.016*Math.sin(a*13)*t*t;const cr=Math.exp(-Math.pow(a/.16,2))*Math.pow(t,3);p.setXYZ(i,x*f,y+cr*h*.045,z*f+cr*h*.03)}cg.computeVertexNormals()}
+    const cap=new THREE.Mesh(cg,cm);cap.position.y=h*.5;cap.scale.set(1.05,1.02,1);cap.castShadow=true;H.add(cap);
+    this.drape=new Loft(7,64,2.3,cm);{const uv=[];for(let r=0;r<7;r++)for(let s=0;s<=64;s++)uv.push(s/64*.9,r/7*.5);uv.push(0,0,0,0);this.drape.g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2))}
+    H.add(this.drape.mesh);this.drape.set([0,1,2,3,4,5,6].map(i=>{const t=i/6;return{o:V(0,h*lerp(.7,-.2,t),-h*lerp(.13,.27,Math.sqrt(t))),x:V(1,0,0),z:V(0,0,1),w:h*lerp(.5,.62,t),d:h*lerp(.38,.36,t)}}));
+    // agal: two stacked twisted-cord rings, gold bindings, a light seam between them, tassels behind
+    const gold=mat('#e9b23a',{shininess:150,specular:0xffe9a8});const Ag=new THREE.Group();Ag.position.set(0,h*.79,-h*.012);Ag.rotation.x=-.1;H.add(Ag);
+    this.ag=[-1,1].map(s=>{const rope=new THREE.MeshPhongMaterial({color:'#17161c',shininess:70,specular:0x8a8a96});const led=new THREE.MeshBasicMaterial({color:'#3a3222'});const g=new THREE.Group();const a0=s>0?-Math.PI/2:Math.PI/2;
+      const R=(y)=>h*(.487-Math.max(0,y)*.25);
+      for(const y of[-.012,.082])for(let k=0;k<4;k++){const pts=[];for(let i=0;i<=90;i++){const a=a0+i/90*Math.PI,q=i/90*Math.PI*17+k*Math.PI/2,rr=h*.024;const r=R(y)+Math.cos(q)*rr;pts.push(V(Math.cos(a)*r*1.03,y*h+Math.sin(q)*rr,Math.sin(a)*r))}const m=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),180,h*.0235,7),rope);m.castShadow=true;g.add(m)}
+      const seam=new THREE.Mesh(new THREE.TorusGeometry(h*.497,h*.0125,8,60,Math.PI),led);seam.rotation.set(Math.PI/2,0,0);seam.rotation.z=s>0?-Math.PI/2:Math.PI/2;seam.scale.set(1.03,1,1);seam.position.y=h*.036;g.add(seam);
+      for(const y of[-.012,.082])for(const a of[.27,.73]){const t=new THREE.Mesh(new THREE.TorusGeometry(h*.05,h*.012,8,22),gold);const an=a0+a*Math.PI;t.position.set(Math.cos(an)*R(y)*1.03,y*h,Math.sin(an)*R(y));t.rotation.y=-an;const t2=t.clone();t.scale.z=1.9;g.add(t)}
+      // tassel
+      const cord=new THREE.CatmullRomCurve3([V(s*.12*h,.0,-.49*h),V(s*.36*h,-.12*h,-.5*h),V(s*.56*h,-.34*h,-.3*h),V(s*.6*h,-.62*h,-.16*h)]);const cd=new THREE.Mesh(new THREE.TubeGeometry(cord,30,h*.013,7),mat('#17161c'));g.add(cd);const e=cord.getPoint(1);g.add(sph(h*.034,gold,e.x,e.y,e.z));const ts=new THREE.Mesh(new THREE.CylinderGeometry(h*.022,h*.045,h*.15,14),mat('#17161c'));ts.position.set(e.x,e.y-h*.09,e.z);ts.castShadow=true;g.add(ts);const tb=new THREE.Mesh(new THREE.TorusGeometry(h*.03,h*.009,6,18),gold);tb.rotation.x=Math.PI/2;tb.position.set(e.x,e.y-h*.045,e.z);g.add(tb);
+      Ag.add(g);return{rope,led}});
   }
   face(k,extra={}){if(this.fm)this.fm.map=faceTex(k,{...(this.o.fo||{}),...extra})}
   pose(P){const D=this.D,k=this.leg/.81,o=this.o;
