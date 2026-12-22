@@ -115,8 +115,10 @@ const rickTurnBody = (g, o, opts = {}) => {
     else { ell(g, ex, 8, w, 17, HEAD, 5); line(g, qc([ex - w * 0.2, 0], [ex + w * 0.5, 8], [ex - w * 0.2, 15]), 3, FC);  } } }
   if ((o.beard || o.chinWrap) && cs > -0.45) beard();
   if (cs > -0.8) {
-    g.save(); P(g, sup(0, 0, 101, 97, 2.05, 2.25, 60)); g.clip(); wrapTurn(g, 2, 101, -110, 130, thF, (k) => { k.save(); k.translate(0, -8); k.scale(1.2, 1.2); k.translate(0, 8); face(k, 0, 0, expr, look, { blink: opts.blink, talk: opts.talk, moustache: o.moustache, goatee: o.goatee, browCol: o.browCol ?? (o.beard && hs === "bald" ? "#9a958c" : LINE), taper: !!o.pro }); k.restore();
+    g.save(); P(g, sup(0, 0, 101, 97, 2.05, 2.25, 60)); g.clip(); wrapTurn(g, 2, 101, -110, 130, thF, (k) => { k.save(); k.translate(0, -8); k.scale(1.2, 1.2); k.translate(0, 8); face(k, 0, 0, expr, look, { blink: opts.blink, talk: opts.talk, moustache: o.moustache, mst: o.mst, goatee: o.goatee, browCol: o.browCol ?? (o.beard && hs === "bald" ? "#9a958c" : LINE), taper: !!o.pro }); k.restore();
       if (o.glasses === "goggles") { line(k, [[-100, 6], [100, 6]], 9, "#3b3f52"); for (const s of [-1, 1]) ell(k, s * 30, 10, 22, 20, "rgba(190,232,255,0.55)", 5); } else if (o.glasses === "aviator") { for (const s of [-1, 1]) { P(k, [[s * 6, -4], [s * 54, -6], [s * 50, 20], [s * 30, 28], [s * 10, 16]]); fillLine(k, "#2a2f3a", 3.5); } } else if (o.glasses === "round") { for (const s of [-1, 1]) ell(k, s * 30, 10, 20, 18, "rgba(255,255,255,0.25)", 4); }
+      if (o.loupe) { line(k, qc([-101, -30], [0, -66], [101, -30]), 9, "#5a3b2a"); ell(k, 34, -50, 23, 21, "#c99a3a", 4.5); ell(k, 34, -50, 14, 13, "#bfe3ee", 3); ell(k, 29, -55, 4.5, 3.5, "#ffffff", 0); }   // watchmaker's loupe pushed up on the forehead
+      if (o.smear) { for (const [x, y, w, r] of [[58, 34, 20, -0.5], [64, 46, 12, -0.5]]) ell(k, x, y, w, 5, "rgba(38,32,40,0.78)", 0, r); }   // a smear of clock oil on the cheek
       if (o.glasses) { line(k, [[-10, 6], [10, 6]], 4, FC); for (const s of [-1, 1]) line(k, [[s * 50, 4], [s * 99, 2]], 5, FC); } }); g.restore();
     g.save(); if (o.beard || o.chinWrap) { g.beginPath(); g.rect(-130, -130, 260, 172); g.clip(); } inkRing(g, hp, 14 * weight, 0.35, Math.PI * 0.5, FC); g.restore(); } // the outline stays whole over a wrapped mouth
   // ----- hair and hats -----

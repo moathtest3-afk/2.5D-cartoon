@@ -119,6 +119,16 @@ assets/ data/      صور، خطوط، تصحيحات الكلمات، تتبّ�
 - `size` بالطاقم = حجم الوحش داخل صندوگ التصميم 600×1000 (أم الصلفوطي 0.68 حتى تسع أجنحتها). الحجم بالمشهد من `s` مال الكارت: تقريباً السعلوة 1.6، أم الصلفوطي 3، والبشر 1.3.
 - ورقة تصميم بأسماء عربية لأي طاقم: `node x/castsheet.mjs x/sheets/saaluwa_beasts.json out.jpg` (الوصف بملف JSON: كروت، أسماء، وضعيات).
 
+## طاقم السوگ البغدادي القديم
+
+![السوگ البغدادي](docs/souq_people.jpg)
+
+`razzouqi` (ساعاتي) `mukhtar` (و`mukhtarZ` نفسه ببقعة على ثوبه) `salman` (فانيلة وبيجامة بازة) `umnajm` `gahwachi` `sayegh`. الورقة: `node x/castsheet.mjs x/sheets/souq_people.json out.jpg`.
+
+- لبس جديد (قدّام وظهر): `saati` `mukhtar` `bijama` `wardi` `yelek` `sayegh`. قبعات: `jarrawiya` (جراوية بغدادية) `faisaliya` (سدارة). أغراض: `towerkey` `naal` `tray` `goldbag`.
+- خيارات وجه جديدة: `mst: "handlebar"` أو `"walrus"` لشكل الشوارب، `loupe: true` عدسة ساعاتي، `smear: true` لطخة على الخد. كلها اختيارية، وباقي الطاقم مفحوص: بلا أي تغيير.
+- درس: النقشة على الثوب لا تعبر |x| = 62، لأن الحافة تنمط بالجانب وتطلع خطوط.
+
 ## الشخصية من كل الجهات (`characters/rick_views.js`)
 
 ![كل الجهات](docs/turnaround.jpg)

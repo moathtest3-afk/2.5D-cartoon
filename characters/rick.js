@@ -91,8 +91,11 @@ const face = (g, cx, cy, expr, look = 0, o = {}) => {
   });
   if (F.sweat) { P(g, [[cx + 62, cy - 52], [cx + 54, cy - 36], [cx + 62, cy - 28], [cx + 70, cy - 36]]); fillLine(g, "#8fd0f5", 3.5, FC); }
   const mx = cx + lx * 0.6, my = cy + 28;
-  if (o.moustache) { for (const s of [-1, 1]) { P(g, [...qc([mx + s * 2, my - 12], [mx + s * 22, my - 18], [mx + s * 34, my - 2]), ...qc([mx + s * 34, my - 2], [mx + s * 38, my - 14], [mx + s * 30, my - 16]), [mx + s * 36, my - 12], ...qc([mx + s * 30, my - 6], [mx + s * 16, my - 4], [mx + s * 2, my - 4])]); fillLine(g, o.moustache, 3, FC); } }
-  RMOUTH[o.talk ? (o.talk > 0.5 ? 'o' : 'small') : F.mouth](g, mx, my + (o.moustache ? 4 : 0));
+  if (o.moustache && o.mst === "handlebar") { for (const s of [-1, 1]) { P(g, [...qc([mx, my - 15], [mx + s * 26, my - 24], [mx + s * 44, my - 6]), ...qc([mx + s * 44, my - 6], [mx + s * 56, my + 2], [mx + s * 60, my - 20]), ...qc([mx + s * 60, my - 20], [mx + s * 70, my + 12], [mx + s * 44, my + 9]), ...qc([mx + s * 44, my + 9], [mx + s * 20, my + 8], [mx, my - 1])]); fillLine(g, o.moustache, 3, FC); line(g, qc([mx + s * 12, my - 12], [mx + s * 30, my - 14], [mx + s * 44, my]), 2.2, mulc(o.moustache, 2.2)); } }
+  else if (o.moustache && o.mst === "walrus") { P(g, [...qc([mx, my - 18], [mx + 34, my - 26], [mx + 50, my + 12]), ...qc([mx + 50, my + 12], [mx + 40, my + 20], [mx + 26, my + 8]), ...qc([mx + 26, my + 8], [mx + 12, my + 4], [mx, my + 2]), ...qc([mx, my + 2], [mx - 12, my + 4], [mx - 26, my + 8]), ...qc([mx - 26, my + 8], [mx - 40, my + 20], [mx - 50, my + 12]), ...qc([mx - 50, my + 12], [mx - 34, my - 26], [mx, my - 18])]); fillLine(g, o.moustache, 3.4, FC);
+    for (const d of [-32, -18, -6, 6, 18, 32]) line(g, [[mx + d * 0.7, my - 13], [mx + d * 1.12, my + 1 + Math.abs(d) * 0.18]], 2.2, mulc(o.moustache, 0.76)); }
+  else if (o.moustache) { for (const s of [-1, 1]) { P(g, [...qc([mx + s * 2, my - 12], [mx + s * 22, my - 18], [mx + s * 34, my - 2]), ...qc([mx + s * 34, my - 2], [mx + s * 38, my - 14], [mx + s * 30, my - 16]), [mx + s * 36, my - 12], ...qc([mx + s * 30, my - 6], [mx + s * 16, my - 4], [mx + s * 2, my - 4])]); fillLine(g, o.moustache, 3, FC); } }
+  RMOUTH[o.talk ? (o.talk > 0.5 ? 'o' : 'small') : F.mouth](g, mx, my + (o.moustache ? (o.mst ? 13 : 4) : 0));
   if (o.goatee) { P(g, [[mx - 9, my + 18], [mx + 9, my + 18], [mx + 5, my + 38], [mx, my + 44], [mx - 5, my + 38]]); fillLine(g, o.goatee, 3, FC); }
 };
 
