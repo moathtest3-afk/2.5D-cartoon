@@ -139,6 +139,19 @@ assets/ data/      صور، خطوط، تصحيحات الكلمات، تتبّ�
 - خيارات وجه: `monocle` `sleepmask` `lashes` `earrings` و`braid: "#لون"` ضفيرة على الكتف.
 - درس: `hairStyle: "long"` يطلع من قدّام مثل اللحية جوّه الحنچ، استعمل `braid` للنساء.
 
+## أماكن المدينة الثلجية القديمة (`snowtown.js`)
+
+![أماكن المدينة الثلجية](docs/snowtown_sets.jpg)
+
+`USE: ['snowtown']` يحمّل سبع أماكن كلها بالكود: `pit` (قبر مفتوح بالغروب) `cut` (مقطع الأرض) `yard` (مقبرة بالثلج: ليل/فجر) `attic` (غرفة نوم بالعلّية) `lane` (شارع بيوت) `parlor` (صالة: ليل/نهار) `garden` (حديقة مشمسة ولافتة طريق).
+
+- الأسماء: `CFG.snowtown = { name, user, dest, userOnBoards }`. اليوزر يطلع على لافتة الطريق بس، و`userOnBoards: true` يضيفه للوحات الجرس والبيت. **معاذ يريد اليوزر قليل: مكان واحد بكل فيديو.**
+- الإضاءة: `SNOW_LIGHTS` (`night` `dawn` `sunset` `room` `roomDay` `attic` `day`). بـ`animate` ابدي بـ`SETS.<مكان>.anim(f, ليل/نهار)`.
+- `snowkit.js`: عدّة القصة: `cues` (توقيت بأسماء الكلمات) `ringAt` (دگات الجرس) `crew` (شخصيات تلتفت وتمشي) `story`.
+- بالمحرّك: خيار `rot: [x, y, z]` للشخصية يخليها تنام أو تثبت بأي اتجاه.
+- `bash x/shots.sh <مشروع> "<فريمات>" out.jpg 6` ورقة لقطات سريعة.
+- طاقم زيادة: `marthaS` (مارثا للگعدة) و`town1..5`.
+
 ## الشخصية من كل الجهات (`characters/rick_views.js`)
 
 ![كل الجهات](docs/turnaround.jpg)
