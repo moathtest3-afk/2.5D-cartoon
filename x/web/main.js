@@ -138,6 +138,7 @@ if (E.use && E.use.includes('canyon')) Object.assign(SETS, await (await import('
 if (E.use && E.use.some((u) => ['cabin', 'terminal', 'flight'].includes(u))) Object.assign(SETS, await (await import('./air.js')).buildAir(E)); // المطار والطيارة
 if (E.use && E.use.includes('snowtown')) Object.assign(SETS, await (await import('./snowtown.js')).buildSnowtown(E)); // المدينة الثلجية القديمة
 if (E.use && E.use.includes('treeroad')) Object.assign(SETS, await (await import('./treeroad.js')).buildTreeroad(E)); // شارع الشجرة
+if (E.use && E.use.includes('amlaq')) SETS.amlaq = await (await import('./amlaq.js')).buildAmlaq(E); // قرية العملاق النايم
 for (const k in SETS) world.add(SETS[k].g);
 // ---------- cards ----------
 const CW = 1200, CH = 2000, CM = 2.25; // canvas px, card height in metres (design 600x1000 -> 2.25 m)
