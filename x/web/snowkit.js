@@ -10,7 +10,7 @@ export const hitsBetween = (a, b, step, s) => { const o = []; for (let f = a; f 
 const hx = (a, b, t) => { const p = (h) => parseInt(h.slice(1), 16), x = p(a), y = p(b); return '#' + [16, 8, 0].map((s) => Math.round(lerp((x >> s) & 255, (y >> s) & 255, clamp(t))).toString(16).padStart(2, '0')).join(''); };
 export const mixCol = hx;
 export const mixLight = (A, B, t) => { const o = {}; for (const k in B) { const a = A[k] ?? B[k], b = B[k]; o[k] = typeof b === 'number' ? lerp(a, b, clamp(t)) : typeof b === 'string' && b[0] === '#' ? hx(a, b, t) : b; } return o; };
-export const TINT = { night: '#c6cfff', room: '#bcc6ff', warm: '#ffe9d2', attic: '#ffe2c4', sunset: '#ffe2cc', dawn: '#fff0ea', day: '#ffffff', roomDay: '#fff6ea', cut: '#ffffff' };
+export const TINT = { night: '#c6cfff', room: '#bcc6ff', warm: '#ffe9d2', attic: '#ffe2c4', sunset: '#ffe2cc', dawn: '#fff0ea', day: '#ffffff', roomDay: '#fff6ea', cut: '#ffffff', dusk: '#ffe0d6', storm: '#ffe4da', garage: '#fff4e4' };
 export const bob = (f, k = 0) => 0.012 * Math.sin(f * 0.11 + k);
 /** actor helpers for one frame: P(who, pos, opts, extra) raw card, S(who, pos, heading, opts, extra) turned by heading, W walking from a to b */
 export const crew = (T, f, cp, tint, s = 1.15) => { const [out, A] = mkActors(T, f); const P = (who, pos, o = {}, e = {}) => A(who, o, pos, { s, tint, ...e }), S = (who, pos, h, o = {}, e = {}) => P(who, pos, { view: viewTo(cp, pos, h), ...o }, e), toCam = (p) => face(p, cp);

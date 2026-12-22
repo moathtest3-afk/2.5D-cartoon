@@ -152,6 +152,19 @@ assets/ data/      صور، خطوط، تصحيحات الكلمات، تتبّ�
 - `bash x/shots.sh <مشروع> "<فريمات>" out.jpg 6` ورقة لقطات سريعة.
 - طاقم زيادة: `marthaS` (مارثا للگعدة) و`town1..5`.
 
+## شارع الشجرة (`treeroad.js`)
+
+![شارع الشجرة](docs/treeroad.jpg)
+![الشخصيات](docs/treeroad_people.jpg)
+
+`USE: ['treeroad']` يحمّل ثلاث أماكن بالكود: `road` (شارع بلا نهاية وشجرة چبيرة: نهار/غروب/عاصفة/ليل ومطر، وداخله كابينة سايق `H.setCock`)، `town` (شارع مدينة، موديلات KayKit)، `garage`.
+
+- السيارات: `H.cars[0..3]` و`H.pol` (سيارة المرور) و`H.truck` (كرين). الشبابيك مفتوحة والسايق ينحط بـ`userData.seat`. `userData.smash(0..1)` يعوج المقدمة، `roll(م)` يدوّر العجلات، `lights(أمام, خلف)`.
+- الشجرة: `H.tree` توگع بالدوران، و`H.stump` و`H.cut` يبقن. `H.arrow` سهم بمصابيح (`H.flash(f, شغال)`)، `H.count` عدّاد، `H.speed`، `H.over` لافتة علوية، `H.tort` سلحفاة، `H.cash`، `H.rain`، `H.burst` غبار، `H.shed` ورق.
+- الإضاءة: `TREE_LIGHTS` (`day` `dusk` `night` `storm` `garage`).
+- الشخصيات: `krane` `mudir` `amil1` `amil2` `saiq1..3`. لبس: `murur` `hivis`. غرض: `fas`.
+- **الكابشن:** معاذ يريده نازل من نص الشاشة: `y ≈ 1540` من 1920.
+
 ## الشخصية من كل الجهات (`characters/rick_views.js`)
 
 ![كل الجهات](docs/turnaround.jpg)
