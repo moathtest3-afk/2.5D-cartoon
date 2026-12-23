@@ -9,33 +9,37 @@ def moon_png(p):
     for i in range(70):
         cx,cy=r.uniform(-0.8,0.8,2); q=r.uniform(0.015,0.085); d=np.hypot(x-cx,y-cy)/q; m+=0.10*np.exp(-((d-1)/0.16)**2)-0.07*np.exp(-(d/0.8)**4)
     m*=np.sqrt(np.clip(1-rr**2*0.55,0,1)); a=np.clip((1-rr)*n/3,0,1); im=np.dstack([m*1.0,m*0.965,m*0.86,a]); cv2.imwrite(p,(np.clip(im,0,1)*255).astype(np.uint8))
-def build(fur=1.0):
+def build(fur=1.0,parts='set wires hero cat beast hand'):
     M=mats(); L=TR(-W,2.0,0,math.pi/2); R=TR(W,11.0,0,-math.pi/2); rx=lambda y:11.0-y
     lx=lambda y:y-2.0
-    dl=door(M,L,lx(3.75),0.98,1.98); w1=small_window(M,L,lx(5.05),1.12,seed=1,lit=3.4); d2=door(M,L,lx(7.9)); w2=small_window(M,L,lx(6.6),1.15,seed=2,lit=3.0); w0=small_window(M,L,lx(2.75),1.15,seed=0,lit=3.2)
-    wall(M,L,9.0,4.95,[dl,w0,w1,w2,d2],deco=[(2.28,2.36,0.03,True),(2.36,2.45,0.035,False)],seed=1)
-    shanasheel(M,L@Matrix.Translation((lx(2.55),0,2.70)),2.35,2.05,SD,4,lit=3.6,seed=1); shanasheel(M,L@Matrix.Translation((lx(5.6),0,2.48)),2.4,1.95,SD,4,lit=3.2,seed=2,wd='darkwood')
-    dr=door(M,R,rx(5.15)); w3=small_window(M,R,rx(4.0),1.15,seed=3,lit=3.2); w4=small_window(M,R,rx(6.7),1.15,seed=4,lit=3.4); w5=small_window(M,R,rx(8.6),1.2,seed=5,lit=2.6); w6=small_window(M,R,rx(2.9),1.2,seed=2,lit=3.0)
-    wall(M,R,9.0,4.6,[dr,w3,w4,w5,w6],deco=[(2.28,2.36,0.03,True),(2.36,2.45,0.035,False)],seed=2)
-    shanasheel(M,R@Matrix.Translation((rx(5.75),0,2.42)),2.5,2.0,SD,5,lit=3.5,seed=3); shanasheel(M,R@Matrix.Translation((rx(9.0),0,2.62)),2.3,1.95,SD,4,lit=3.0,seed=4,wd='darkwood')
-    paving(M,-2.0,-3.0,2.0,14.0,0.27,seed=3,water=-0.008)
-    sign(M,L,'چايخانة',lx(5.05),2.02,0.92,0.32); sign(M,R,'عطّار',rx(4.0),2.03,0.72,0.30,bg='#6b2a1c')
-    bulb_lamp(M,L,lx(4.55),2.20,0.46,16); bulb_lamp(M,R,rx(6.0),2.12,0.46,13); bulb_lamp(M,L,lx(8.6),2.2,0.4,8)
-    for a,b,s in (((-W+.1,3.2,4.9),(W-.1,4.4,4.55),0.42),((-W+.1,5.4,4.9),(W-.1,3.4,4.6),0.34),((-W+.1,7.4,4.6),(W-.1,8.0,4.6),0.3),((-W+.1,8.6,4.2),(W-.1,6.6,4.3),0.25)): wire(M,a,b,s,0.010)
-    jar(M,(-1.42,2.62,0),0.98); jar(M,(-1.28,3.02,0),0.60,rot=1); jar(M,(1.40,4.62,0),0.92); jar(M,(-1.42,6.05,0),0.85)
-    gltf('wooden_crate_01',0.95,(1.36,3.02,0.01),(0,0,1.45)); gltf('wicker_basket_01',1.2,(1.36,3.02,0.35),(0,0,1.2)); gltf('brass_pot_01',1.0,(-1.36,4.62,0),(0,0,0.4)); gltf('planter_pot_clay',1.3,(1.34,3.72,0),(0,0,0.4)); gltf('brass_vase_01',0.9,(1.42,2.62,0.0),(0,0,0.4))
+    if 'set' in parts:
+        dl=door(M,L,lx(3.75),0.98,1.98); w1=small_window(M,L,lx(5.05),1.12,seed=1,lit=3.4); d2=door(M,L,lx(7.9)); w2=small_window(M,L,lx(6.6),1.15,seed=2,lit=3.0); w0=small_window(M,L,lx(2.75),1.15,seed=0,lit=3.2)
+        wall(M,L,9.0,4.95,[dl,w0,w1,w2,d2],deco=[(2.28,2.36,0.03,True),(2.36,2.45,0.035,False)],seed=1)
+        shanasheel(M,L@Matrix.Translation((lx(2.55),0,2.70)),2.35,2.05,SD,4,lit=3.6,seed=1); shanasheel(M,L@Matrix.Translation((lx(5.6),0,2.48)),2.4,1.95,SD,4,lit=3.2,seed=2,wd='darkwood')
+        dr=door(M,R,rx(5.15)); w3=small_window(M,R,rx(4.0),1.15,seed=3,lit=3.2); w4=small_window(M,R,rx(6.7),1.15,seed=4,lit=3.4); w5=small_window(M,R,rx(8.6),1.2,seed=5,lit=2.6); w6=small_window(M,R,rx(2.9),1.2,seed=2,lit=3.0)
+        wall(M,R,9.0,4.6,[dr,w3,w4,w5,w6],deco=[(2.28,2.36,0.03,True),(2.36,2.45,0.035,False)],seed=2)
+        shanasheel(M,R@Matrix.Translation((rx(5.75),0,2.42)),2.5,2.0,SD,5,lit=3.5,seed=3); shanasheel(M,R@Matrix.Translation((rx(9.0),0,2.62)),2.3,1.95,SD,4,lit=3.0,seed=4,wd='darkwood')
+        paving(M,-2.0,-3.0,2.0,14.0,0.27,seed=3,water=-0.008)
+        sign(M,L,'چايخانة',lx(5.05),2.02,0.92,0.32); sign(M,R,'عطّار',rx(4.0),2.03,0.72,0.30,bg='#6b2a1c')
+        bulb_lamp(M,L,lx(4.55),2.20,0.46,16); bulb_lamp(M,R,rx(6.0),2.12,0.46,13); bulb_lamp(M,L,lx(8.6),2.2,0.4,8)
+    if 'wires' in parts:
+        for a,b,s in (((-W+.1,3.2,4.9),(W-.1,4.4,4.55),0.42),((-W+.1,5.4,4.9),(W-.1,3.4,4.6),0.34),((-W+.1,7.4,4.6),(W-.1,8.0,4.6),0.3),((-W+.1,8.6,4.2),(W-.1,6.6,4.3),0.25)): wire(M,a,b,s,0.010)
+    if 'set' in parts:
+        jar(M,(-1.42,2.62,0),0.98); jar(M,(-1.28,3.02,0),0.60,rot=1); jar(M,(1.40,4.62,0),0.92); jar(M,(-1.42,6.05,0),0.85)
+        gltf('wooden_crate_01',0.95,(1.36,3.02,0.01),(0,0,1.45)); gltf('wicker_basket_01',1.2,(1.36,3.02,0.35),(0,0,1.2)); gltf('brass_pot_01',1.0,(-1.36,4.62,0),(0,0,0.4)); gltf('planter_pot_clay',1.3,(1.34,3.72,0),(0,0,0.4)); gltf('brass_vase_01',0.9,(1.42,2.62,0.0),(0,0,0.4))
     # the hero, the cat, the thing
-    K=kid.mats('uneasy'); root,hd=kid.standing(K,lantern_power=arg('lp',15.0),headrot=(0.02,0.045,math.radians(9)),flame=70); root.location=(-0.03,0,0.0); root.rotation_euler=(0,0,math.radians(-6))
-    cat.build((0.56,0.42,0.0),math.radians(-14),1.12)
-    beast.build((0.08,11.7,6.15),n=fur)
-    B={'hide':D.materials['hide'],'claw':D.materials['claw']}
-    # long fingers over the roof edge on the right and round the shanasheel on the left
-    # its hand rests on the near roof on the right: four fingers hang over the cornice
-    yf,zc=3.02,4.52; ks=[1.13,1.325,1.515,1.70]; tl=[0.56,0.78,0.72,0.52]
-    beast.claw_hand(B,[(k*0.55+1.0,4.55,zc+0.62) for k in ks],[((k+0.02,yf+0.62,zc+0.46),(k,yf+0.02,zc+0.30),(k-0.012,yf-0.10,zc-tl[i]*0.52),(k-0.006,yf+0.05,zc-tl[i]*0.88)) for i,k in enumerate(ks)],th=0.086)
-    beast.fur('hb',(1.62,4.55,zc+0.60),(0.62,0.95,0.30),5000,0.34,D.materials['fur'],lambda q:q[:,1]>-0.55,0.5,9,0.5,width=0.006)
-    for i,k in enumerate(ks): beast.fur('hf',(k+0.01,yf+0.42,zc+0.42),(0.080,0.40,0.080),1500,0.12,D.materials['fur'],lambda q:q[:,2]>-0.2,0.5,20+i,0.5,width=0.005,flow=(0,-0.8,0))
-    tube('arm',catmull([(1.62,4.6,zc+0.52),(2.2,7.0,5.6),(2.6,10.5,5.2)],12),[0.36]*12+[0.5]*13,B['hide'],20)
+    if 'hero' in parts: K=kid.mats('uneasy'); root,hd=kid.standing(K,lantern_power=arg('lp',15.0),headrot=(0.02,0.045,math.radians(9)),flame=70); root.location=(-0.03,0,0.0); root.rotation_euler=(0,0,math.radians(-6))
+    if 'cat' in parts: cat.build((0.56,0.42,0.0),math.radians(-14),1.12)
+    if 'beast' in parts: beast.build((0.08,11.7,6.15),n=fur)
+    if 'hand' in parts:
+        B={'hide':D.materials['hide'],'claw':D.materials['claw']}
+        # long fingers over the roof edge on the right and round the shanasheel on the left
+        # its hand rests on the near roof on the right: four fingers hang over the cornice
+        yf,zc=3.02,4.52; ks=[1.13,1.325,1.515,1.70]; tl=[0.56,0.78,0.72,0.52]
+        beast.claw_hand(B,[(k*0.55+1.0,4.55,zc+0.62) for k in ks],[((k+0.02,yf+0.62,zc+0.46),(k,yf+0.02,zc+0.30),(k-0.012,yf-0.10,zc-tl[i]*0.52),(k-0.006,yf+0.05,zc-tl[i]*0.88)) for i,k in enumerate(ks)],th=0.086)
+        beast.fur('hb',(1.62,4.55,zc+0.60),(0.62,0.95,0.30),5000,0.34,D.materials['fur'],lambda q:q[:,1]>-0.55,0.5,9,0.5,width=0.006)
+        for i,k in enumerate(ks): beast.fur('hf',(k+0.01,yf+0.42,zc+0.42),(0.080,0.40,0.080),1500,0.12,D.materials['fur'],lambda q:q[:,2]>-0.2,0.5,20+i,0.5,width=0.005,flow=(0,-0.8,0))
+        tube('arm',catmull([(1.62,4.6,zc+0.52),(2.2,7.0,5.6),(2.6,10.5,5.2)],12),[0.36]*12+[0.5]*13,B['hide'],20)
     moon_png(f'{HERE}/tex/moon.png')
     return M
 def haze_png(p):

@@ -3,3 +3,8 @@ out/
 tex/
 fonts/
 __pycache__/
+film/
+*.so
+laptop/scene.blend
+laptop/sky.npz
+*.zip
