@@ -25,12 +25,12 @@ export async function buildHouse(E) {
   for (const [x, z, h] of [[-5.6, -9, 4.6], [6.6, -12.5, 5.4], [-16, -11, 5], [22, -7, 5.2], [-24, -14, 6], [-40, -9, 5]]) palm(x, z, h);
   const main_ = home(g, 0, -6, 1.3), near = [home(g, -8, -6.6, 1.15, '#e0b98a'), home(g, -12.2, -7, 1.0, '#c9d0a8'), home(g, -4.5, -17, 1.2, '#d9a08a'), home(g, 4, -19, 1.15, '#d8c08a'), home(g, -10.5, -18, 1.3, '#b9c4d8')];
   const mine = palace(g, 0, -7.2, 0.92), her = palace(g, 13.5, -8, 1);
-  const school = put('school', g, -30, 0, -7, 1.05); sign('مدرسة ' + L + '@muathtest' + L, 4.6, 0.85, g, -30, 4.35, -5.35, { bg: '#1f6f8a', fg: '#fff4d0' });
+  const school = put('school', g, -30, 0, -7, 1.05); sign('مدرسة ' + L + E.at + L, 4.6, 0.85, g, -30, 4.35, -5.35, { bg: '#1f6f8a', fg: '#fff4d0' });
   const fridge = put('fridge', g, 0, 0, 0), carton = put('carton', g, 0, 0, 0);
   const clouds = [[-9, 13, -30, 2.2], [8.5, 15.5, -34, 2.6], [22, 12, -32, 2], [-26, 14, -34, 2.4], [-36, 11.5, -30, 1.8]].map(([x, y, z, s]) => { const c = put('cloud', g, x, y, z, s); c.traverse((o) => { if (o.isMesh) { o.material = new THREE.MeshBasicMaterial({ color: '#ffffff', fog: false }); o.castShadow = false; } }); return c; });
   const low = [[15.6, 10.6, -6.2, 0.9], [19.4, 11.4, -9.5, 1.1], [11.2, 11.8, -11, 0.9]].map(([x, y, z, s]) => { const c = put('cloud', g, x, y, z, s); c.traverse((o) => { if (o.isMesh) o.castShadow = false; }); return c; });
   const paper = sign(['صفر واحد بعد', 'وبيتكم يختفي!'], 0.74, 0.62, g, 0, 0, 0, { bg: '#fff3c8', fg: '#b3261e', depth: 0.02, frame: 0.03, frameCol: '#b3261e' });
-  const banner = sign(L + '@muathtest' + L, 3.4, 0.8, g, 0, 5.2, -3.6, { bg: '#fff1c4', fg: '#b03a26' }); for (const s of [-1, 1]) add(new THREE.CylinderGeometry(0.06, 0.07, 6.2, 10), col('#7a5230'), s * 1.62, -2.1, -0.05, banner);
+  const banner = sign(L + E.at + L, 3.4, 0.8, g, 0, 5.2, -3.6, { bg: '#fff1c4', fg: '#b03a26' }); for (const s of [-1, 1]) add(new THREE.CylinderGeometry(0.06, 0.07, 6.2, 10), col('#7a5230'), s * 1.62, -2.1, -0.05, banner);
   const ct = counters(g);
   const setHome = (h, s, sy) => { h.visible = s > 0.02; h.scale.set(s, s * (sy ?? 1), s); };
   const hara = { g, H: { s: {}, ...ct, main: main_, near, mine, her, fridge, carton, paper, banner, clouds, low, setHome },

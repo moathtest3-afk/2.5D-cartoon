@@ -7,7 +7,7 @@ await Promise.all([document.fonts.load('900 80px Cairo'), document.fonts.load('8
 
 const QP = new URLSearchParams(location.search), W = +(QP.get('w') || 1080), H = +(QP.get('h') || Math.round(W * 16 / 9)); // ?w&h&k: أغلفة بأي قياس (x/cover.mjs)
 const canvas = document.getElementById('c');
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, preserveDrawingBuffer: true });
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, preserveDrawingBuffer: true, alpha: true });
 renderer.setPixelRatio(1); renderer.setSize(W, H, false);
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -18,9 +18,11 @@ const camera = new THREE.PerspectiveCamera(40, W / H, 0.08, 1500);
 const rx = (a) => a * Math.PI / 180;
 
 // ---------- materials ----------
+const PRO = !!(STORY.CFG && STORY.CFG.pro);
+const gradPro = !PRO ? null : (() => { const n = 256, d = new Uint8Array(n * 4); for (let i = 0; i < n; i++) { const x = i / (n - 1), s = Math.min(1, Math.max(0, (x - 0.47) / 0.4)), k = 0.2 + 0.12 * x + 0.68 * s * s * (3 - 2 * s); d.set([k * 255, k * 255, k * 255, 255], i * 4); } const t = new THREE.DataTexture(d, n, 1); t.minFilter = t.magFilter = THREE.LinearFilter; t.needsUpdate = true; return t; })();
 /** smooth ramp instead of hard cel steps (SOFT_INK stories) */
 function softGrad(lo) { const n = 64, d = new Uint8Array(n * 4); for (let i = 0; i < n; i++) { const t = i / (n - 1), v = Math.round(lo + (255 - lo) * t * t * (3 - 2 * t)); d.set([v, v, v, 255], i * 4); } const t = new THREE.DataTexture(d, n, 1); t.minFilter = t.magFilter = THREE.LinearFilter; t.needsUpdate = true; return t; }
-const grad = STORY.SOFT_INK ? softGrad(118) : (() => { const d = new Uint8Array([90, 90, 90, 255, 255, 255, 255, 255]); const t = new THREE.DataTexture(d, 2, 1); t.minFilter = t.magFilter = THREE.NearestFilter; t.needsUpdate = true; return t; })();
+const grad = gradPro ? gradPro : STORY.SOFT_INK ? softGrad(118) : (() => { const d = new Uint8Array([90, 90, 90, 255, 255, 255, 255, 255]); const t = new THREE.DataTexture(d, 2, 1); t.minFilter = t.magFilter = THREE.NearestFilter; t.needsUpdate = true; return t; })();
 const toon = (opts) => new THREE.MeshToonMaterial({ gradientMap: grad, ...opts });
 const texM = (c, rx_ = 1, ry_ = 1, color = '#ffffff') => toon({ map: P.tex(c, rx_, ry_), color });
 const M = {
@@ -133,7 +135,7 @@ const sign = (lines, w, h, parent, x, y, z, o = {}) => {
   const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshToonMaterial({ gradientMap: grad, map: textTex(lines, { w: tw, h: th, ...o }) }));
   m.position.z = (o.depth ?? 0.08) / 2 + 0.006; m.receiveShadow = true; g.add(m); g.userData.face = m; return g;
 };
-const E = { soft: !!STORY.SOFT_INK, THREE, scene, world, add, box, tbox, toon, texM, M, P, col, textTex, sign, grad, T, cfg: STORY.CFG || {}, use: STORY.USE || null };
+const E = { soft: !!STORY.SOFT_INK, THREE, scene, world, add, box, tbox, toon, texM, M, P, col, textTex, sign, grad, T, cfg: STORY.CFG || {}, at: (STORY.CFG && STORY.CFG.at) || '@muathtest', use: STORY.USE || null };
 const rtRefl = new THREE.WebGLRenderTarget(W >> 1, H >> 1, { type: THREE.HalfFloatType, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter });
 const reflU = { tRefl: { value: rtRefl.texture }, reflM: { value: new THREE.Matrix4() } }, reflCam = new THREE.PerspectiveCamera();
 /** standard material that mirrors the scene. k: strength, blur: mip level, rough: ripple */
@@ -251,10 +253,11 @@ const dofScene = fs(new THREE.ShaderMaterial({ uniforms: dofU, vertexShader: `va
 // final copy with sRGB handled by the renderer output (we render to screen with linear->sRGB in the shader chunk)
 dofScene.children[0].material.toneMapped = false;
 
+const pro = PRO ? (await import('./pro.js')).makePro({ THREE, renderer, W, H, rtColor, rtNd, fs, fsCam }) : null;
 const tmpV = new THREE.Vector3();
 function applyLight(L, f) {
-  hemi.color.set(L.sky); hemi.groundColor.set(L.ground); hemi.intensity = L.hemi;
-  sun.color.set(L.sun); sun.intensity = L.sunI;
+  hemi.color.set(L.sky); hemi.groundColor.set(L.ground); hemi.intensity = L.hemi * (PRO ? 0.82 : 1);
+  sun.color.set(L.sun); sun.intensity = L.sunI * (PRO ? 1.06 : 1);
   scene.fog.color.set(L.fog); scene.fog.near = L.fogNear; scene.fog.far = L.fogFar;
   skyU.top.value.set(L.skyTop); skyU.hor.value.set(L.skyHor); skyU.sunCol.value.set(L.sunDisc || '#000'); skyU.sunSize.value = L.sunSize || 0;
   inkU.sat.value = L.sat; inkU.inkA.value = L.inkNear ?? 140; inkU.inkB.value = L.inkFar ?? 520; inkU.gain.value.set(L.gain || '#ffffff'); inkU.lift.value.set(L.lift || '#000000');
@@ -268,6 +271,7 @@ function placeSun(L, focus) {
   const ext = L.shadowExt || 30, sc = sun.shadow.camera; sc.left = -ext; sc.right = ext; sc.top = ext; sc.bottom = -ext; sc.near = 1; sc.far = 200; sc.updateProjectionMatrix();
 }
 
+let LNOW = {};
 function drawActors(list, cam) {
   cards.forEach((c) => { c.mesh.visible = c.blob.visible = false; });
   list.forEach((a, i) => {
@@ -277,7 +281,7 @@ function drawActors(list, cam) {
     const s = a.s || 1; c.mesh.scale.set(s * (a.flip ? -1 : 1), s, s);
     c.mesh.rotation.set(0, Math.atan2(cam.position.x - a.x, cam.position.z - a.z) + (a.yaw || 0), a.roll || 0);
     if (a.rot) c.mesh.rotation.set(...a.rot); // lying flat, or any fixed direction
-    c.mat.color.set(a.tint || '#ffffff'); c.mat.opacity = a.alpha ?? 1;
+    c.mat.color.set(a.tint || (PRO && LNOW.cardTint) || '#ffffff'); c.mat.opacity = a.alpha ?? 1;
     c.mesh.castShadow = a.shadow !== false; c.mesh.renderOrder = a.order || 2;
     if (a.blob !== false) { c.blob.visible = true; c.blob.position.set(a.x, (a.ground ?? 0) + 0.02, a.z); c.blob.scale.set(0.95 * s, 0.6 * s, 1); }
   });
@@ -295,7 +299,7 @@ const swapForNd = (on) => {
 };
 window.renderFrame = (f) => {
   const S = STORY.shotAt(f), L = STORY.lightFor(S, f), C = STORY.camAt(f);
-  applyLight(L, f);
+  LNOW = L; applyLight(L, f);
   for (const k in SETS) SETS[k].g.visible = k === S.set;
   water.visible = !!SETS[S.set].water; waterU.t.value = f / 30;
   camera.position.set(...C.pos); camera.up.set(0, 1, 0); camera.lookAt(...C.look); camera.rotateZ(rx(C.roll || 0));
@@ -303,10 +307,11 @@ window.renderFrame = (f) => {
   if (STORY.CFG && SETS[S.set].reset) SETS[S.set].reset();
   if (STORY.CFG) for (const id in SETS[S.set].H.s) SETS[S.set].H.s[id].visible = false;
   STORY.animate(f, SETS, E);
-  placeSun(L, new THREE.Vector3(...(C.shadowAt || C.look)));
+  { const Cs = PRO ? STORY.camAt((S.a + S.b) >> 1) : C; placeSun(L, new THREE.Vector3(...(Cs.shadowAt || Cs.look))); } // برو: الظل ثابت طول اللقطة حتى ما يرجف
   drawActors(STORY.actorsAt(f, T), camera);
   if (SETS[S.set].face) SETS[S.set].face(camera); // halos turn to the camera
   sky.position.copy(camera.position);
+  if (window._sceneOnly) return true;
   const D = STORY.dofAt(f);
   if (SETS[S.set].refl) reflPass(SETS[S.set].refl, C.look);
   // pass A: colour
@@ -316,14 +321,44 @@ window.renderFrame = (f) => {
   swapForNd(true); renderer.setRenderTarget(rtNd); renderer.setClearColor(0x000000, 0); renderer.clear(); renderer.render(scene, camera); swapForNd(false);
   scene.fog = fog; renderer.shadowMap.enabled = sm; renderer.shadowMap.autoUpdate = true;
   if (window.DEBUG_ND) { const dm = new THREE.MeshBasicMaterial({ map: rtNd.texture }); const ds = fs(dm); renderer.setRenderTarget(null); renderer.render(ds, fsCam); return true; }
+  if (PRO) { pro.render(L, camera, sun, f, C.flash || 0); dofU.src.value = pro.out.texture; }
+  else {
   // ink + grade
   inkU.px.value = (STORY.SOFT_INK ? 1.7 : 2.5) * (QP.get('h') ? Math.min(W, H) / 1080 : 1); inkU.flash.value = window.DEBUG_E ? -1 : (C.flash || 0); inkU.vig.value = L.vig ?? 0.22;
   renderer.setRenderTarget(rtInk); renderer.render(inkScene, fsCam);
-  dofU.bk.value = L.bloom || 0; if (L.bloom) { brU.th.value = L.bloomTh ?? 1.02; bloomPass(); }
+  }
+  dofU.bk.value = PRO ? 0 : L.bloom || 0; if (L.bloom && !PRO) { brU.th.value = L.bloomTh ?? 1.02; bloomPass(); }
   // lens
   dofU.focus.value = D.focus; dofU.cinf.value = D.cinf * (QP.get('h') ? Math.min(W, H) / 1080 : 1); dofU.near.value = D.near ?? 1;
   renderer.setRenderTarget(null); renderer.render(dofScene, fsCam);
   return true;
+};
+// ---------- جسر بلندر: حالة الفريم كاملة (x/export.mjs + x/blender/bridge.py) ----------
+const _ids = new WeakMap(); let _n = 0; const idOf = (o, k) => { if (!_ids.has(o)) _ids.set(o, k + _n++); return _ids.get(o); };
+const _reg = {}; const b64 = (a) => { const u = new Uint8Array(a.buffer, a.byteOffset, a.byteLength); let s = ''; for (let i = 0; i < u.length; i += 32768) s += String.fromCharCode.apply(null, u.subarray(i, i + 32768)); return btoa(s); };
+window.exportFrame = (f) => {
+  window._sceneOnly = true; window.renderFrame(f); window._sceneOnly = false; scene.updateMatrixWorld(true); const S = STORY.shotAt(f), L = STORY.lightFor(S, f), D = STORY.dofAt(f), objs = [], lights = [];
+  const tx = (t) => { if (!t || !t.image) return null; const k = idOf(t, 't'); _reg[k] = t; return [k, t.repeat.x, t.repeat.y, t.offset.x, t.offset.y]; };
+  scene.traverseVisible((o) => {
+    if (o.isPointLight) { const p = new THREE.Vector3().setFromMatrixPosition(o.matrixWorld); lights.push([p.toArray(), o.color.toArray(), o.intensity]); return; }
+    if (!o.isMesh || o === sky || o === water || o.userData.sky) return; const m = o.material; if (o.userData.ndSkip && m.map === blobTex) return; if (m.isShaderMaterial) return;
+    const g = o.geometry, gk = idOf(g, 'g'); _reg[gk] = g; const card = cards.findIndex((c) => c.mesh === o);
+    objs.push({ id: idOf(o, 'o'), g: gk, m: Array.from(o.matrixWorld.elements), mat: card >= 0 ? null : idOf(m, 'm'), c: m.color.toArray(), basic: !!m.isMeshBasicMaterial, a: m.transparent ? m.opacity : 1, map: card >= 0 ? null : tx(m.map), card: card >= 0 ? cards[card].key : null, ci: card, cast: o.castShadow, dr: Number.isFinite(g.drawRange.count) ? g.drawRange.count : -1 });
+  });
+  return { f, set: S.set, water: !!SETS[S.set].water, fov: camera.fov, cam: Array.from(camera.matrixWorld.elements), focus: D.focus, cinf: D.cinf, L, lights, objs };
+};
+window.exportGeo = (k) => { const g = _reg[k], p = g.attributes.position, q = (a) => { if (!a) return null; if (!a.isInterleavedBufferAttribute && a.array instanceof Float32Array) return b64(a.array); const r = new Float32Array(a.count * a.itemSize); for (let i = 0; i < a.count; i++) for (let j = 0; j < a.itemSize; j++) r[i * a.itemSize + j] = a.getComponent(i, j); return b64(r); };
+  return { p: q(p), n: q(g.attributes.normal), uv: q(g.attributes.uv), i: g.index ? b64(new Uint32Array(g.index.array)) : null }; };
+window.exportTex = (k) => { const t = _reg[k], im = t.image; let c = im; if (!im.toDataURL) { c = document.createElement('canvas'); c.width = im.width; c.height = im.height; if (im.data) return null; c.getContext('2d').drawImage(im, 0, 0); } return c.toDataURL('image/png'); };
+window.exportCard = (ci) => cards[ci].c.toDataURL('image/png');
+// طبقة الشخصيات والعدّادات وحدها بشفافية (تنحط فوگ رندر بلندر حتى تبقى حادة)
+const depthOnly = new THREE.MeshBasicMaterial({ colorWrite: false, side: THREE.DoubleSide }); let _uz = null;
+window.renderCards = (f) => {
+  window._sceneOnly = true; window.renderFrame(f); window._sceneOnly = false; scene.updateMatrixWorld(true); const sw = [];
+  scene.traverse((o) => { if (!o.isMesh) return; const m = o.material, isCard = cards.some((c) => c.mesh === o), num = m.isMeshBasicMaterial && m.map && m.map !== blobTex; if (isCard || num) return; sw.push([o, m, o.visible]); if (o === sky || o.userData.sky || o === water || m.transparent) o.visible = false; else o.material = depthOnly; });
+  renderer.setRenderTarget(rtColor); renderer.setClearColor(0x000000, 0); renderer.clear(); const sm = renderer.shadowMap.enabled; renderer.shadowMap.enabled = false; renderer.render(scene, camera); renderer.shadowMap.enabled = sm; for (const [o, m, v] of sw) { o.material = m; o.visible = v; }
+  _uz = _uz || fs(new THREE.ShaderMaterial({ uniforms: { src: { value: rtColor.texture } }, blending: THREE.NoBlending, vertexShader: `varying vec2 vUv; void main(){ vUv=uv; gl_Position=vec4(position.xy,0.,1.); }`, fragmentShader: `uniform sampler2D src; varying vec2 vUv; void main(){ vec4 c=texture2D(src,vUv); float a=clamp(c.a,0.,1.); vec3 k=a>0.?c.rgb/a:vec3(0.); gl_FragColor=vec4(linearToOutputTexel(vec4(k,1.)).rgb*a,a); }` }));
+  renderer.setRenderTarget(null); renderer.setClearColor(0x000000, 0); renderer.clear(); renderer.render(_uz, fsCam); return true;
 };
 window.TOTAL = STORY.TOTAL;
 window.ready = true;

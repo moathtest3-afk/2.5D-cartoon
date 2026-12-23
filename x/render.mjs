@@ -13,8 +13,9 @@ await pg.goto(`http://localhost:${srv.address().port}/index.html?w=${width}&${pr
 await pg.waitForFunction(() => window.ready || window.err, null, { timeout: 180000 });
 if (await pg.evaluate(() => window.err)) { console.log('page error', await pg.evaluate(() => window.err)); process.exit(1); }
 const t0 = Date.now(); let n = 0;
-for (const f of frames) { const fn = path.join(outdir, `f${String(f).padStart(5, '0')}.jpg`); if (fs.existsSync(fn)) continue;
-  const d = await pg.evaluate((f) => { window.renderFrame(f); return document.getElementById('c').toDataURL('image/jpeg', 0.95); }, f);
+const CARDS = !!process.env.CARDS; // CARDS=1: طبقة الشخصيات وحدها PNG شفاف
+for (const f of frames) { const fn = path.join(outdir, `f${String(f).padStart(5, '0')}.${CARDS ? 'png' : 'jpg'}`); if (fs.existsSync(fn)) continue;
+  const d = await pg.evaluate(([f, k]) => { if (k) { window.renderCards(f); return document.getElementById('c').toDataURL('image/png'); } window.renderFrame(f); return document.getElementById('c').toDataURL('image/jpeg', 0.95); }, [f, CARDS]);
   fs.writeFileSync(fn + '.tmp', Buffer.from(d.split(',')[1], 'base64')); fs.renameSync(fn + '.tmp', fn); n++; }
 console.log(`done ${n} frames, ${((Date.now() - t0) / Math.max(1, n) / 1000).toFixed(2)} s/frame`);
 await b.close(); srv.close();
