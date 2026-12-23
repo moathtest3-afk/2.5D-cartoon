@@ -3491,3 +3491,17 @@ export const drawChar = (g, who, o = {}) => { const c = CASTX[who] || CASTX.cit1
   rick(g, c, o);
   if (c.pin) { const by = (o.pose === "sit" ? -225 : -480) + 74; ell(g, 40, by, 10, 10, "#f0c040", 3); ell(g, 40, by, 4.5, 4.5, "#e0641a", 0); }
   g.restore(); };
+
+// ---------- الجرة القديمة (Zhang Heng) ----------
+HATS.guan = (g, cx, cy, o) => { const c = o.hatCol ?? "#1d2233"; const cap = [[cx - 96, cy - 50], ...qc([cx - 96, cy - 50], [cx - 90, cy - 128], [cx, cy - 126]), ...qc([cx, cy - 126], [cx + 90, cy - 128], [cx + 96, cy - 50]), ...qc([cx + 96, cy - 50], [cx, cy - 76], [cx - 96, cy - 50])];
+  P(g, sup(cx, cy - 138, 36, 30, 3, 3)); fillLine(g, c, 7, FC); softShade(g, cap, cx, cy - 88, 100, c, mulc(c, 0.7)); inkRing(g, cap, 9, 0.3, Math.PI * 0.5, FC); line(g, [[cx - 62, cy - 134], [cx + 62, cy - 140]], 8, "#d9a93a"); };
+HATS.mian = (g, cx, cy) => { const band = [[cx - 90, cy - 62], [cx - 82, cy - 122], [cx + 82, cy - 122], [cx + 90, cy - 62], ...qc([cx + 90, cy - 62], [cx, cy - 82], [cx - 90, cy - 62])]; softShade(g, band, cx, cy - 90, 90, "#c8402f", "#8e2620"); inkRing(g, band, 8, 0.3, Math.PI * 0.5, FC);
+  P(g, [[cx - 128, cy - 148], [cx + 128, cy - 148], [cx + 128, cy - 118], [cx - 128, cy - 118]]); fillLine(g, "#241c22", 7, FC); line(g, [[cx - 124, cy - 133], [cx + 124, cy - 133]], 5, "#e6b73e");
+  for (const s of [-1, 1]) for (const dx of [70, 92, 114]) { const x = cx + s * dx; line(g, [[x, cy - 118], [x, cy - 56]], 2.5, "#7a5a20"); for (let k = 0; k < 4; k++) ell(g, x, cy - 106 + k * 16, 6, 6, k % 2 ? "#e6b73e" : "#f4efe4", 2); } };
+Object.assign(CASTX, {
+  zhang:   { outfit: "robe", top: "#2f5f9a", trim: "#d9a93a", hat: "guan", moustache: "#1e1714", goatee: "#1e1714", turn: true },
+  emperor: { outfit: "robe", top: "#d79a1f", trim: "#a12a34", hat: "mian", moustache: "#241a14", beard: "#241a14", turn: true },
+  court1:  { outfit: "robe", top: "#7a2f3a", trim: "#d9a93a", hat: "guan", moustache: "#3a2a22" },
+  court2:  { outfit: "robe", top: "#3f6b52", trim: "#d9a93a", hat: "guan", goatee: "#8a8478", moustache: "#8a8478" },
+  rider:   { outfit: "robe", top: "#6a4a32", trim: "#a12a34", hat: "guan", hatCol: "#4a2a1a" },
+});
