@@ -15,6 +15,8 @@ set "OPT=%*"
 if /i "%~nx1"=="blender.exe" set "BL=%~f1"
 if defined BL set "OPT="
 if defined BL goto run
+if exist "%~dp0..\blender.exe" set "BL=%~dp0..\blender.exe"
+if defined BL goto run
 for %%V in (5.3 5.4 5.5) do if exist "%ProgramFiles%\Blender Foundation\Blender %%V\blender.exe" set "BL=%ProgramFiles%\Blender Foundation\Blender %%V\blender.exe"
 if defined BL goto run
 for %%D in (D E F) do for %%V in (5.3 5.4 5.5) do if exist "%%D:\Program Files\Blender Foundation\Blender %%V\blender.exe" set "BL=%%D:\Program Files\Blender Foundation\Blender %%V\blender.exe"
