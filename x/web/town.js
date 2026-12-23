@@ -1,8 +1,8 @@
 // مدينة المليون خطوة: زقاق عراقي (town) + غرفة (room). عدادات: H.count(key,text,pos,scale,color)
 import { GLTFLoader } from './lib/GLTFLoader.js';
 import { createKit } from './kaykit.js';
-export async function buildTown(E) {
-  const { THREE, add, box, tbox, M, P, toon, col, sign } = E, kit = await createKit(E), PI = Math.PI;
+/** glowing counters on a set group: count(key, text, pos, scale, color) */
+export const makeCounters = (THREE) => {
   const counters = (g) => { const pool = {}, tex = {}; const t = (txt, c) => { const k = txt + c; if (tex[k]) return tex[k]; const cv = document.createElement('canvas'); const two = txt.includes('\n'); cv.width = 768; cv.height = two ? 384 : 288; const x = cv.getContext('2d');
         x.fillStyle = '#15121c'; x.beginPath(); x.roundRect(6, 6, cv.width - 12, cv.height - 12, 56); x.fill(); x.lineWidth = 16; x.strokeStyle = c; x.stroke();
         x.direction = 'rtl'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = c; x.shadowColor = c; x.shadowBlur = 26; const L = txt.split('\n');
@@ -11,6 +11,11 @@ export async function buildTown(E) {
     return { count(key, txt, pos, s = 1, c = '#4ff0d8') { let m = pool[key]; if (!m) { m = pool[key] = new THREE.Mesh(new THREE.PlaneGeometry(0.72, 0.27), new THREE.MeshBasicMaterial({ transparent: true, fog: false })); m.userData.nd = new THREE.ShaderMaterial({ uniforms: { map: { value: null } }, side: THREE.DoubleSide, vertexShader: 'varying vec2 vUv; varying float vD; void main(){ vUv=uv; vec4 mv=modelViewMatrix*vec4(position,1.); vD=-mv.z; gl_Position=projectionMatrix*mv; }', fragmentShader: 'uniform sampler2D map; varying vec2 vUv; varying float vD; void main(){ if(texture2D(map,vUv).a<.5) discard; gl_FragColor=vec4(0.,0.,0.,vD); }' }); m.renderOrder = 6; g.add(m); }
         const two = txt.includes('\n'); m.material.map = t(txt, c); m.material.needsUpdate = true; m.userData.nd.uniforms.map.value = m.material.map; m.visible = true; m.position.set(...pos); m.scale.set(s, s * (two ? 4 / 3 : 1), 1); },
       hide() { for (const k in pool) pool[k].visible = false; }, face(cam) { for (const k in pool) if (pool[k].visible) pool[k].quaternion.copy(cam.quaternion); } }; };
+  return counters;
+};
+export async function buildTown(E) {
+  const { THREE, add, box, tbox, M, P, toon, col, sign } = E, kit = await createKit(E), PI = Math.PI;
+  const counters = makeCounters(THREE);
 
   // ---------- town ----------
   const g = new THREE.Group(); E.scene.add(g);

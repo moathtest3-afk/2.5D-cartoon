@@ -405,6 +405,10 @@ const zeroCloth = (g, b, o, back) => { const c = o.top ?? "#17171d", lt = "#3a3a
   g.save(); g.direction = "rtl"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillStyle = "#ffffff"; g.font = '800 46px C8, Cairo, "Cairo8", sans-serif'; g.fillText("زيرو", b.cx, b.y0 + 72); g.restore(); };
 OUTFIT.zero = (g, b, o) => zeroCloth(g, b, o, false); OUTFIT_BACK.zero = (g, b, o) => zeroCloth(g, b, o, true);
 Object.assign(CASTX, {
+  // ---------- الشهادة وحجم البيت ----------
+  abuzero:  { turn: true, gown: 150, outfit: "dish", top: "#d8c7a4", backDraw: true, hairStyle: "parted", hair: "#2a2320", moustache: "#2a2320", shoes: "#5a3b2a" },
+  umzero:   { turn: true, gown: 150, outfit: "abaya", backDraw: true, hat: "veil", hatCol: "#4f8f6a", hairStyle: "ghutraBack", dress: "#e08a4a", shoes: "#2a2320" },
+  mayyar:   { turn: true, kid: true, gown: 34, outfit: "frock", top: "#3f6fd0", print: "#fbfaf6", backDraw: true, hairStyle: "pigtails", hair: "#1c1412", shoes: "#1d1a1c" },
   zero:     { turn: true, kid: true, outfit: "zero", top: "#17171d", pants: "#4679b8", backDraw: true, hair: "#24222c", spikes: true, shoes: "#f4f1ea" },
 });
 

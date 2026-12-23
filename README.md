@@ -424,3 +424,13 @@ ffmpeg -framerate 30 -i fr/f%05d.jpg -c:v libx264 -crf 17 -pix_fmt yuv420p out.m
 
 `USE: ['nihon']`. ست مشاهد: `noffice` (مكاتب وشباك على المدينة)، `nroom` (غرفة فارغة: `H.door` باب، `H.clock.set(h,m,s)`، `H.cal.draw('الاثنين')`، `H.old.lg` رجلين عالميز)، `nclock` (ساعة قريبة)، `nlaw` (كتاب ومطرقة `H.gavel`)، `nvoid` (بقعة ضوء)، `nexit` (باب الشركة وساكورا `H.petals(t)`).
 الأغراض `x/web/models/nihon.glb` من `nihon/blender/nihon.py` (يحتاج `jar/blender` يمّه). شخصيات: `muwadhaf` `raahi` `modeer` `zamil1` `zamil2` `zamil3`. القاعد: `pose:'sit'` وy = 0.2 ورا الميز بـ0.62.
+
+## حارة البيوت اللي تكبر (`house.js`)
+
+![house](docs/house.jpg)
+
+`USE: ['house']` يرجّع `hara` (حارة، بيت البطل `H.main` بـ`H.setHome(بيت, حجم, مط)`، قصر `H.mine` يفتح بابه، قصر الجيران `H.her`، مدرسة، ثلاجة، كارتونة، ورقة على الباب، غيوم) و`inside` (غرفة سگفها ينزل `H.ceil`، أسرّة فوگ بعض `H.bunks`، ميز وكتب، فانوس بضوّه، باب حلم `H.dream`).
+
+- الموديلات: `python3 blender/props/houses.py x/web/models/houses.glb` (البيت، قطع القصر، وكل الأغراض). القصر بأبراج قلعة وأعلام، بلا قباب حتى ما يشبه جامع.
+- لقطة البيت يصير قصر: `python3 blender/props/grow.py` (Cycles، حوالي 12 ثانية للفريم، و`COVER=1` للكفر).
+- شخصيات: `abuzero` `umzero` `mayyar`. والعدّاد صار دالة مشتركة: `makeCounters` من `town.js`.
