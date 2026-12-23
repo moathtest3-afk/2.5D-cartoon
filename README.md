@@ -384,4 +384,5 @@ ffmpeg -framerate 30 -i fr/f%05d.jpg -c:v libx264 -crf 17 -pix_fmt yuv420p out.m
 - `x/web/models/jar.glb` تنبني بـ`python3 jar/blender/jar.py x/web/models/jar.glb` (يحتاج `pip install bpy`): جسم برونز منقوش، 8 رؤوس تنانين، 8 ضفادع، كرة. العتمة والزنجار مخبوزة بألوان الرؤوس.
 - `x/web/palace.js` يحمّلها بمعدن لامع (خريطة انعكاس مرسومة) وإضاءة درامية. العيب المعروف: ما عليها حدود حبرية بقصد، لأن الحبر يشوّه التفاصيل.
 - درس: `clone()` يحوّل `userData.nd` لنص JSON، فحطّه بعد النسخ.
+- أغراض القصة (`x/web/models/scenes.glb` من `jar/blender/scenes.py`): كاس ماي، بوابة مدينة، حصان، جرة مقطوعة وبندول. `buildPalace` يرجّع أربع مشاهد: `palace` و`gate` (`H.ride`) و`inside` (`H.swing`) و`map` (`H.draw`).
 - عمارة القصر (`x/web/models/palace.glb` من `jar/blender/palace.py`): أعمدة بتنين، جسور منقوشة، شبابيك خشب، فوانيس بشراشيب، عرش بمنصة، مباخر برونز.
