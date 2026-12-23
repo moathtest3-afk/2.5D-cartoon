@@ -434,3 +434,12 @@ ffmpeg -framerate 30 -i fr/f%05d.jpg -c:v libx264 -crf 17 -pix_fmt yuv420p out.m
 - الموديلات: `python3 blender/props/houses.py x/web/models/houses.glb` (البيت، قطع القصر، وكل الأغراض). القصر بأبراج قلعة وأعلام، بلا قباب حتى ما يشبه جامع.
 - لقطة البيت يصير قصر: `python3 blender/props/grow.py` (Cycles، حوالي 12 ثانية للفريم، و`COVER=1` للكفر).
 - شخصيات: `abuzero` `umzero` `mayyar`. والعدّاد صار دالة مشتركة: `makeCounters` من `town.js`.
+
+## ممنوع تدوس الگاع (`ground.js`)
+
+![ground](docs/ground.jpg)
+
+`USE: ['ground']` يرجّع `up` (زقاق بيوته على ركايز وحبال فوگ جلد العملاق: `H.skin.scale.y` للتنفس، راس يحچي `H.hd.face({ lid, right, look, talk, mute })`، حلگ بالگاع `H.maw`، سلة، طيارة ورق، نعال، مكناسة، سلم) و`far` (العملاق كامل عالبحر: `H.pose(وگفة 0-1, طور المشي)`، والمدينة على ظهره).
+
+- الموديلات: `python3 blender/props/giant.py x/web/models/giant.glb`. لقطة يگوم ويبين البحر: `blender/props/rise.py` (Cycles، و`COVER=1` للكفر).
+- دروس: خط LANTX ما بيه «گ»، فالعناوين اللي بيها گ بخط Cairo. وإذا اكو عدّاد على الصدر نزّل الكابشن جوّاه.
