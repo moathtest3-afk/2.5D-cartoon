@@ -413,3 +413,14 @@ ffmpeg -framerate 30 -i fr/f%05d.jpg -c:v libx264 -crf 17 -pix_fmt yuv420p out.m
 - الكابشن والتركيب: `scripts/bihal_caps.py`، والمؤثرات بالكود: `scripts/bihal_sfx.py`.
 - **السرعة (بالسحابة، 1080):** الشارع حوالي 1.5 ثانية للفريم، وويا الوحش 3.5 إلى 4. الفرو بخامة خفيفة وبلا ظل خاص حتى ما يثقل. الغباش صار 16 عيّنة بدال 48 (نفس الشكل).
 - دروس: اللافتة بالكادر العمودي عرضها أقل من 2 م على بعد 3.5 م. النص الإنگليزي داخل لافتة عربية يحتاج `\u200e` قبله وبعده. سكربت الفيديو والصوت برّا المستودع (عام).
+
+- **زيرو (`zero`) هو البطل الثابت بكل فيديوهات السلسلة.** لا تغيّر شكله ولا تسوّي بطل غيره: كذلة على شكل 0 (`loop`)، تيشيرت برتقالي بيه 0 (`outfit: "zero"`). الباقين بأسماء عربية: `hammoudi` `zainab` `bibi` `abuali` `mukhtar`. الورقة: `x/sheets/zero.json`.
+- **قاعدة معاذ: الوحوش والأغراض المهمة دائماً مجسمات 3D من بلندر، مو رسم 2D.** البشر يبقون 2D.
+- **الوحش السمّاع:** `python3 bihalmadina/blender/sammaa.py x/web/models/sammaa.glb` (يحتاج `pip install bpy`، حوالي 40 ثانية). أعمى، أذان خفاش، فرو خصل، 12 قطعة بمفاصلها. بالقصة: `USE: ['street', 'sammaa']` و`E.sammaa.pose({ x, z, h, s, jaw, head, ear, armL, foreL, ... })` داخل `animate(f, SETS, E)`، و`E.sammaa.hide()`. الخيارات مكتوبة بأول `x/web/sammaa.js`.
+- **الرگبة الطويلة:** لأي شخصية `turn: true`: `neck` (الطول)، `neckBend`، `neckWave`. الأطول من 250 يطلع برّا الكارت، فارسم الشخصية مصغّرة وكبّر `s` (المثال بـ`act(..., s, k)` داخل `bihalmadina/web/story.js`).
+- عيوب معروفة: الغيوم تبقى فاتحة بالليل، وحدود الفرو بلا حبر بقصد.
+
+## الشركة اليابانية (`nihon.js`)
+
+`USE: ['nihon']`. ست مشاهد: `noffice` (مكاتب وشباك على المدينة)، `nroom` (غرفة فارغة: `H.door` باب، `H.clock.set(h,m,s)`، `H.cal.draw('الاثنين')`، `H.old.lg` رجلين عالميز)، `nclock` (ساعة قريبة)، `nlaw` (كتاب ومطرقة `H.gavel`)، `nvoid` (بقعة ضوء)، `nexit` (باب الشركة وساكورا `H.petals(t)`).
+الأغراض `x/web/models/nihon.glb` من `nihon/blender/nihon.py` (يحتاج `jar/blender` يمّه). شخصيات: `muwadhaf` `raahi` `modeer` `zamil1` `zamil2` `zamil3`. القاعد: `pose:'sit'` وy = 0.2 ورا الميز بـ0.62.

@@ -134,6 +134,7 @@ const sign = (lines, w, h, parent, x, y, z, o = {}) => {
 const E = { THREE, scene, world, add, box, tbox, toon, texM, M, P, col, textTex, sign, grad, T, cfg: STORY.CFG || {}, use: STORY.USE || null };
 const SETS = buildSets(E);
 if (E.use && E.use.includes('palace')) Object.assign(SETS, await (await import('./palace.js')).buildPalace(E)); // قصر الهان
+if (E.use && E.use.includes('nihon')) Object.assign(SETS, await (await import('./nihon.js')).buildNihon(E)); // الشركة اليابانية
 if (E.use && E.use.includes('sammaa')) E.sammaa = await (await import('./sammaa.js')).buildSammaa(E); // الوحش السمّاع (بلندر)
 if (E.use && E.use.includes('street')) SETS.street = await (await import('./street.js')).buildStreet(E); // loaded only when a story asks for it
 if (E.use && E.use.includes('bihal')) await (await import('./bihal.js')).buildBihal(E, SETS); // أغراض ومشهد وادي «بهالمدينة» (بلندر)

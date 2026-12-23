@@ -407,3 +407,13 @@ OUTFIT.zero = (g, b, o) => zeroCloth(g, b, o, false); OUTFIT_BACK.zero = (g, b, 
 Object.assign(CASTX, {
   zero:     { turn: true, kid: true, outfit: "zero", top: "#17171d", pants: "#4679b8", backDraw: true, hair: "#24222c", spikes: true, shoes: "#f4f1ea" },
 });
+
+// ---------- الوظيفة اليابانية ----------
+Object.assign(CASTX, {
+  muwadhaf: { turn: true, outfit: "suit", top: "#2c4a86", shirt: "#f8f5ee", tie: "#e0a92e", hair: "#17131a", hairStyle: "parted", shoes: "#2a1c18" },
+  raahi:    { turn: true, outfit: "suit", top: "#6f7a4a", shirt: "#f3ead6", tie: "#b8482e", hair: "#8d8a88", glasses: "round", shoes: "#4a2c1c" },
+  modeer:   { turn: true, outfit: "suit", top: "#23232b", shirt: "#f8f5ee", tie: "#b3262e", hairStyle: "bald", hair: "#3a3236", moustache: "#1d181c", mst: "walrus", shoes: "#17131a" },
+  zamil1:   { turn: true, outfit: "suit", top: "#8a5a6a", shirt: "#f8f5ee", tie: "#3f6f8f", hairStyle: "bun", hair: "#2a1c1a", shoes: "#2a1c18" },
+  zamil2:   { turn: true, outfit: "suit", top: "#5a7f86", shirt: "#f8f5ee", tie: "#8a3a3a", hair: "#3a2a22", glasses: "round", shoes: "#2a1c18" },
+  zamil3:   { turn: true, outfit: "suit", top: "#9a8258", shirt: "#f8f5ee", tie: "#3f8f6f", hairStyle: "spiky", hair: "#1e1714", shoes: "#2a1c18" },
+});
