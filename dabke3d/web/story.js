@@ -41,7 +41,7 @@ const tint=(c,a)=>{pF.uniforms.tc.value.set(c);pF.uniforms.ta.value=a};
 const RED='#ff5a55',GRN='#5dff8a';
 const crowdDo=(f,vis)=>{for(const R of crowd){const v=vis?vis(R):true;R.root.visible=v;if(!v)continue;const P=f(R);R.root.position.set(R.p.x,(P.jump||0)*R.root.scale.x,R.p.z);R.root.rotation.y=R.ry+(P.yawRoot||0);R.pose(P)}};
 const face=(k)=>{for(const R of crowd)R.face(k)};
-const near=(d)=>(R)=>!(d<4&&cam.position.z>10&&R.p.z>3&&R.p.z<cam.position.z&&Math.abs(R.p.x-cam.position.x*.6)<4.6)&&Math.hypot(R.p.x-cam.position.x,R.p.z-cam.position.z)>d;
+const near=(d)=>(R)=>!(cam.position.z<-1.5&&cam.position.z>-4.5&&R.p.z<-5)&&!(d<4&&cam.position.z>10&&R.p.z>3&&R.p.z<cam.position.z&&Math.abs(R.p.x-cam.position.x*.6)<4.6)&&Math.hypot(R.p.x-cam.position.x,R.p.z-cam.position.z)>d;
 const alienAt=(mode,t,P)=>{ // backdrop alien: bobbing to the beat behind the clock building
   const u=U(t);if(mode=='back'){alien.root.scale.setScalar(12);const Pp=P||{...M.idle(t),py:-.08+.05*Math.abs(S(u*PI)),kn:.8,aL:[-.1,-.6,.5],aR:[-.1,-.55,.55],hp:.32,roll:.03*S(u*PI)};put(alien,8.5,0,-37,-.2,Pp)}};
 const setShip=(x,y,z,r=0)=>{W.ship.visible=true;W.ship.position.set(x,y,z);W.ship.rotation.y=r;W.band.rotation.y=0};
@@ -49,12 +49,18 @@ const caneAt=(p,rx,rz)=>{hajja.cane.visible=true;hajja.cane.position.set(...p);h
 const people=(t)=>{band(t);crowdDo((R)=>{const m=Math.floor(Math.abs(S(R.s*13))*3);return m==0?M.cheer(U(t),R.s,.8):M.clap(U(t),R.s)},near(3.4))};
 const HMANG=(t,k=1)=>[.03*S(t*1.7)*k,.03*S(t*2.1+1)*k];
 const backdrop=(t)=>{alienAt('back',t);setShip(-13,29+.4*S(t*1.3),-40,t*.12)};
+// dance camera: hard cuts land on the drum, every hit kicks the camera (drop, roll, zoom)
+const dc=(t,k,dur,segs,amp=1,fy=0,fx=0)=>{const u=U(t),h2=((u*2)%1+1)%1;const kq=Math.max(0,k-h2/2*B/dur);let i=0;while(i<segs.length-1&&kq>=segs[i+1].k-1e-6)i++;const g=segs[i],e=segs[i+1]?segs[i+1].k:1;const q=sm(clamp((k-g.k)/(e-g.k)))*.65+clamp((k-g.k)/(e-g.k))*.35;
+  let p;if(g.orb){const[a0,a1,r0,r1,y0,y1]=g.orb;const a=lerp(a0,a1,q),R=lerp(r0,r1,q);p=[S(a)*R,lerp(y0,y1,q),Math.cos(a)*R]}else p=L3(g.p[0],g.p[1],q);const T=L3(g.t[0],g.t[1]||g.t[0],q);
+  const f=((u%1)+1)%1,n=Math.floor(u),A=Math.exp(-f*5.5),A2=Math.exp(-h2*7)*.45,sg=n%2?1:-1;const w=(A+A2)*amp*(g.s??1);
+  const D=Math.hypot(p[0]-T[0],p[1]-T[1],p[2]-T[2]);const w1=S(t*47)*w,w2=S(t*39+1)*w;p[0]+=D*(.010*w1+.007*S(t*1.9)+.010*sg*A*amp);p[1]+=D*(.013*w2-.014*A*amp+.006*S(t*2.3));T[0]+=D*.007*w2;T[1]+=D*(.012*w1+.010*A*amp)+fy;p[1]=Math.max(p[1]+fy*.35,.35);T[0]+=fx;p[0]+=fx*.7;
+  look(p,T,lerp(g.f[0],g.f[1]??g.f[0],q)*(1-.055*A*amp),(g.r?lerp(g.r[0],g.r[1],q):0)+.022*sg*A*amp+.006*S(t*2.7))};
 // ---------- shots
 const sh_=[];const shot=(a,b,f)=>sh_.push({a,b,f});
 // مثال: كل شخصية ترقص 4 ثواني. shot(بداية, نهاية, (t,k)=>{...}) والحركات بـ moves.js مربوطة على ضربة الموسيقى (U(t))
 const solo=(R,fn)=>(t,k)=>{backdrop(t);look([.5,1.95,6],[0,1.95,0],40);people(t);put(R,0,Y,0,0,fn(U(t)))};
 shot(0,4,(t,k)=>{alien.root.scale.setScalar(12);put(alien,0,0,-10.5,0,M.alienDance(U(t)));setShip(-15,36,-46,t*.2);look([0,1.6,29],[0,14.6,-10],51);crowdDo(R=>M.cheer(U(t),R.s,2),near(5))});
-shot(4,8,solo(jasim,M.copDance));shot(8,12,solo(sattar,M.bellyDance));shot(12,18,solo(hajja,M.hajjaDance));
+shot(4,8,solo(jasim,M.copDance));shot(8,12,(t,k,dur)=>{backdrop(t);put(sattar,0,Y,0,0,M.bellyDance(U(t)));dc(t,k,dur,[{k:0,p:[[-1,1.15,6.3],[-.2,1.4,4.4]],t:[[0,1.75,0]],f:[43,41]},{k:.5,orb:[2.5,3.7,3,3,1.5,2.4],t:[[0,1.85,.5]],f:[54,50]}],1.1);people(t)});shot(12,18,solo(hajja,M.hajjaDance));
 function people0(t){band(t,0);crowdDo(R=>({...M.idle(t,R.s)}),near(3.2));}
 // ---------- reset + render
 const def={a:'#1f86f0',b:'#9edcff',c:'#fff0d2'};
@@ -62,11 +68,13 @@ function reset(){for(const k in main){main[k].root.visible=false}hajja.cane.visi
   for(const k in def)W.sky[k].value.set(def[k]);W.hemi.color.set('#dcefff');W.hemi.groundColor.set('#e0b98a');W.hemi.intensity=1.9;W.sun.color.set('#fff0d0');W.sun.intensity=2.6;W.cloudM.color.set('#fff');W.cloudM.emissive.set('#bcd8f5');sc.fog.color.set('#bfe6ff');sc.fog.near=90;sc.fog.far=330;sattar.fan.visible=true;jasim.face('stern');jasim.whistle.visible=false;jasim.stache.rotation.z=0;sattar.face('happy');hajja.face('happy');kid.face('happy');agal('o','o',0);tint('#fff',0);W.tuk.position.set(13,0,12);W.tuk.rotation.set(0,-2.2,0);alien.mouth.scale.y=.35;pF.uniforms.fl.value=0;W.ist.spoon.rotation.y=0}
 function sunFit(){const d=new THREE.Vector3();cam.getWorldDirection(d);const big=cam.position.y>12||alien.root.visible&&alien.root.scale.x>6&&cam.position.z>8;const r=big?46:15;const c=big?V(0,8,-6):V(0,1,cam.position.z>8?3:1);if(W.space.visible)c.set(0,4,3);const s=W.sun;s.target.position.copy(c);s.position.copy(c).add(V(-22,46,36));const o=s.shadow.camera;if(o.right!==r){o.left=o.bottom=-r;o.right=o.top=r;o.near=1;o.far=150;o.updateProjectionMatrix()}s.shadow.normalBias=big?.08:.025}
 const hl={'أخضر':'#36ff6b','أحمر':'#ff4a3d'};
-function caption(t){const P=(TL.lines||[]).find(p=>t>=p.a&&t<p.b);if(!P)return;const k=SC;const pop=back(clamp((t-P.a)/.14));g2.save();g2.translate(W0/2,H0*.69);g2.scale(.8+.2*pop,.8+.2*pop);g2.direction='rtl';g2.textAlign='right';g2.textBaseline='alphabetic';g2.lineJoin='round';let fs=92*k;const F=()=>g2.font=`900 ${fs}px Cairo`;F();const rows=[[]];for(const w of P.w){if(w.br)rows.push([]);rows[rows.length-1].push(w)}
+function caption(t){const P=(TL.lines||[]).find(p=>t>=p.a&&t<p.b);if(!P)return;const k=SC;const pop=back(clamp((t-P.a)/.14));g2.save();g2.translate(W0/2,H0*.8);g2.scale(.8+.2*pop,.8+.2*pop);g2.direction='rtl';g2.textAlign='right';g2.textBaseline='alphabetic';g2.lineJoin='round';let fs=58*k;const F=()=>g2.font=`900 ${fs}px Cairo`;F();const rows=[[]];for(const w of P.w){if(w.br)rows.push([]);rows[rows.length-1].push(w)}
   const wid=(R)=>R.reduce((a,w)=>a+g2.measureText(w.s).width,0)+(R.length-1)*fs*.27;const mx=Math.max(...rows.map(wid));if(mx>W0*.88){fs*=W0*.88/mx;F()}
   rows.forEach((R,ri)=>{const y=(ri-(rows.length-1)/2)*fs*1.5+fs*.3;let x=wid(R)/2;const pos=R.map(w=>{const q=x;x-=g2.measureText(w.s).width+fs*.27;return q});g2.strokeStyle='#14100c';g2.lineWidth=fs*.28;R.forEach((w,i)=>{g2.strokeText(w.s,pos[i],y+fs*.05);g2.strokeText(w.s,pos[i],y)});R.forEach((w,i)=>{const on=t>=w.a&&t<w.b;g2.fillStyle=w.c?(t>=w.a?w.c:'#fff'):on?'#ffd93b':'#fff';g2.fillText(w.s,pos[i],y)})});g2.restore()}
-window.renderAt=(t)=>{reset();const s=sh_.find(s=>t>=s.a&&t<s.b)||sh_[sh_.length-1];const k=clamp((t-s.a)/(s.b-s.a));W.dust.visible=false;s.f(t,k);
+window.renderAt=(t)=>{reset();const s=sh_.find(s=>t>=s.a&&t<s.b)||sh_[sh_.length-1];const k=clamp((t-s.a)/(s.b-s.a));W.us.visible=(t>=nt(65)&&t<nt(72.75))||t>=nt(75.35);W.dust.visible=false;s.f(t,k,s.b-s.a);
   for(const g of ag)if(!alien.root.visible)g.visible=false;W.skyM.position.copy(cam.position);sunFit();if(t-s.a<.07&&s.a>0&&s.flash)pF.uniforms.fl.value=.3;
   gl.setRenderTarget(rt);gl.clear();gl.render(sc,cam);pB.uniforms.t.value=rt.texture;pass(pB,q1);pG.uniforms.t.value=q1.texture;pG.uniforms.d.value.set(4.2/W0,0);pass(pG,q2);pG.uniforms.t.value=q2.texture;pG.uniforms.d.value.set(0,4.2/W0*9/16);pass(pG,q1);pF.uniforms.t.value=rt.texture;pF.uniforms.b.value=q1.texture;pass(pF,null);
-  g2.drawImage(gl.domElement,0,0);caption(t)};
+  g2.drawImage(gl.domElement,0,0);if(!Q.get('clean'))caption(t)};
 window.grab=(t,q=.95)=>{renderAt(t);return out.toDataURL('image/jpeg',q)};window.ready=1;
+
+window.capOnly=(t)=>{g2.clearRect(0,0,W0,H0);caption(t);const c=window._c||(window._c=Object.assign(document.createElement('canvas'),{width:W0,height:320}));const x=c.getContext('2d');x.clearRect(0,0,W0,320);x.drawImage(out,0,-(Math.round(H0*.8)-160));return c.toDataURL('image/png')};

@@ -7,6 +7,8 @@
 - `web/moves.js` الرقصات على الضربة: `chobi` (8 ضربات: خطوات ورفسة، وبعدها نزلة بالركب ويه هز چتاف)، `copDance`، `bellyDance`، `hajjaDance`، `alienDance`، و`walk clap cheer scared`.
 - `web/world.js` الساحة والسفينة والفضاء والقصاصات والغبار. `sign(نص, عرض, ارتفاع, خلفية, لون)` لأي لافتة.
 - الكابشن جمل من `tl.json`: `lines:[{a,b,w:[{s,a,b,c?,br?}]}]`، والكلمة المنطوقة تنوّر.
+- كاميرا الرقص `dc(t,k,dur,لقطات,قوة)` بـ`story.js`: القطع والاهتزاز ينزلن ويه الطبل؛ كل لقطة `p` موقع أو `orb` دوران، `t` هدف، `f` زوم، `r` ميلان.
+- كابشن منفصل: `CLEAN=1 node render.mjs video ...` صورة بلا كابشن، و`node render.mjs caps 0 N caps` طبقة PNG تتركب بـffmpeg على y=1376.
 - `web/story.js` مثال قصير. ثابت الإيقاع `B` (ثانية للضربة) لازم يطابق الموسيقى.
 
 التشغيل: `npm i three@0.170` وبعدها `node render.mjs stills 1,5,9,13 out` أو `node render.mjs video 0 540 fr`.
