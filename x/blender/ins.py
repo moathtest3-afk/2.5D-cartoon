@@ -26,7 +26,7 @@ def shoot(a, b, fn, out='frames', step=1):
         f = f"{'ins' if ty else out}/f{i:05d}.jpg"; mk = f + '.ok'
         if not ty and os.path.exists('ins/ok_%05d' % i): continue
         os.makedirs(os.path.dirname(f), exist_ok=True); os.makedirs('ins', exist_ok=True); fn(i/24, (i-a)/max(1,b-a)); bpy.context.scene.render.filepath = os.path.abspath(f); bpy.ops.render.render(write_still=True); n += 1
-    if not ty and step > 1: fill(L, b, out)
+    if not ty and step > 1: fill(list(L), b, out)
     print('ins', n, 'frames', round((time.time()-t0)/max(1,n), 2), 's/frame')
 def fill(L, b, out):   # الفريمات اللي بين المرندرات: تدفّق بصري باتجاهين
     import cv2, numpy as np; D = cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM); P = lambda i: f"{out}/f{i:05d}.jpg"

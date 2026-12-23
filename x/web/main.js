@@ -135,7 +135,10 @@ const sign = (lines, w, h, parent, x, y, z, o = {}) => {
   const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshToonMaterial({ gradientMap: grad, map: textTex(lines, { w: tw, h: th, ...o }) }));
   m.position.z = (o.depth ?? 0.08) / 2 + 0.006; m.receiveShadow = true; g.add(m); g.userData.face = m; return g;
 };
-const E = { soft: !!STORY.SOFT_INK, THREE, scene, world, add, box, tbox, toon, texM, M, P, col, textTex, sign, grad, T, cfg: STORY.CFG || {}, at: (STORY.CFG && STORY.CFG.at) || '@muathtest', use: STORY.USE || null };
+// اليوزر داخل المشهد: يظهر بس بالأوقات اللي تحددها القصة بـ export const AT = [[من, إلى]] (ثواني). لافتة بيها نص ثاني تبقى بلا يوزر
+const ATS = [], isAt = (l) => /muathtest|marbakh0|zero_oxz/.test(l); const atReg = (o) => { ATS.push(o); return o; };
+const sign1 = (lines, ...a) => { const L = [].concat(lines), at = L.some(isAt); if (!STORY.AT || !at) return sign(lines, ...a); const rest = L.filter((l) => !isAt(l)); return rest.length ? Object.assign(sign(rest, ...a), { mixAt: 1 }) : atReg(sign(lines, ...a)); };
+const E = { atReg, soft: !!STORY.SOFT_INK, THREE, scene, world, add, box, tbox, toon, texM, M, P, col, textTex, sign: sign1, grad, T, cfg: STORY.CFG || {}, at: (STORY.CFG && STORY.CFG.at) || '@muathtest', use: STORY.USE || null };
 const rtRefl = new THREE.WebGLRenderTarget(W >> 1, H >> 1, { type: THREE.HalfFloatType, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter });
 const reflU = { tRefl: { value: rtRefl.texture }, reflM: { value: new THREE.Matrix4() } }, reflCam = new THREE.PerspectiveCamera();
 /** standard material that mirrors the scene. k: strength, blur: mip level, rough: ripple */
@@ -297,6 +300,7 @@ const swapForNd = (on) => {
     } else { o.material = o.userData.mat0; if (o.userData.vis0 !== undefined) { o.visible = o.userData.vis0; delete o.userData.vis0; } }
   });
 };
+window.signIn = (f) => { window._sceneOnly = window._atAll = true; window.renderFrame(f); window._sceneOnly = window._atAll = false; scene.updateMatrixWorld(true); const v = new THREE.Vector3(); let r = 0; scene.traverseVisible((o) => { if (!ATS.includes(o) && !o.mixAt) return; v.setFromMatrixPosition(o.matrixWorld).project(camera); if (v.z < 1 && Math.abs(v.x) < 1.9 && Math.abs(v.y) < 1.35) r = o.mixAt ? 2 : Math.max(r, 1); }); return r; };
 window.renderFrame = (f) => {
   const S = STORY.shotAt(f), L = STORY.lightFor(S, f), C = STORY.camAt(f);
   LNOW = L; applyLight(L, f);
@@ -306,7 +310,9 @@ window.renderFrame = (f) => {
   camera.fov = C.fov; camera.updateProjectionMatrix(); camera.updateMatrixWorld();
   if (STORY.CFG && SETS[S.set].reset) SETS[S.set].reset();
   if (STORY.CFG) for (const id in SETS[S.set].H.s) SETS[S.set].H.s[id].visible = false;
+  for (const o of ATS) if (o.userData.atV !== undefined) o.visible = o.userData.atV;
   STORY.animate(f, SETS, E);
+  if (STORY.AT && !window._atAll) { const on = STORY.AT.some(([a, b]) => f / 24 >= a - 1e-6 && f / 24 < b - 1e-6); for (const o of ATS) { o.userData.atV = o.visible; if (!on) o.visible = false; } }
   { const Cs = PRO ? STORY.camAt((S.a + S.b) >> 1) : C; placeSun(L, new THREE.Vector3(...(Cs.shadowAt || Cs.look))); } // برو: الظل ثابت طول اللقطة حتى ما يرجف
   drawActors(STORY.actorsAt(f, T), camera);
   if (SETS[S.set].face) SETS[S.set].face(camera); // halos turn to the camera
