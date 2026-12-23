@@ -12,7 +12,7 @@ pg.on('console', m => { const t = m.text(); if (!t.includes('GPU stall')) consol
 await pg.goto(`http://localhost:${srv.address().port}/index.html?w=${width}&${process.env.Q || ''}`);
 await pg.waitForFunction(() => window.ready || window.err, null, { timeout: 180000 });
 if (await pg.evaluate(() => window.err)) { console.log('page error', await pg.evaluate(() => window.err)); process.exit(1); }
-if (process.env.SIGNS) { const R = []; for (const f of frames) R.push([f, await pg.evaluate((f) => window.signIn(f), f)]); fs.writeFileSync(process.env.SIGNS, JSON.stringify(R)); await b.close(); srv.close(); process.exit(0); }
+if (process.env.SIGNS) { const R = []; for (const f of frames) R.push([f, await pg.evaluate(([f, k]) => window[k](f), [f, process.env.PROBE || 'signIn'])]); fs.writeFileSync(process.env.SIGNS, JSON.stringify(R)); await b.close(); srv.close(); process.exit(0); }
 const t0 = Date.now(); let n = 0;
 const CARDS = !!process.env.CARDS; // CARDS=1: طبقة الشخصيات وحدها PNG شفاف
 for (const f of frames) { const fn = path.join(outdir, `f${String(f).padStart(5, '0')}.${CARDS ? 'png' : 'jpg'}`); if (fs.existsSync(fn)) continue;
