@@ -146,6 +146,7 @@ const SETS = buildSets(E);
 if (E.use && E.use.includes('palace')) Object.assign(SETS, await (await import('./palace.js')).buildPalace(E)); // قصر الهان
 if (E.use && E.use.includes('nihon')) Object.assign(SETS, await (await import('./nihon.js')).buildNihon(E)); // الشركة اليابانية
 if (E.use && E.use.includes('mil')) Object.assign(SETS, await (await import('./mil.js')).buildMil(E)); // أبو المحل والمليون
+for (const n of ['fil', 'qitar', 'wardi', 'shatranj']) if (E.use && E.use.includes(n)) Object.assign(SETS, await (await import('./' + n + '.js')).build(E)); // الفيل، القطار، الزنزانة، الشطرنج
 if (E.use && E.use.includes('sammaa')) E.sammaa = await (await import('./sammaa.js')).buildSammaa(E); // الوحش السمّاع (بلندر)
 if (E.use && E.use.includes('street')) SETS.street = await (await import('./street.js')).buildStreet(E); // loaded only when a story asks for it
 if (E.use && E.use.includes('hay')) SETS.street = await (await import('./hay.js')).buildHay(E); // حي بغدادي مرتب بنفس مقاسات الشارع، بلا زحمة

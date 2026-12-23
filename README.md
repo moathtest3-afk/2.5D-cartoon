@@ -481,3 +481,17 @@ ffmpeg -framerate 30 -i fr/f%05d.jpg -c:v libx264 -crf 17 -pix_fmt yuv420p out.m
 - `USE: ['mil']`: `mshop` (محل بالليل وشارع يمطر، `H.step(t)` `H.door` `H.scr.draw(1|2|3)` `H.throw(k)`) `mwal` `mbed` `mdream` (`H.show('y'|'m'|'f')`) `mroad` `moffice` (`H.conf(k)`) `mwait` (`H.open(k)` `H.clock(m,s)`) `mneon` `mchart` (`H.a.set` `H.b.set`) `mpress` `magents` `mbadge` `mtrap`.
 - الأغراض `x/web/models/mil.glb` من `mil/blender/mil.py` (وياخذ الساعة من `nihon.glb`). شخصيات: `abumahal` `zaboon` `muhaqqiq` `shurti1/2` `muwadhafa` `sadiq1/2`.
 - دروس: النص داخل النيون ينحرگ إذا القوة فوق 1.4. ضوء ورا باب مفتوح: لون الخلفية تحت 1. اللقطة القريبة: خلّي `look.y` ≈ 1.4 حتى الوجه بالنص والكابشن على الجسم.
+
+
+## أربع قصص بعدّة إضاءة مشتركة (`lux.js` + `film.js`): الفيل، القطار، الزنزانة، الشطرنج
+
+![الفيل والقطار والزنزانة والشطرنج](docs/story4.jpg)
+
+- **`lux(E, ['ملف glb'])`** يرجّع عدّة جاهزة: `put` موديل، `PL` ضوء، `glow` هالة، `beam` شعاع، `neon` نص مضيء، `mirror` أرضية تعكس، `bits` شرار/قصاصات، `sun` `cloud` `flat` `floor` `checker`.
+- **`film({S, DUR, LT, tint, pre, shakes, cinfOf})`** يبني القصة من جدول لقطات: `[بداية, مشهد, كاميرا من, إلى, نظرة من, إلى, fov, ممثلين(A,T,cp,t), حركة(H,u,t), {L:'إضاءة'}]`. و`cinfOf: { مشهد: 0.6 }` يقلّل الغباش حتى النيون يبقى حاد.
+- `USE: ['fil']`: `fgate` `fhall` `fscale` `fgold` `friver` `fweigh` `fcmp` `froad`، وفيل ببلندر يتحرك (خرطوم، أذان، مشي).
+- `USE: ['qitar']`: `qpark` (سكة تتغيّر: `H.A.set(0 دائرة | 1 معدّلة | 2 دمعة)`، العربة `H.carA.at(H.A.run(ثانية))`) `qlab` (مخطط نيون) `qsoda` (`H.press`) `qmod`.
+- `USE: ['wardi']`: `wcell` (`H.c.set(0 رصاصي → 1 وردي)`، الصبغ بالرول، قلع المصطبة) `wlab` `whall` `warm` (مكاسر: `H.pose(x,y)`) `wfront` (`H.lit(k)`) `wwatch` (`H.tick`) `wtest`.
+- `USE: ['shatranj']`: `spal` (قصر والماكينة: `H.play` `H.sweep` `H.open`) `sbrd` (رقعة كبيرة وإيد خشب) `sbox` (مقطع من داخل الصندوق) `sglob` `sneo`.
+- الأغراض من `<مشروع>/blender/*.py` (تحتاج `jar/blender/palace.py`). شخصيات: `malik1/2` `alim1/2` `munadi` `waladz` `sahib` `munafis` `sijeen` `baheth` `haris1/2` `nabulyun` `sahibr` `laeib` `nabil1/2`، وقبعات `taj` و`bicorne`.
+- دروس: ضوء قريب من السقف أو من سطح فاتح يحرگ الصورة، خلّيه تحت 12 وبعيد عن الحيطان. النيون الشفاف يتغبّش ويّا الخلفية. الكادر العمودي: عرض المشهد ≈ نص بُعد الكاميرا.

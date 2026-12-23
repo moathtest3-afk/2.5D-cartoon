@@ -435,3 +435,41 @@ Object.assign(CASTX, {
   sadiq1:   { turn: true, outfit: "suit", top: "#c9a24a", shirt: "#f8f5ee", tie: "#17131a", hairStyle: "spiky", hair: "#1e1714", glasses: "round", shoes: "#17131a" },
   sadiq2:   { turn: true, outfit: "suit", top: "#7a3fa0", shirt: "#f8f5ee", tie: "#e0a92e", hair: "#2a1c18", shoes: "#17131a" },
 });
+
+// ---------- شلون توزن فيل؟ ----------
+HATS.taj = (g, cx, cy, o) => { const c = o.hatCol ?? "#f2b632", pt = [[cx - 88, cy - 62], [cx - 98, cy - 150], [cx - 50, cy - 108], [cx, cy - 176], [cx + 50, cy - 108], [cx + 98, cy - 150], [cx + 88, cy - 62], ...qc([cx + 88, cy - 62], [cx, cy - 84], [cx - 88, cy - 62])]; softShade(g, pt, cx, cy - 110, 110, c, mulc(c, 0.66)); inkRing(g, pt, 9, 0.3, Math.PI * 0.5, FC); for (const [x, y, k] of [[cx - 98, cy - 152, "#e2333c"], [cx, cy - 180, "#3fb6e8"], [cx + 98, cy - 152, "#e2333c"]]) ell(g, x, y, 11, 11, k, 5); for (const d of [-46, 0, 46]) ell(g, cx + d, cy - 92 + Math.abs(d) * 0.06, 8, 10, d ? "#3fb6e8" : "#e2333c", 4); };
+Object.assign(CASTX, {
+  malik1:  { turn: true, outfit: "robe", top: "#2f6fc0", trim: "#f2c84a", hat: "taj", hair: "#6a3a1e", beard: "#6a3a1e", moustache: "#6a3a1e", shoes: "#2a1c18" },
+  malik2:  { turn: true, outfit: "robe", top: "#7a2f8a", trim: "#f2c84a", hat: "taj", hatCol: "#f6c944", hair: "#1c1618", moustache: "#1c1618", mst: "handlebar", goatee: "#1c1618", shoes: "#2a1c18" },
+  hashiya1:{ turn: true, outfit: "robe", top: "#2f7f6a", trim: "#e8d090", hat: "kufi", hair: "#2a2320", beard: "#2a2320", shoes: "#2a1c18" },
+  hashiya2:{ turn: true, outfit: "robe", top: "#b0522a", trim: "#e8d090", hat: "kufi", hair: "#8a8478", beard: "#c8c2b6", shoes: "#2a1c18" },
+  alim1:   { turn: true, outfit: "robe", top: "#3a4a7a", trim: "#cfd6e8", hairStyle: "bald", beard: "#e2ded4", glasses: "round", shoes: "#2a1c18" },
+  alim2:   { turn: true, outfit: "robe", top: "#6a5a3a", trim: "#e8d090", hairStyle: "bun", hair: "#d8d4cc", moustache: "#d8d4cc", goatee: "#d8d4cc", shoes: "#2a1c18" },
+  munadi:  { turn: true, outfit: "robe", top: "#c23a3a", trim: "#f2c84a", hat: "flatcap", hatCol: "#c23a3a", hair: "#2a2320", moustache: "#2a2320", mst: "walrus", shoes: "#2a1c18" },
+  waladz:  { turn: true, kid: true, outfit: "tee", top: "#f2a531", pants: "#3f6a5a", hairStyle: "curly", hair: "#2a1a16", shoes: "#8a5a2b" },
+});
+
+// ---------- قطار الملاهي ----------
+Object.assign(CASTX, {
+  sahib:   { turn: true, outfit: "stripe", stripe: "#d8343a", pants: "#3a3f58", hat: "straw", hair: "#7a4424", shoes: "#3a2418" },
+  munafis: { turn: true, outfit: "suit", top: "#3a2a6a", shirt: "#f8f5ee", tie: "#f0b62e", hat: "tophat", hatCol: "#2a1f4a", hair: "#17131a", moustache: "#17131a", mst: "handlebar", goatee: "#17131a", shoes: "#17131a" },
+});
+
+// ---------- الزنزانة الوردية ----------
+Object.assign(CASTX, {
+  sijeen:  { turn: true, outfit: "tee", top: "#f07a1e", pants: "#f07a1e", hairStyle: "bald", beard: "#2a1c1a", moustache: "#2a1c1a", browCol: "#2a1c1a", shoes: "#2a2a30" },
+  baheth:  { turn: true, outfit: "suit", top: "#f4f6fa", shirt: "#bfe0ef", tie: "#e85a96", hairStyle: "bald", hair: "#8a8f98", glasses: "round", goatee: "#8a8f98", pants: "#4a5a78", shoes: "#2a1c18" },
+  haris1:  { turn: true, outfit: "shurta", hat: "pilot", hatCol: "#2f4a6a", hair: "#3a2218", moustache: "#3a2218", mst: "walrus", shoes: "#17131a" },
+  haris2:  { turn: true, outfit: "shurta", hat: "pilot", hatCol: "#2f4a6a", hair: "#c07a30", glasses: "round", shoes: "#17131a" },
+});
+
+// ---------- روبوت الشطرنج ----------
+HATS.bicorne = (g, cx, cy, o) => { const c = o.hatCol ?? "#1c1a26", pt = [[cx - 150, cy - 62], ...qc([cx - 150, cy - 62], [cx - 120, cy - 128], [cx - 60, cy - 150]), ...qc([cx - 60, cy - 150], [cx, cy - 186], [cx + 60, cy - 150]), ...qc([cx + 60, cy - 150], [cx + 120, cy - 128], [cx + 150, cy - 62]), ...qc([cx + 150, cy - 62], [cx, cy - 92], [cx - 150, cy - 62])]; softShade(g, pt, cx, cy - 116, 140, c, mulc(c, 0.6)); inkRing(g, pt, 9, 0.3, Math.PI * 0.5, FC); g.strokeStyle = "#f0c44c"; g.lineWidth = 7; g.beginPath(); g.moveTo(cx - 134, cy - 74); g.quadraticCurveTo(cx, cy - 104, cx + 134, cy - 74); g.stroke(); ell(g, cx + 44, cy - 122, 20, 20, "#2f5fc0", 4); ell(g, cx + 44, cy - 122, 12, 12, "#f8f5ee", 3); ell(g, cx + 44, cy - 122, 6, 6, "#d8343a", 2); };
+OUTFIT.imbra = (g, b, o) => { OUTFIT.suit(g, b, { ...o, top: "#24407e", shirt: "#f8f5ee", tie: "#f8f5ee" }); g.fillStyle = "#c8323a"; g.save(); g.translate(b.cx, b.y0 + b.h / 2); g.rotate(-0.55); g.fillRect(-13, -b.h, 26, b.h * 2); g.restore(); for (const s of [-1, 1]) { g.fillStyle = "#f0c44c"; g.strokeStyle = "#17131a"; g.lineWidth = 4; g.beginPath(); g.ellipse(b.cx + s * (b.w / 2 - 8), b.y0 + 26, 26, 13, s * 0.3, 0, 7); g.fill(); g.stroke(); } ell(g, b.cx + 34, b.y0 + 104, 13, 13, "#f0c44c", 4); };
+Object.assign(CASTX, {
+  nabulyun: { turn: true, outfit: "imbra", hat: "bicorne", hair: "#3a2418", pants: "#f1ece0", shoes: "#17131a" },
+  sahibr:   { turn: true, outfit: "suit", top: "#7a2430", shirt: "#f8f5ee", tie: "#e8c25a", hair: "#c9c2b4", hairStyle: "parted", moustache: "#c9c2b4", mst: "handlebar", shoes: "#17131a" },
+  laeib:    { turn: true, outfit: "tee", top: "#4f7a5a", pants: "#5a4636", hairStyle: "curly", hair: "#5a2f1a", glasses: "round", shoes: "#2a1c18" },
+  nabil1:   { turn: true, outfit: "suit", top: "#2f6a6a", shirt: "#f8f5ee", tie: "#e8c25a", hair: "#2a201c", hairStyle: "parted", shoes: "#17131a" },
+  nabil2:   { turn: true, outfit: "suit", top: "#6a3a7a", shirt: "#f8f5ee", tie: "#f0e0a0", hat: "tophat", hatCol: "#3a2448", hair: "#8a4a22", moustache: "#8a4a22", shoes: "#17131a" },
+});
