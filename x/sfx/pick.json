@@ -1,0 +1,401 @@
+{
+ "walk_wood": {
+  "f": "walk_wood.mp3",
+  "title": "Work boots on wood floor",
+  "by": "Stefan021",
+  "license": "CC0",
+  "url": "https://freesound.org/s/798870/"
+ },
+ "walk_stone": {
+  "f": "walk_stone.mp3",
+  "title": "Footsteps stone floor",
+  "by": "HenKonen",
+  "license": "CC0",
+  "url": "https://freesound.org/s/757207/"
+ },
+ "walk_dirt": {
+  "f": "walk_dirt.mp3",
+  "title": "Footsteps - Dirt, Grass, Ground, Nature",
+  "by": "SecureSubset",
+  "license": "CC0",
+  "url": "https://freesound.org/s/813621/"
+ },
+ "run": {
+  "f": "run.mp3",
+  "title": "Fast_Running_In_Dung",
+  "by": "fiercce",
+  "license": "CC0",
+  "url": "https://freesound.org/s/749280/"
+ },
+ "march": {
+  "f": "march.mp3",
+  "title": "Marcha fuerte.wav",
+  "by": "josecruz98",
+  "license": "CC0",
+  "url": "https://freesound.org/s/393008/"
+ },
+ "drag": {
+  "f": "drag.mp3",
+  "title": "Pushing chair.wav",
+  "by": "santiagogra",
+  "license": "CC0",
+  "url": "https://freesound.org/s/532983/"
+ },
+ "thud": {
+  "f": "thud.mp3",
+  "title": "traditional stamp.wav",
+  "by": "I.fekry",
+  "license": "CC0",
+  "url": "https://freesound.org/s/470710/"
+ },
+ "door_slam": {
+  "f": "door_slam.mp3",
+  "title": "door close.mp3",
+  "by": "envirOmaniac2",
+  "license": "CC0",
+  "url": "https://freesound.org/s/394124/"
+ },
+ "lock": {
+  "f": "lock.mp3",
+  "title": "Lock closing; close.wav",
+  "by": "cfedorek16",
+  "license": "CC0",
+  "url": "https://freesound.org/s/660554/"
+ },
+ "chain": {
+  "f": "chain.mp3",
+  "title": "Chains Rattling",
+  "by": "evantheblonde",
+  "license": "CC0",
+  "url": "https://freesound.org/s/368995/"
+ },
+ "clock": {
+  "f": "clock.mp3",
+  "title": "Ticking Clock",
+  "by": "AntumDeluge",
+  "license": "CC0",
+  "url": "https://freesound.org/s/188033/"
+ },
+ "siren": {
+  "f": "siren.mp3",
+  "title": "Police Car Budapest.WAV",
+  "by": "freesoundjon01",
+  "license": "CC0",
+  "url": "https://freesound.org/s/322205/"
+ },
+ "keys": {
+  "f": "keys.mp3",
+  "title": "Jingling of Keys",
+  "by": "Jarebear1223",
+  "license": "CC0",
+  "url": "https://freesound.org/s/618539/"
+ },
+ "creak": {
+  "f": "creak.mp3",
+  "title": "Creaking Wood 4 Steps",
+  "by": "Rudmer_Rotteveel",
+  "license": "CC0",
+  "url": "https://freesound.org/s/502507/"
+ },
+ "night": {
+  "f": "night.mp3",
+  "title": "Cricket chirping",
+  "by": "GB01",
+  "license": "CC0",
+  "url": "https://freesound.org/s/530477/"
+ },
+ "bellows": {
+  "f": "bellows.mp3",
+  "title": "Air Hiss",
+  "by": "Jofae",
+  "license": "CC0",
+  "url": "https://freesound.org/s/367125/"
+ },
+ "coins": {
+  "f": "coins.mp3",
+  "title": "54-Caen_monedas.wav",
+  "by": "UsuarioLeal",
+  "license": "CC0",
+  "url": "https://freesound.org/s/446519/"
+ },
+ "sparkle": {
+  "f": "sparkle.mp3",
+  "title": "Magic Vanish Disappear",
+  "by": "Qvantor",
+  "license": "CC0",
+  "url": "https://freesound.org/s/880778/"
+ },
+ "pick": {
+  "f": "pick.mp3",
+  "title": "Pickaxe #1.wav",
+  "by": "abstraktgeneriert",
+  "license": "CC0",
+  "url": "https://freesound.org/s/233633/"
+ },
+ "chisel": {
+  "f": "chisel.mp3",
+  "title": "Pickaxe #2.wav",
+  "by": "abstraktgeneriert",
+  "license": "CC0",
+  "url": "https://freesound.org/s/233630/"
+ },
+ "rocks": {
+  "f": "rocks.mp3",
+  "title": "Stones Falling",
+  "by": "iwanPlays",
+  "license": "CC0",
+  "url": "https://freesound.org/s/567251/"
+ },
+ "swirl": {
+  "f": "swirl.mp3",
+  "title": "Splashes In A Bathtub.wav",
+  "by": "bbrocer",
+  "license": "CC0",
+  "url": "https://freesound.org/s/382649/"
+ },
+ "plop": {
+  "f": "plop.mp3",
+  "title": "Water.wav",
+  "by": "danielpodlovics",
+  "license": "CC0",
+  "url": "https://freesound.org/s/530359/"
+ },
+ "pour": {
+  "f": "pour.mp3",
+  "title": "Water To Glass",
+  "by": "Black_River_Phonogram",
+  "license": "CC0",
+  "url": "https://freesound.org/s/414077/"
+ },
+ "bubbles": {
+  "f": "bubbles.mp3",
+  "title": "Gurgling",
+  "by": "Woodylein",
+  "license": "CC0",
+  "url": "https://freesound.org/s/213566/"
+ },
+ "drip": {
+  "f": "drip.mp3",
+  "title": "Water Droplets",
+  "by": "Legnalegna55",
+  "license": "CC0",
+  "url": "https://freesound.org/s/543649/"
+ },
+ "glass_put": {
+  "f": "glass_put.mp3",
+  "title": "SFX_INT_Bottle set on a table _Kistin_OwSfx",
+  "by": "Kris-B.05+03",
+  "license": "CC0",
+  "url": "https://freesound.org/s/766150/"
+ },
+ "glass_clink": {
+  "f": "glass_clink.mp3",
+  "title": "Bottles Clinking",
+  "by": "NYSpidey",
+  "license": "CC0",
+  "url": "https://freesound.org/s/648730/"
+ },
+ "drawer": {
+  "f": "drawer.mp3",
+  "title": "B7_drawer.mp3",
+  "by": "Iamgiorgio",
+  "license": "CC0",
+  "url": "https://freesound.org/s/371300/"
+ },
+ "paper": {
+  "f": "paper.mp3",
+  "title": "rustling paper.wav",
+  "by": "keweldog",
+  "license": "CC0",
+  "url": "https://freesound.org/s/181774/"
+ },
+ "sea": {
+  "f": "sea.mp3",
+  "title": "Boat_waves.wav",
+  "by": "Lydmakeren",
+  "license": "CC0",
+  "url": "https://freesound.org/s/510900/"
+ },
+ "wind": {
+  "f": "wind.mp3",
+  "title": "air_rush.wav",
+  "by": "ChemiCatz",
+  "license": "CC0",
+  "url": "https://freesound.org/s/267899/"
+ },
+ "hiss": {
+  "f": "hiss.mp3",
+  "title": "FOL-gas-leak-02.wav",
+  "by": "henrikcederblad",
+  "license": "CC0",
+  "url": "https://freesound.org/s/615667/"
+ },
+ "chute": {
+  "f": "chute.mp3",
+  "title": "Paraglider Taking Off.aiff",
+  "by": "rylandbrooks",
+  "license": "CC0",
+  "url": "https://freesound.org/s/328102/"
+ },
+ "radio": {
+  "f": "radio.mp3",
+  "title": "Walkie Talkie Beep",
+  "by": "SoundBiterSFX",
+  "license": "CC0",
+  "url": "https://freesound.org/s/732209/"
+ },
+ "cannon": {
+  "f": "cannon.mp3",
+  "title": "Explosion.mp3",
+  "by": "florianreichelt",
+  "license": "CC0",
+  "url": "https://freesound.org/s/563010/"
+ },
+ "rain": {
+  "f": "rain.mp3",
+  "title": "Rain_06.wav",
+  "by": "Q.K.",
+  "license": "CC0",
+  "url": "https://freesound.org/s/56311/"
+ },
+ "door_creak": {
+  "f": "door_creak.mp3",
+  "title": "Opening Door squeak",
+  "by": "NachtmahrTV",
+  "license": "CC0",
+  "url": "https://freesound.org/s/553250/"
+ },
+ "whittle": {
+  "f": "whittle.mp3",
+  "title": "Knife Carve Wood",
+  "by": "TimoCoetzee200014",
+  "license": "CC0",
+  "url": "https://freesound.org/s/594298/"
+ },
+ "torch": {
+  "f": "torch.mp3",
+  "title": "Wood heater",
+  "by": "danieldouch",
+  "license": "CC0",
+  "url": "https://freesound.org/s/163996/"
+ },
+ "crack": {
+  "f": "crack.mp3",
+  "title": "Big falling debris (crash)",
+  "by": "xkeril",
+  "license": "CC0",
+  "url": "https://freesound.org/s/703247/"
+ },
+ "cup": {
+  "f": "cup.mp3",
+  "title": "Metal Cup Drop",
+  "by": "AlecCorday",
+  "license": "CC0",
+  "url": "https://freesound.org/s/181115/"
+ },
+ "pop": {
+  "f": "pop.mp3",
+  "title": "Simple Pop Sound Effect",
+  "by": "SplendidJams",
+  "license": "CC0",
+  "url": "https://freesound.org/s/570459/"
+ },
+ "ding": {
+  "f": "ding.mp3",
+  "title": "bell2.wav",
+  "by": "Tairblenn",
+  "license": "CC0",
+  "url": "https://freesound.org/s/549897/"
+ },
+ "cash": {
+  "f": "cash.mp3",
+  "title": "money count.aif",
+  "by": "Walter_Odington",
+  "license": "CC0",
+  "url": "https://freesound.org/s/18623/"
+ },
+ "press": {
+  "f": "press.mp3",
+  "title": "single big impact, industrial press.wav",
+  "by": "vestibule-door",
+  "license": "CC0",
+  "url": "https://freesound.org/s/668993/"
+ },
+ "ring": {
+  "f": "ring.mp3",
+  "title": "coin spinning on ceramic plate_2.wav",
+  "by": "tec_studio",
+  "license": "CC0",
+  "url": "https://freesound.org/s/362760/"
+ },
+ "bonk": {
+  "f": "bonk.mp3",
+  "title": "Cartoon Bonk Head Hit",
+  "by": "Qvantor",
+  "license": "CC0",
+  "url": "https://freesound.org/s/882289/"
+ },
+ "breath": {
+  "f": "breath.mp3",
+  "title": "gas_mask_raw.wav",
+  "by": "xTokioBeatlex",
+  "license": "CC0",
+  "url": "https://freesound.org/s/571004/"
+ },
+ "latch": {
+  "f": "latch.mp3",
+  "title": "Suitcase Latch.wav",
+  "by": "ThunderQuads",
+  "license": "CC0",
+  "url": "https://freesound.org/s/467205/"
+ },
+ "stretch": {
+  "f": "stretch.mp3",
+  "title": "pull-stretch.wav",
+  "by": "mikkelcayce",
+  "license": "CC0",
+  "url": "https://freesound.org/s/645710/"
+ },
+ "switch": {
+  "f": "switch.mp3",
+  "title": "Light Switch Turn Off Sound",
+  "by": "ChrisTutorials",
+  "license": "CC0",
+  "url": "https://freesound.org/s/440499/"
+ },
+ "cloth": {
+  "f": "cloth.mp3",
+  "title": "cloth flap",
+  "by": "ssierra1202",
+  "license": "CC0",
+  "url": "https://freesound.org/s/391945/"
+ },
+ "gate": {
+  "f": "gate.mp3",
+  "title": "Closing large metal door-001",
+  "by": "AudioPapkin",
+  "license": "CC0",
+  "url": "https://freesound.org/s/814976/"
+ },
+ "woodhit": {
+  "f": "woodhit.mp3",
+  "title": "SingleKnock_Wood",
+  "by": "NoisyRedFox",
+  "license": "CC0",
+  "url": "https://freesound.org/s/742356/"
+ },
+ "rip": {
+  "f": "rip.mp3",
+  "title": "RippingCloth6.wav",
+  "by": "klangkonserve",
+  "license": "CC0",
+  "url": "https://freesound.org/s/172628/"
+ },
+ "run_stone": {
+  "f": "run_stone.mp3",
+  "title": "Running Slate",
+  "by": "LewisEmmott5",
+  "license": "CC0",
+  "url": "https://freesound.org/s/732567/"
+ }
+}
