@@ -132,9 +132,18 @@ const sign = (lines, w, h, parent, x, y, z, o = {}) => {
   m.position.z = (o.depth ?? 0.08) / 2 + 0.006; m.receiveShadow = true; g.add(m); g.userData.face = m; return g;
 };
 const E = { THREE, scene, world, add, box, tbox, toon, texM, M, P, col, textTex, sign, grad, T, cfg: STORY.CFG || {}, use: STORY.USE || null };
+const rtRefl = new THREE.WebGLRenderTarget(W >> 1, H >> 1, { type: THREE.HalfFloatType, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter });
+const reflU = { tRefl: { value: rtRefl.texture }, reflM: { value: new THREE.Matrix4() } }, reflCam = new THREE.PerspectiveCamera();
+/** standard material that mirrors the scene. k: strength, blur: mip level, rough: ripple */
+E.mirror = (o = {}, k = 0.5, blur = 1.5, rough = 0.01) => { const m = new THREE.MeshStandardMaterial({ roughness: 0.5, metalness: 0, ...o }); m.onBeforeCompile = (sh) => { Object.assign(sh.uniforms, reflU);
+  sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nuniform mat4 reflM; varying vec4 vRf; varying vec3 vRw;').replace('#include <project_vertex>', '#include <project_vertex>\nvec4 rw_ = modelMatrix*vec4(transformed,1.); vRw = rw_.xyz; vRf = reflM*rw_;');
+  sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform sampler2D tRefl; varying vec4 vRf; varying vec3 vRw;').replace('#include <opaque_fragment>', `vec2 ru = vRf.xy/vRf.w; ru += ${rough.toFixed(4)}*vec2(sin(vRw.x*9.+vRw.z*5.), cos(vRw.z*7.-vRw.x*4.)); vec3 rc = vec3(0.); for (int i=0;i<6;i++){ float q = float(i)-2.5; rc += texture2D(tRefl, ru+vec2(0., q*.006*${(1 + blur).toFixed(2)}), ${blur.toFixed(2)}).rgb/6.; }
+    vec3 vd = normalize(cameraPosition - vRw); float fr = mix(.35, 1., pow(1.-clamp(vd.y,0.,1.), 2.5)); outgoingLight += min(rc, vec3(2.5))*fr*${k.toFixed(3)};\n#include <opaque_fragment>`); };
+  m.customProgramCacheKey = () => 'mir' + k + '_' + blur + '_' + rough; return m; };
 const SETS = buildSets(E);
 if (E.use && E.use.includes('palace')) Object.assign(SETS, await (await import('./palace.js')).buildPalace(E)); // قصر الهان
 if (E.use && E.use.includes('nihon')) Object.assign(SETS, await (await import('./nihon.js')).buildNihon(E)); // الشركة اليابانية
+if (E.use && E.use.includes('mil')) Object.assign(SETS, await (await import('./mil.js')).buildMil(E)); // أبو المحل والمليون
 if (E.use && E.use.includes('sammaa')) E.sammaa = await (await import('./sammaa.js')).buildSammaa(E); // الوحش السمّاع (بلندر)
 if (E.use && E.use.includes('street')) SETS.street = await (await import('./street.js')).buildStreet(E); // loaded only when a story asks for it
 if (E.use && E.use.includes('hay')) SETS.street = await (await import('./hay.js')).buildHay(E); // حي بغدادي مرتب بنفس مقاسات الشارع، بلا زحمة
@@ -209,19 +218,33 @@ const inkScene = fs(new THREE.ShaderMaterial({ uniforms: inkU, vertexShader: `va
     vec2 q = vUv-.5; c *= 1. - vig*dot(q*vec2(1.,.75), q*vec2(1.,.75))*2.2;
     c = mix(c, vec3(1.), flash);
     gl_FragColor = vec4(c,1.); }` }));
-const dofU = { src: { value: rtInk.texture }, nd: { value: rtNd.texture }, res: { value: new THREE.Vector2(W, H) }, focus: { value: 5 }, cinf: { value: 0 }, near: { value: 1 } };
+// ---------- bloom (L.bloom) and planar reflections (SETS[k].refl = [meshes]) ----------
+const rtS = [0, 1, 2, 3].map((i) => new THREE.WebGLRenderTarget(W >> (i < 2 ? 2 : 4), H >> (i < 2 ? 2 : 4), { type: THREE.HalfFloatType }));
+const brU = { src: { value: rtColor.texture }, th: { value: 1.02 } };
+const brScene = fs(new THREE.ShaderMaterial({ uniforms: brU, vertexShader: `varying vec2 vUv; void main(){ vUv=uv; gl_Position=vec4(position.xy,0.,1.); }`,
+  fragmentShader: `uniform sampler2D src; uniform float th; varying vec2 vUv; void main(){ vec3 c = min(texture2D(src, vUv).rgb, vec3(6.)); float l = max(c.r, max(c.g, c.b)); gl_FragColor = vec4(c*smoothstep(th, th+.35, l), 1.); }` }));
+const blU = { src: { value: null }, dir: { value: new THREE.Vector2() } };
+const blScene = fs(new THREE.ShaderMaterial({ uniforms: blU, vertexShader: `varying vec2 vUv; void main(){ vUv=uv; gl_Position=vec4(position.xy,0.,1.); }`,
+  fragmentShader: `uniform sampler2D src; uniform vec2 dir; varying vec2 vUv; void main(){ vec3 a = vec3(0.); float w = 0.; for (int i=-6;i<=6;i++){ float k = exp(-float(i*i)/14.); a += texture2D(src, vUv+dir*float(i)).rgb*k; w += k; } gl_FragColor = vec4(a/w, 1.); }` }));
+const bloomPass = () => { const go = (sc, t) => { renderer.setRenderTarget(t); renderer.render(sc, fsCam); }, bl = (a, b, k) => { for (let i = 0; i < k; i++) { blU.src.value = a.texture; blU.dir.value.set(1.2 / a.width, 0); go(blScene, b); blU.src.value = b.texture; blU.dir.value.set(0, 1.2 / a.height); go(blScene, a); } };
+  go(brScene, rtS[0]); bl(rtS[0], rtS[1], 1); blU.src.value = rtS[0].texture; blU.dir.value.set(0, 0); go(blScene, rtS[2]); bl(rtS[2], rtS[3], 2); };
+const reflPass = (list, look) => { reflCam.copy(camera, false); const p = camera.position; reflCam.position.set(p.x, -p.y, p.z); reflCam.up.set(camera.up.x, -camera.up.y, camera.up.z); reflCam.lookAt(look[0], -look[1], look[2]); reflCam.updateMatrixWorld(); reflCam.projectionMatrix.copy(camera.projectionMatrix);
+  reflU.reflM.value.set(.5, 0, 0, .5, 0, .5, 0, .5, 0, 0, .5, .5, 0, 0, 0, 1).multiply(reflCam.projectionMatrix).multiply(reflCam.matrixWorldInverse);
+  list.forEach((m) => { m.visible = false; }); renderer.clippingPlanes = [new THREE.Plane(new THREE.Vector3(0, 1, 0), -0.01)]; renderer.setRenderTarget(rtRefl); renderer.setClearColor(0x000000, 1); renderer.clear(); renderer.render(scene, reflCam); renderer.clippingPlanes = []; list.forEach((m) => { m.visible = true; }); };
+const dofU = { blm: { value: rtS[0].texture }, blm2: { value: rtS[2].texture }, bk: { value: 0 }, src: { value: rtInk.texture }, nd: { value: rtNd.texture }, res: { value: new THREE.Vector2(W, H) }, focus: { value: 5 }, cinf: { value: 0 }, near: { value: 1 } };
 const dofScene = fs(new THREE.ShaderMaterial({ uniforms: dofU, vertexShader: `varying vec2 vUv; void main(){ vUv=uv; gl_Position=vec4(position.xy,0.,1.); }`,
-  fragmentShader: `uniform sampler2D src, nd; uniform vec2 res; uniform float focus, cinf, near; varying vec2 vUv;
+  fragmentShader: `uniform sampler2D src, nd, blm, blm2; uniform vec2 res; uniform float focus, cinf, near, bk; varying vec2 vUv;
+  vec3 fin(vec3 c){ if (bk <= 0.) return c; c += (texture2D(blm, vUv).rgb*.55 + texture2D(blm2, vUv).rgb*.9)*bk; vec3 k = max(c-.8, 0.); return min(c, .8) + .2*(1.-exp(-k/.2)); }
   float coc(vec2 uv){ float d = texture2D(nd, uv).a; if (d <= 0.) d = 2000.; float k = 1. - focus/d; return k > 0. ? cinf*k : min(-k*cinf*near, cinf*1.4); }
   void main(){
     float c0 = coc(vUv);
-    if (cinf < .5 || c0 < .6) { gl_FragColor = linearToOutputTexel(vec4(texture2D(src, vUv).rgb, 1.)); return; }
+    if (cinf < .5 || c0 < .6) { gl_FragColor = linearToOutputTexel(vec4(fin(texture2D(src, vUv).rgb), 1.)); return; }
     vec3 acc = vec3(0.); float wsum = 0.;
     for (int i=0;i<16;i++){ float fi = float(i); float r = sqrt((fi+.5)/16.); float a = fi*2.39996;
       vec2 o = vec2(cos(a), sin(a))*r*c0/res; float cs = coc(vUv+o);
       float w = smoothstep(r*c0-1.5, r*c0+.5, cs + .5);
       acc += texture2D(src, vUv+o).rgb*w; wsum += w; }
-    gl_FragColor = linearToOutputTexel(vec4(acc/max(wsum,1e-3), 1.)); }` }));
+    gl_FragColor = linearToOutputTexel(vec4(fin(acc/max(wsum,1e-3)), 1.)); }` }));
 // final copy with sRGB handled by the renderer output (we render to screen with linear->sRGB in the shader chunk)
 dofScene.children[0].material.toneMapped = false;
 
@@ -258,7 +281,7 @@ function drawActors(list, cam) {
 }
 const swapForNd = (on) => {
   scene.traverse((o) => {
-    if (!o.isMesh) return;
+    if (!o.isMesh && !o.isLine) return;
     if (on) {
       o.userData.mat0 = o.material;
       if (o.userData.ndSkip) { o.userData.vis0 = o.visible; o.visible = false; return; }
@@ -282,6 +305,7 @@ window.renderFrame = (f) => {
   if (SETS[S.set].face) SETS[S.set].face(camera); // halos turn to the camera
   sky.position.copy(camera.position);
   const D = STORY.dofAt(f);
+  if (SETS[S.set].refl) reflPass(SETS[S.set].refl, C.look);
   // pass A: colour
   renderer.setRenderTarget(rtColor); renderer.setClearColor(0x000000, 1); renderer.clear(); renderer.render(scene, camera);
   // pass B: normal + depth
@@ -292,6 +316,7 @@ window.renderFrame = (f) => {
   // ink + grade
   inkU.px.value = 2.5; inkU.flash.value = window.DEBUG_E ? -1 : (C.flash || 0); inkU.vig.value = L.vig ?? 0.22;
   renderer.setRenderTarget(rtInk); renderer.render(inkScene, fsCam);
+  dofU.bk.value = L.bloom || 0; if (L.bloom) { brU.th.value = L.bloomTh ?? 1.02; bloomPass(); }
   // lens
   dofU.focus.value = D.focus; dofU.cinf.value = D.cinf; dofU.near.value = D.near ?? 1;
   renderer.setRenderTarget(null); renderer.render(dofScene, fsCam);

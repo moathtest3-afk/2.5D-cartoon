@@ -421,3 +421,17 @@ Object.assign(CASTX, {
   zamil2:   { turn: true, outfit: "suit", top: "#5a7f86", shirt: "#f8f5ee", tie: "#8a3a3a", hair: "#3a2a22", glasses: "round", shoes: "#2a1c18" },
   zamil3:   { turn: true, outfit: "suit", top: "#9a8258", shirt: "#f8f5ee", tie: "#3f8f6f", hairStyle: "spiky", hair: "#1e1714", shoes: "#2a1c18" },
 });
+
+// ---------- أبو المحل والمليون ----------
+OUTFIT.shurta = (g, b, o) => { OUTFIT.suit(g, b, { ...o, top: "#26406e", shirt: "#8fb0de", tie: "#15203a" }); g.fillStyle = "#15203a"; g.fillRect(b.x0 - 20, b.y1 - 78, b.w + 40, 20); g.fillStyle = "#f0c44c"; g.fillRect(b.cx - 15, b.y1 - 80, 30, 24); g.beginPath(); for (let i = 0; i < 10; i++) { const a = i * Math.PI / 5 - Math.PI / 2, r = i % 2 ? 8 : 18; g.lineTo(b.cx + 46 + Math.cos(a) * r, b.y0 + 92 + Math.sin(a) * r); } g.fill(); };
+OUTFIT.muhaqqiq = (g, b, o) => { OUTFIT.suit(g, b, o); g.fillStyle = "#17131a"; g.fillRect(b.x0 - 20, b.y1 - 74, b.w + 40, 17); g.fillStyle = "#f0c44c"; g.strokeStyle = "#17131a"; g.lineWidth = 5; g.beginPath(); for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6 - Math.PI / 2, r = i % 2 ? 17 : 27; g.lineTo(b.cx + 40 + Math.cos(a) * r, b.y1 - 62 + Math.sin(a) * r); } g.closePath(); g.fill(); g.stroke(); };
+Object.assign(CASTX, {
+  abumahal: { turn: true, outfit: "apron", top: "#3f8a5e", pants: "#3b3f52", hairStyle: "parted", hair: "#2a1c18", moustache: "#2a1c18", mst: "walrus", shoes: "#2a1c18" },
+  zaboon:   { turn: true, outfit: "tee", top: "#e07a34", pants: "#3f5f8f", hairStyle: "curly", hair: "#8a3f1e", shoes: "#f4f1ea" },
+  muhaqqiq: { turn: true, outfit: "muhaqqiq", top: "#23252f", shirt: "#f8f5ee", tie: "#b3262e", hairStyle: "curly", hair: "#8a3f1e", shoes: "#17131a" },
+  shurti1:  { turn: true, outfit: "shurta", hat: "pilot", hatCol: "#26406e", hair: "#1e1714", shoes: "#17131a" },
+  shurti2:  { turn: true, outfit: "shurta", hat: "pilot", hatCol: "#26406e", hair: "#3a2a22", moustache: "#3a2a22", shoes: "#17131a" },
+  muwadhafa:{ turn: true, outfit: "suit", top: "#2f7f7a", shirt: "#f8f5ee", tie: "#e0a92e", hairStyle: "bun", hair: "#3a2018", shoes: "#2a1c18" },
+  sadiq1:   { turn: true, outfit: "suit", top: "#c9a24a", shirt: "#f8f5ee", tie: "#17131a", hairStyle: "spiky", hair: "#1e1714", glasses: "round", shoes: "#17131a" },
+  sadiq2:   { turn: true, outfit: "suit", top: "#7a3fa0", shirt: "#f8f5ee", tie: "#e0a92e", hair: "#2a1c18", shoes: "#17131a" },
+});

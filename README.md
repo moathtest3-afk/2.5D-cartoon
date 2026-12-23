@@ -468,3 +468,13 @@ ffmpeg -framerate 30 -i fr/f%05d.jpg -c:v libx264 -crf 17 -pix_fmt yuv420p out.m
 - الموديلات: `python3 blender/props/sham.py x/web/models/sham.glb`. لقطة يكبر أعلى من العمارة ويفتح حلگه: `blender/props/sham_giant.py` (`OUT=مجلد/`).
 - الحدود الحبرية تغمّق الفرو لما يكون المخلوق صغير وبعيد، فقرّب الكاميرا.
 - الگعدة: `pose: 'sit'` بارتفاع 0.02 والكرسي وراه شوية.
+
+## أبو المحل والمليون (`mil.js`) + توهّج وانعكاس بالمحرّك
+
+![المحل والحلم والمخطط والفخ](docs/mil.jpg)
+
+- **توهّج (bloom):** بالإضاءة `bloom: 0.85` و`bloomTh: 1.02`. أي لون فوق 1 يتوهّج: `material.color.setScalar(1.3)`. بلا `bloom` المحرّك مثل قبل.
+- **أرضية تعكس:** `E.mirror({ color }, قوة, غباش, تموّج)` خامة للأرض على `y=0`، وحط الأرضيات بـ`SETS[k].refl = [mesh]`. تعكس الشخصيات هم.
+- `USE: ['mil']`: `mshop` (محل بالليل وشارع يمطر، `H.step(t)` `H.door` `H.scr.draw(1|2|3)` `H.throw(k)`) `mwal` `mbed` `mdream` (`H.show('y'|'m'|'f')`) `mroad` `moffice` (`H.conf(k)`) `mwait` (`H.open(k)` `H.clock(m,s)`) `mneon` `mchart` (`H.a.set` `H.b.set`) `mpress` `magents` `mbadge` `mtrap`.
+- الأغراض `x/web/models/mil.glb` من `mil/blender/mil.py` (وياخذ الساعة من `nihon.glb`). شخصيات: `abumahal` `zaboon` `muhaqqiq` `shurti1/2` `muwadhafa` `sadiq1/2`.
+- دروس: النص داخل النيون ينحرگ إذا القوة فوق 1.4. ضوء ورا باب مفتوح: لون الخلفية تحت 1. اللقطة القريبة: خلّي `look.y` ≈ 1.4 حتى الوجه بالنص والكابشن على الجسم.
