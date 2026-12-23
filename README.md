@@ -443,3 +443,12 @@ ffmpeg -framerate 30 -i fr/f%05d.jpg -c:v libx264 -crf 17 -pix_fmt yuv420p out.m
 
 - الموديلات: `python3 blender/props/giant.py x/web/models/giant.glb`. لقطة يگوم ويبين البحر: `blender/props/rise.py` (Cycles، و`COVER=1` للكفر).
 - دروس: خط LANTX ما بيه «گ»، فالعناوين اللي بيها گ بخط Cairo. وإذا اكو عدّاد على الصدر نزّل الكابشن جوّاه.
+
+## مدينة الروبوتات (`robo.js`)
+
+![robo](docs/robo.jpg)
+
+`USE: ['robo']` يرجّع `rcity` (بيوت مرقمة، برج «مصنع النسخ»، بوابة أسئلة `H.gateText(نص, لون)`، ٣ روبوتات `H.bots[i].set({ x, z, ry, f, c, l, r, hr })`، شعاع، برغي) و`lab` (قناني زجاج `H.jars`، تروس، روبوت چبير `H.big`، راس مقطوع `H.head`، گلب `H.heart`). شاشة الوجه `f`: `eyes` `bad` `dead` أو أي نص.
+
+- الموديلات: `python3 blender/props/robo.py x/web/models/robo.glb`. لقطة الروبوت يحترق مخه: `blender/props/blow.py`.
+- درس: قطعة GLB بيها دوران أصلي لازم تنحط داخل مجموعة قبل ما تدوّرها (التروس والبرغي).
