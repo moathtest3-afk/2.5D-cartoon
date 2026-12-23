@@ -387,6 +387,18 @@ ffmpeg -framerate 30 -i fr/f%05d.jpg -c:v libx264 -crf 17 -pix_fmt yuv420p out.m
 - أغراض القصة (`x/web/models/scenes.glb` من `jar/blender/scenes.py`): كاس ماي، بوابة مدينة، حصان، جرة مقطوعة وبندول. `buildPalace` يرجّع أربع مشاهد: `palace` و`gate` (`H.ride`) و`inside` (`H.swing`) و`map` (`H.draw`).
 - عمارة القصر (`x/web/models/palace.glb` من `jar/blender/palace.py`): أعمدة بتنين، جسور منقوشة، شبابيك خشب، فوانيس بشراشيب، عرش بمنصة، مباخر برونز.
 
+## زقاق عراقي وغرفة (`town.js`)
+
+`USE: ['town']` يرجّع مشهدين: `town` (زقاق مبلّط، بيوت بأبواب تنفتح `H.doors`، حبال غسيل، نخيل، صيدلية بالنهاية، ٥ عربانات بشراع `H.carts`، حصو `H.rubble`، قماشة اليوزر `H.banner`) و`room` (غرفة، سرير `H.bed`، كيكة عيد ميلاد `H.cake` و`H.flames`).
+
+- **عدّاد مضيء:** `H.count(اسم, نص, [مكان], حجم, لون)`، يواجه الكاميرا دائماً ويقبل سطرين.
+- **ببلندر:** `blender/props/cart.py` يبني العربانة (`x/web/models/cart.glb`)، و`blender/props/stone.py` لقطة رجلين تتحول لحجر (Cycles، حوالي 12 ثانية للفريم 540×960 بلا كرت شاشة).
+- **شخصيات:** `sinan` و`umsinan` و`jiddo`.
+- **درس:** أي نص لاتيني يبدي بـ@ يحتاج `\u200E` قبله وبعده، وإلا ينقلب «muathtest@».
+
+### الحجاب واليشماغ
+رسم جديد `drawHeadCloth` بـ`characters/rick_views.js`: قماش واحد مرتب يلتف ويّا الراس. بالجانب الكامل اليشماغ ينزل من ورا بس، وما بيه قطعة قدّام الوجه. الورقة: `docs/headcloth.jpg`.
+
 ## سلسلة «بهالمدينة»: زيرو والوحش السمّاع (`bihalmadina/`)
 
 ![الشخصيات](docs/zero_people.jpg)
