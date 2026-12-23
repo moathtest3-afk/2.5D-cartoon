@@ -6,7 +6,7 @@ import { GLTFLoader } from './lib/GLTFLoader.js';
 export const SCALE = { city: 4.4, restaurant: 0.8, furniture: 0.75, halloween: 0.85, medieval: 4, dungeon: 0.8, space: 3, prototype: 0.8 };
 export async function createKit(E) {
   const { THREE } = E, loader = new GLTFLoader(), cache = {}, mats = {};
-  const grad = new THREE.DataTexture(new Uint8Array([112, 112, 112, 255, 205, 205, 205, 255, 255, 255, 255, 255]), 3, 1); grad.minFilter = grad.magFilter = THREE.NearestFilter; grad.needsUpdate = true;
+  const grad = E.soft ? E.grad : new THREE.DataTexture(new Uint8Array([112, 112, 112, 255, 205, 205, 205, 255, 255, 255, 255, 255]), 3, 1); if (!E.soft) grad.minFilter = grad.magFilter = THREE.NearestFilter; grad.needsUpdate = true;
   const toon = (o) => new THREE.MeshToonMaterial({ gradientMap: grad, ...o });
   const index = await (await fetch('models/kaykit/index.json')).json();
   // the packs use one flat colour atlas; this paints bricks, asphalt grain, cracks and grounded darkening over it in world space
