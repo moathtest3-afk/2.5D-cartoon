@@ -27,6 +27,7 @@ def draw(g,hi):
     ts=[clean(x['w']) for x in g]; kw=dict(direction='rtl',language='ar'); d=ImageDraw.Draw(Image.new('L',(1,1))); L=[d.textlength(t,font=F,**kw) for t in ts]; sp=20; tot=sum(L)+sp*(len(g)-1); im=Image.new('RGBA',(int(tot)+80,170),(0,0,0,0)); q=ImageDraw.Draw(im); x=im.width-40
     for k,t in enumerate(ts): x-=L[k]; col=(255,208,54) if (g[k]['w'] in HOT or (k==hi and len(g)>1)) else (255,255,255); q.text((x,18),t,font=F,fill=col,stroke_width=9,stroke_fill=(18,15,20),**kw); x-=sp
     return np.array(im)
+_y=f'/home/claude/vo/{n}_caps_y.json'; YS=json.load(open(_y)) if os.path.exists(_y) else []   # optional [[from,to,centre y],...]: moves a caption off the name on Zero's shirt in close shots
 C={}; T1=[G[k+1][0]['s'] if k+1<len(G) else J['dur'] for k in range(len(G))]
 def cap(t):
     for k,g in enumerate(G):
@@ -34,14 +35,15 @@ def cap(t):
         if a<=t<b:
             hi=max([j for j,x in enumerate(g) if x['s']-.04<=t] or [0]); key=(k,hi)
             if key not in C: C[key]=draw(g,hi)
-            u=min(1,(t-a)/.13); s=.78+.22*(1+2.2*(u-1)**3+1.2*(u-1)**2); return C[key],s
+            u=min(1,(t-a)/.13); s=.78+.22*(1+2.2*(u-1)**3+1.2*(u-1)**2); return C[key],s,next((y_ for a_,b_,y_ in YS if a_<=(a+b)/2<b_),1545)   # one place for the whole caption
     return None
 def comp(im,t):
     c=cap(t)
     if c is None: return im
-    p,s=c; s=min(s,1000/p.shape[1]) if p.shape[1]*s>1000 else s; p=cv2.resize(p,None,fx=s,fy=s,interpolation=cv2.INTER_AREA); h,wd=p.shape[:2]; x,y=(W-wd)//2,1545-h//2; a=p[...,3:4].astype(np.float32)/255; r=im[y:y+h,x:x+wd]; r[:]=(r*(1-a)+p[...,2::-1]*a).astype(np.uint8); return im
+    p,s,cy=c; s=min(s,1000/p.shape[1]) if p.shape[1]*s>1000 else s; p=cv2.resize(p,None,fx=s,fy=s,interpolation=cv2.INTER_AREA); h,wd=p.shape[:2]; x,y=(W-wd)//2,cy-h//2;
+    a=p[...,3:4].astype(np.float32)/255; r=im[y:y+h,x:x+wd]; r[:]=(r*(1-a)+p[...,2::-1]*a).astype(np.uint8); return im
 if __name__=='__main__':
     fs=sorted(glob.glob(D+'/f*.jpg')); N=int(round(J['dur']*FPS)); assert len(fs)>=N,(len(fs),N)
-    e=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s','1080x1920','-r','24','-i','-','-i',f'/home/claude/sfx/{n}_mix.wav','-map','0:v','-map','1:a','-c:v','libx264','-preset','medium','-crf','17','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-movflags','+faststart','-shortest',out],stdin=subprocess.PIPE)
+    e=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s','1080x1920','-r','24','-i','-','-i',f'/home/claude/sfx/{n}_mix.wav','-map','0:v','-map','1:a','-c:v','libx264','-preset','medium','-b:v','9500k','-maxrate','13000k','-bufsize','20000k','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-movflags','+faststart','-shortest',out],stdin=subprocess.PIPE)
     for f in range(N): e.stdin.write(comp(cv2.imread(f'{D}/f{f:05d}.jpg'),f/FPS).tobytes())
     e.stdin.close(); e.wait(); print('ok',out)
