@@ -3560,10 +3560,10 @@ Object.assign(CASTX, {
   rider:   { outfit: "robe", top: "#6a4a32", trim: "#a12a34", hat: "guan", hatCol: "#4a2a1a" },
 });
 
-// ---------- زيرو: البطل الثابت لسلسلة «بهالمدينة» (لا يتغيّر شكله بين الفيديوهات) ----------
+// ---------- زورو: البطل الثابت لسلسلة «بهالمدينة» (لا يتغيّر شكله بين الفيديوهات) ----------
 const zeroCloth = (g, b, o, back) => { const c = o.top ?? "#17171d", lt = "#3a3a46"; g.fillStyle = c; g.fillRect(b.x0 - 20, b.y0 - 20, b.w + 40, b.h + 40); g.fillStyle = o.pants ?? "#4679b8"; g.fillRect(b.x0 - 20, b.y1 - 40, b.w + 40, 80); line(g, [[b.x0 - 20, b.y1 - 40], [b.x1 + 20, b.y1 - 40]], 5, FC); if (!back) line(g, [[b.cx, b.y1 - 36], [b.cx, b.y1 + 8]], 4, FC);
   line(g, qc([b.cx - 34, b.y0 - 4], [b.cx, b.y0 + (back ? 10 : 24)], [b.cx + 34, b.y0 - 4]), 9, lt); for (const s of [-1, 1]) line(g, qc([b.cx + s * 50, b.y0 + 104], [b.cx + s * 44, b.y0 + 116], [b.cx + s * 34, b.y0 + 122]), 3.5, lt);
-  g.save(); g.direction = "rtl"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillStyle = "#ffffff"; g.font = '800 46px C8, Cairo, "Cairo8", sans-serif'; g.fillText("زيرو", b.cx, b.y0 + 72); g.restore(); };
+  g.save(); g.direction = "rtl"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillStyle = "#ffffff"; g.font = '800 46px C8, Cairo, "Cairo8", sans-serif'; g.fillText("زورو", b.cx, b.y0 + 72); g.restore(); };
 OUTFIT.zero = (g, b, o) => zeroCloth(g, b, o, false); OUTFIT_BACK.zero = (g, b, o) => zeroCloth(g, b, o, true);
 Object.assign(CASTX, {
   // ---------- الشهادة وحجم البيت ----------

@@ -1,4 +1,4 @@
-// تجربة شكل: زيرو بالشارع. فريم 0 ليل ويا السمّاع، فريم 1 نهار والرگبة طويلة
+// تجربة شكل: زورو بالشارع. فريم 0 ليل ويا السمّاع، فريم 1 نهار والرگبة طويلة
 import { viewTo } from './sk.js';
 import { STREET_LIGHT } from './street.js';
 export const FPS = 30, TOTAL = 8, USE = ['street', 'sammaa'];

@@ -1,7 +1,7 @@
 # captions as PNG strips + ffmpeg-free overlay compositor: python3 caps.py <name> <framesdir> <out.mp4>
 import json,sys,glob,os,subprocess,numpy as np,cv2
 from PIL import Image,ImageDraw,ImageFont
-n,D,out=sys.argv[1:4]; FPS=24; W,H=1080,1920; F=ImageFont.truetype('/home/claude/fonts/cairo800.ttf',74); J=json.load(open(f'/home/claude/vo/{n}.json')); w=J['words']; HOT={'quiet':{'الوحش','هِگ!','زيرو.','زيرو','دُم،','دُم.','بچى!','عايش!','يشخر!','نام.','صوت!'},'neck':{'لا','لا،','لا!','لا.','لا؟','إي.','زيرو','زيرو،','زيرو.','السد،','للغيم!','تهدموه!'}}[n]
+n,D,out=sys.argv[1:4]; FPS=24; W,H=1080,1920; F=ImageFont.truetype('/home/claude/fonts/cairo800.ttf',74); J=json.load(open(f'/home/claude/vo/{n}.json')); w=J['words']; HOT={'quiet':{'الوحش','هِگ!','زورو.','زورو','دُم،','دُم.','بچى!','عايش!','يشخر!','نام.','صوت!'},'neck':{'لا','لا،','لا!','لا.','لا؟','إي.','زورو','زورو،','زورو.','السد،','للغيم!','تهدموه!'}}[n]
 clean=lambda s: s.strip('،.:')
 import math
 def split(p):
