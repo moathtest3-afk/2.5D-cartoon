@@ -209,7 +209,18 @@ def setup(w=540,h=960,spp=48,bounces=4,exposure=0,look='AgX - Medium High Contra
     s.view_settings.view_transform='AgX'; s.view_settings.look=look; s.view_settings.exposure=exposure; r.film_transparent=False
     vl=s.view_layers[0]
     for p in passes: setattr(vl,p,True)
+    if os.environ.get('GPU'): gpu(s)
     return s
+def gpu(s):
+    """laptop: the graphics card does the work"""
+    p=bpy.context.preferences.addons['cycles'].preferences
+    for k in('OPTIX','CUDA'):
+        try: p.compute_device_type=k
+        except TypeError: continue
+        p.get_devices(); D_=[d for d in p.devices if d.type==k]
+        if D_: break
+    for d in p.devices: d.use=d in D_
+    s.cycles.device='GPU'; s.render.threads_mode='AUTO'; s.cycles.denoising_use_gpu=True; print('GPU',[d.name for d in D_],flush=True)
 def render(path,exr=False):
     s=bpy.context.scene; f=s.render.image_settings
     if exr: f.file_format='OPEN_EXR'; f.color_depth='16'

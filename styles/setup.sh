@@ -6,5 +6,5 @@ set -e; cd "$(dirname "$0")"; V="${STYLES_VENV:-$HOME/styles-venv}"; mkdir -p te
 cp -n ../assets/fonts/cairo800.ttf fonts/ 2>/dev/null || true
 for f in amiri/Amiri-Regular lalezar/Lalezar-Regular; do [ -s "fonts/$(basename $f).ttf" ] || curl -sfL -o "fonts/$(basename $f).ttf" "https://raw.githubusercontent.com/google/fonts/main/ofl/$f.ttf"; done
 P="$V/bin/python"; $P phget.py model 1k Lantern_01 wooden_crate_01 wicker_basket_01 brass_pot_01 planter_pot_clay brass_vase_01 stationery_supplies
-$P phget.py tex 1k wood_table_worn brown_leather; $P phget.py hdri 1k moonlit_golf photo_studio_loft_hall studio_small_09
+$P phget.py tex 1k wood_table_worn brown_leather; $P phget.py hdri 1k moonlit_golf photo_studio_loft_hall studio_small_09 warm_restaurant_night
 $P face.py; $P weave.py; echo "ready: $P"
