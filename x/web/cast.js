@@ -329,6 +329,10 @@ export const CASTX = {
   pass3:   { outfit: "hoodie", top: "#6f7f6a", hair: "#1e1714" },
   pass4:   { outfit: "tee", top: "#c9a46a", pants: "#3b4250", hair: "#3a2a22", moustache: "#3a2a22" },
   pass5:   { outfit: "trench", top: "#7a6a5a", hair: "#5a3b2a", glasses: "round" },
+  // ---------- المليون خطوة ----------
+  sinan:   { turn: true, kid: true, outfit: "hoodie", top: "#f5b81f", pants: "#2d4b73", backDraw: true, hairStyle: "curly", hair: "#2a1a14", shoes: "#c9543c" },
+  umsinan: { turn: true, gown: 150, outfit: "abaya", backDraw: true, hat: "veil", hatCol: "#3f6b82", chinWrap: "#3f6b82", hairStyle: "ghutraBack", dress: "#c9704a", shoes: "#2a2320" },
+  jiddo:   { turn: true, gown: 140, outfit: "dish", top: "#cfd8c8", backDraw: true, hat: "kufi", hairStyle: "bald", beard: "#f1eee6", moustache: "#f1eee6", glasses: "round", browCol: "#c9c4ba", shoes: "#5a3b2a" },
   // ---------- folk tales: السعلوة (all new; turn: true = always drawn by the turning rig, where their cloth hats and scarves live; gown = a long garment: longer body, less leg) ----------
   ali:      { turn: true, kid: true, gown: 84, outfit: "dish", top: "#d3e6f3", stripe: "#8fb6d9", backDraw: true, hair: "#1e1714", cowlick: "#1e1714", shoes: "#8a5a2b" },
   zainab:   { turn: true, kid: true, gown: 34, outfit: "frock", top: "#f2c94c", print: "#e2453c", backDraw: true, hairStyle: "pigtails", hair: "#3a2418", shoes: "#b8332b" },
@@ -376,7 +380,7 @@ export const CASTX = {
 const K_CH = 1.1;
 export const drawChar = (g, who, o = {}) => { const c = CASTX[who] || CASTX.cit1; if (c.rig) { g.save(); g.translate(300, 975); RIGS[c.rig](g, c, o); g.restore(); return; }   // creatures: their own rig
   g.save(); g.translate(300, o.pose === "sit" ? 790 : 975); g.scale(K_CH, K_CH);
-  if (NEEDS_TURN(o) || c.pro || c.turn) { rickTurn(g, c, o); g.restore(); return; }   // pro details only exist in the turning rig
+  if (NEEDS_TURN(o) || c.pro || c.turn || ["veil", "shmagh", "ghutra"].includes(c.hat)) { rickTurn(g, c, o); g.restore(); return; }   // pro details only exist in the turning rig
   rick(g, c, o);
   if (c.pin) { const by = (o.pose === "sit" ? -225 : -480) + 74; ell(g, 40, by, 10, 10, "#f0c040", 3); ell(g, 40, by, 4.5, 4.5, "#e0641a", 0); }
   g.restore(); };

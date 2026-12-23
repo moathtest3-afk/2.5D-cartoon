@@ -2776,6 +2776,39 @@ const FOUTA = lerpK([[0, 36], [40, 31], [56, 8], [68, -44], [180, -62]]);   // l
 const VISOR = { cap: [0.92, 1.6, 60, -70, 8], flatcap: [0.88, 1.3, 62, -68, 6], pilot: [0.86, 1.3, 62, -44, 12], gendarme: [0.82, 1.26, 60, -52, 12] };
 const DOME = { cap: "#d9433a", flatcap: "#6b5a48" };
 
+/** hijab / shmagh / ghutra: one tidy draped shape that turns with the head (0,0 = head centre) */
+const drawHeadCloth = (g, o, th, checks) => {
+  const veil = o.hat === "veil", c = o.hatCol ?? "#fbfaf6", sn = Math.sin(th), cs = Math.cos(th), back = cs < -0.25;
+  const k = 1 - 0.07 * Math.abs(sn), R = 117 * k, lean = -sn * 7;                       // the drape trails a little behind the face
+  const L = lean, side = (q) => [...qc([q * R, 0], [q * R * 0.99 + L, 40], [q * R * 0.9 + L, 68]), ...qc([q * R * 0.9 + L, 68], [q * R * 0.95 + L, 104], [q * R * 1.14 + L, 128]), ...qc([q * R * 1.14 + L, 128], [q * R * 1.2 + L, 148], [q * R * 0.9 + L, 154])];
+  const top = [...qc([-R, 0], [-R, -118], [0, -119]), ...qc([0, -119], [R, -118], [R, 0])];
+  const outer = [[-R, 0], ...top, ...side(1), ...qc([R * 0.9 + L, 154], [R * 0.45 + L, 164], [L, 180]), ...qc([L, 180], [-R * 0.45 + L, 164], [-R * 0.9 + L, 154]), ...side(-1).reverse(), [-R, 0]];
+  const mid = sn * 62, half = 88 * (0.46 + 0.54 * Math.max(cs, 0)), xl = Math.max(-92, mid - half), xr = Math.min(96, mid + half), xm = (xl + xr) / 2;
+  const open = !back && veil ? [[xl, 4], ...qc([xl, 4], [xl, -76], [xm, -74]), ...qc([xm, -74], [xr, -76], [xr, 4]), ...qc([xr, 4], [xr, 86], [xm, 89]), ...qc([xm, 89], [xl, 86], [xl, 4])] : null;
+  // shmagh / ghutra: dome + two hanging flaps, the front stays open under the chin
+  // pure side view: nothing hangs in front of the face, only the back drape
+  const pure = !back && Math.abs(sn) > 0.88, noR = pure && sn > 0, noL = pure && sn < 0;
+  const xR = Math.max(xr - 6, 40) + L, xL = Math.min(xl + 6, -40) + L;
+  const flapR = noR ? [...qc([R, 0], [R - 1, -12], [xr, -14])]
+    : [...qc([R, 0], [R * 1.02 + L, 74], [R * 1.12 + L, 140]), ...qc([R * 1.12 + L, 140], [R * 0.86 + L, 160], [xR, 150]), ...(back ? [] : qc([xR, 150], [xr + 8, 80], [xr, -14]))];
+  const mouth = back ? qc([xR, 150], [L, 184], [xL, 150]) : [...qc([xr, -14], [xr - 4, -62], [xm, -63]), ...qc([xm, -63], [xl + 4, -62], [xl, -14])];
+  const flapL = noL ? [...qc([xl, -14], [-R + 1, -12], [-R, 0])]
+    : [...(back ? [] : qc([xl, -14], [xl - 8, 80], [xL, 150])), ...qc([xL, 150], [-R * 0.86 + L, 160], [-R * 1.12 + L, 140]), ...qc([-R * 1.12 + L, 140], [-R * 1.02 + L, 74], [-R, 0])];
+  const flaps = [[-R, 0], ...top, ...flapR, ...mouth, ...flapL];
+  const shape = veil ? outer : flaps;
+  g.save();
+  if (open) { g.beginPath(); g.rect(-400, -400, 800, 800); open.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.closePath(); g.clip("evenodd"); }
+  softShade(g, shape, 0, -10, 165, c, mulc(c, 0.78));
+  if (o.hatPat) clip(g, shape, () => checks(o.hatPat, th * 100));
+  const fold = mulc(c, 0.68);
+  if (back) for (const d of [-0.45, 0, 0.45]) line(g, qc([R * d * 0.7, 34], [R * d, 92], [R * d * 1.1 + lean, 142]), 3.5, fold);
+  else if (veil) { line(g, qc([xl - 12, 40], [xm - 20, 138], [xr + 26, 112]), 4, fold); line(g, qc([xl - 2, 96], [xm, 152], [xr + 12, 138]), 3, fold); }
+  else { if (!noL) line(g, qc([xl - 16, -10], [xl - 26, 70], [xl - 20 + lean, 136]), 3.5, fold); if (!noR) line(g, qc([xr + 16, -10], [xr + 26, 70], [xr + 20 + lean, 136]), 3.5, fold); }
+  g.restore();
+  inkRing(g, shape, 10, 0.2, Math.PI * 0.5, FC);
+  if (open) { line(g, [...open, open[0]], 17, o.under ?? mulc(c, 1.16)); line(g, [...open, open[0]], 6, FC); if (o.under) line(g, open.map(([x, y]) => [xm + (x - xm) * 1.11, 6 + (y - 6) * 1.11]).concat([[xm + (open[0][0] - xm) * 1.11, 6 + (open[0][1] - 6) * 1.11]]), 3, FC); }
+  if (!veil) for (const d of [0, 15]) line(g, qc([-R * 0.9, -70 + d], [sn * 8, -103 + d + (back ? 34 : 0)], [R * 0.9, -70 + d]), 10, "#1d1a1c");
+};
 const rickTurnBody = (g, o, opts = {}) => {
   const { pose = "stand", expr = "neutral", look = 0, L = "hang", R = "hang", propL = null, propR = null, headTilt = 0, weight = 1, view = 0, run = 0 } = opts;
   const th = normA(view * D2R), sn = Math.sin(th), cs = Math.cos(th), thF = Math.sign(th) * FACETURN(Math.abs(th) / D2R) * D2R, kid = !!o.kid, BW0 = kid ? 62 : 66, BW = BW0 * (1 - 0.10 * Math.abs(sn)), GOWN = o.gown ?? 0, BH = (kid ? 170 : 225) + GOWN, LL = (kid ? 175 : 255) - GOWN;
@@ -2831,17 +2864,17 @@ const rickTurnBody = (g, o, opts = {}) => {
   const puffs = (n, rad, r) => { for (let i = 0; i < n; i++) { const a = (150 + i * 22) * D2R; ell(g, Math.cos(a) * rad, -10 + Math.sin(a) * rad * 0.93, r, r, hc, 3.5); } };
   const longBack = () => { const pt = sup(X(0, -22), 40, 110 - 10 * Math.abs(sn), 128, 2.2, 3); softShade(g, pt, 0, 0, 130, hc, mulc(hc, 0.7)); inkRing(g, pt, 8, 0.3, Math.PI * 0.5, FC); if (back) for (const d of [-46, -14, 18, 50]) line(g, qc([d * 0.8, 20], [d, 90], [d * 1.05, 150]), 3, mulc(hc, 0.62)); };
   const clothBack = () => { const c = o.hatCol ?? "#fbfaf6", w = Math.hypot(112 * cs, 86 * sn), px = X(0, -34), pt = [[px - w * 0.95, -30], ...qc([px - w * 0.95, -30], [px - w * 1.25, 90], [px - w * 1.08, 172]), [px, 158], ...qc([px + w * 1.08, 172], [px + w * 1.25, 90], [px + w * 0.95, -30])]; softShade(g, pt, px, 40, 150, c, mulc(c, 0.8)); if (o.hatPat) clip(g, pt, () => checks(o.hatPat, th * 100)); inkRing(g, pt, 9, 0.3, Math.PI * 0.5, FC); if (back) for (const d of [-0.5, 0, 0.5]) line(g, qc([px + w * d * 0.8, 40], [px + w * d, 100], [px + w * d * 1.05, 150]), 3, mulc(c, 0.72)); };
-  const behind = () => { if (hs === "long" && !["hardhat", "pilot"].includes(hat)) longBack(); if (hs === "ghutraBack") clothBack(); if (hs === "curly") puffs(12, 108, 35); if (hs === "bun") ell(g, X(10, -50), -108, 40, 34, hc); if (hs === "pigtails") for (const s of [-1, 1]) { ell(g, X(s * 118, 0), 6, 30, 46, hc, LW, s * cs * -0.4); ell(g, X(s * 96, 0), -30, 9, 9, "#e2453c", 3); } };
+  const behind = () => { if (hs === "long" && !["hardhat", "pilot"].includes(hat)) longBack(); if (hs === "ghutraBack" && !CLOTH) clothBack(); if (hs === "curly") puffs(12, 108, 35); if (hs === "bun") ell(g, X(10, -50), -108, 40, 34, hc); if (hs === "pigtails") for (const s of [-1, 1]) { ell(g, X(s * 118, 0), 6, 30, 46, hc, LW, s * cs * -0.4); ell(g, X(s * 96, 0), -30, 9, 9, "#e2453c", 3); } };
   const beard = () => { const bc = o.beard ?? o.chinWrap, cw = !o.beard, w = Math.hypot(cs, 0.66 * sn), bx = X(0, cw ? 30 : 46), top = 62, Bp = (pt) => pt.map(([x, y]) => [bx + x * w, y]), bp = cw ? Bp([[-86, 42], ...qc([-86, 42], [-98, 120], [0, 132]), ...qc([0, 132], [98, 120], [86, 42]), ...qc([86, 42], [0, 116], [-86, 42])]) : Bp([[-72, top - 18], ...qc([-72, top - 18], [-92, top + 70], [-40, top + 104]), ...qc([-40, top + 104], [-20, top + 92], [0, top + 118]), ...qc([0, top + 118], [20, top + 92], [40, top + 104]), ...qc([40, top + 104], [92, top + 70], [72, top - 18]), ...qc([72, top - 18], [0, top + 20], [-72, top - 18])]);
     softShade(g, bp, bx, top + 40, 90, bc, mulc(bc, 0.82)); inkRing(g, bp, 9 * weight, 0.3, Math.PI * 0.5, FC); if (!cw) for (const dx of [-36, -12, 12, 36]) line(g, Bp(qc([dx, top + 34], [dx * 1.15, top + 62], [dx * 0.9, top + 88])), 3, mulc(bc, 0.78)); };
-  if ((o.beard || o.chinWrap) && cs <= -0.45 && cs > -0.85) beard();
+  if ((o.beard || (o.chinWrap && hat !== "veil")) && cs <= -0.45 && cs > -0.85) beard();
   if (!back) behind(); if (o.braid && Z(90, 36) <= -18) { const n = 7; for (let i = n - 1; i >= 0; i--) { const t = i / (n - 1); ell(g, X(96 - 14 * t, 26 + 20 * t) + (i % 2 ? 4 : -4), 34 + 124 * t, 17 - 5 * t, 14, i % 2 ? o.braid : mulc(o.braid, 1.12), 5); } }
   const hp = sup(0, 0, 102 - 3 * Math.abs(sn), 95, 2.05, 2.25, 80); softShade(g, hp, 0, 0, 100, HEAD, "#bfc4d2"); inkRing(g, hp, 14 * weight, 0.35, Math.PI * 0.5, FC);
   // ear (only when turned) so the side reads at a glance
   for (const s of [-1, 1]) { const ez = Z(s * 100, -4); if (ez > 22) { const ex = X(s * 97, -4), w = 11 * Math.min(1, ez / 80); if (o.pro) { const f = sn < 0 ? -1 : 1, we = 15 * Math.min(1, ez / 70), x0 = ex + f * we * 0.45, arc = Array.from({ length: 15 }, (_, i) => { const t = (-90 + i * 180 / 14) * D2R; return [x0 - f * we * Math.cos(t) * (1 - 0.18 * Math.sin(t)), 4 + 15.5 * Math.sin(t)]; });
       P(g, arc); g.fillStyle = "#ece4d9"; g.fill(); line(g, arc, 5, FC); line(g, arc.slice(4, 11).map(([x, y]) => [x0 + (x - x0) * 0.5, 4 + (y - 4) * 0.55]), 2.6, "#a3968b"); }
     else { ell(g, ex, 8, w, 17, HEAD, 5); line(g, qc([ex - w * 0.2, 0], [ex + w * 0.5, 8], [ex - w * 0.2, 15]), 3, FC);  } } }
-  if ((o.beard || o.chinWrap) && cs > -0.45) beard();
+  if ((o.beard || (o.chinWrap && hat !== "veil")) && cs > -0.45) beard();
   if (cs > -0.8) {
     g.save(); P(g, sup(0, 0, 101, 97, 2.05, 2.25, 60)); g.clip(); wrapTurn(g, 2, 101, -110, 130, thF, (k) => { k.save(); k.translate(0, -8); k.scale(1.2, 1.2); k.translate(0, 8); face(k, 0, 0, expr, look, { blink: opts.blink, talk: opts.talk, moustache: o.moustache, mst: o.mst, goatee: o.goatee, browCol: o.browCol ?? (o.beard && hs === "bald" ? "#9a958c" : LINE), taper: !!o.pro }); k.restore();
       if (o.glasses === "goggles") { line(k, [[-100, 6], [100, 6]], 9, "#3b3f52"); for (const s of [-1, 1]) ell(k, s * 30, 10, 22, 20, "rgba(190,232,255,0.55)", 5); } else if (o.glasses === "aviator") { for (const s of [-1, 1]) { P(k, [[s * 6, -4], [s * 54, -6], [s * 50, 20], [s * 30, 28], [s * 10, 16]]); fillLine(k, "#2a2f3a", 3.5); } } else if (o.glasses === "round") { for (const s of [-1, 1]) ell(k, s * 30, 10, 20, 18, "rgba(255,255,255,0.25)", 4); }
@@ -2852,7 +2885,7 @@ const rickTurnBody = (g, o, opts = {}) => {
       if (o.lashes) for (const s of [-1, 1]) for (const [dx, dy, ex, ey] of [[15, -9, 26, -17], [18, -3, 30, -7]]) line(k, [[s * (32 + dx), -8 + dy], [s * (32 + ex), -8 + ey]], 4.4, FC);
       if (o.smear) { for (const [x, y, w, r] of [[58, 34, 20, -0.5], [64, 46, 12, -0.5]]) ell(k, x, y, w, 5, "rgba(38,32,40,0.78)", 0, r); }   // a smear of clock oil on the cheek
       if (o.glasses) { line(k, [[-10, 6], [10, 6]], 4, FC); for (const s of [-1, 1]) line(k, [[s * 50, 4], [s * 99, 2]], 5, FC); } }); g.restore();
-    g.save(); if (o.beard || o.chinWrap) { g.beginPath(); g.rect(-130, -130, 260, 172); g.clip(); } inkRing(g, hp, 14 * weight, 0.35, Math.PI * 0.5, FC); g.restore(); } // the outline stays whole over a wrapped mouth
+    g.save(); if (o.beard) { g.beginPath(); g.rect(-130, -130, 260, 172); g.clip(); } inkRing(g, hp, 14 * weight, 0.35, Math.PI * 0.5, FC); g.restore(); } // the outline stays whole over a wrapped mouth
   // ----- hair and hats -----
   // side-parted hair with volume: signed hairline, a quiff that travels round the silhouette, strands swept from the parting (all placed on the head sphere, so every angle agrees)
   const partedHair = () => { const RX = 106, RY = 103, CY = -2, low = (al) => PARTLINE(normA(al - th) / D2R) * D2R, p = [];
@@ -2873,7 +2906,7 @@ const rickTurnBody = (g, o, opts = {}) => {
   const region = (low, c, high = null, rx = 106, ry = 103, w = 8, from = 52) => { for (const p of high ? headBand(0, -2, rx, ry, th, low, high, from) : [headCap(0, -2, rx, ry, th, low)]) { softShade(g, p, 0, -50, 120, c, mulc(c, 0.7)); inkRing(g, p, w, 0.2, Math.PI * 0.5, FC); } };
   const shine = () => { g.save(); g.globalAlpha = 0.42; line(g, qc([-74, -50], [-62, -88], [-24, -98]), 8, "#ffffff"); g.restore(); };
   const hk = hat ?? hs ?? (hair ? "hair" : null);
-  if (CLOTH) { const c = o.hatCol ?? "#fbfaf6"; if (back) clothBack(); if (o.under) region(FOUTA, o.under, null, 107, 104, 7); region(CLOTHLINE, c, null, 110, 108, 9); if (o.hatPat) clip(g, headCap(0, -2, 110, 108, th, CLOTHLINE), () => checks(o.hatPat, th * 100)); if (hat !== "veil") for (const k of [0, 14]) line(g, qc([-96, -62 + k], [0, -84 + k + 26 * -cs], [96, -62 + k]), 9, "#1d1a1c"); }
+  if (CLOTH) drawHeadCloth(g, o, th, checks);
   else if (hat) { region(NAPE, hair ?? o.moustache ?? "#2b211c", () => 46, 103, 97, 6); }
   else if (hs === "bald") { const c = hair ?? "#f2f0ea", b0 = lerpK([[0, 6], [72, 6], [88, -18], [110, -34], [180, -46]]), b1 = lerpK([[0, 6], [72, 6], [90, 18], [120, 8], [180, -10]]); if (sn * sn > 0.02 || back) region(b0, c, b1, 106, 100, 6, 74); else for (const s of [-1, 1]) ell(g, s * 94, -6, 20, 30, c, 3.5); g.save(); g.globalAlpha = 0.9; line(g, qc([-70, -44], [-58, -74], [-30, -82]), 6, "#ffffff"); g.restore(); }
   else if (hs === "parted") partedHair();
@@ -3440,6 +3473,10 @@ export const CASTX = {
   pass3:   { outfit: "hoodie", top: "#6f7f6a", hair: "#1e1714" },
   pass4:   { outfit: "tee", top: "#c9a46a", pants: "#3b4250", hair: "#3a2a22", moustache: "#3a2a22" },
   pass5:   { outfit: "trench", top: "#7a6a5a", hair: "#5a3b2a", glasses: "round" },
+  // ---------- المليون خطوة ----------
+  sinan:   { turn: true, kid: true, outfit: "hoodie", top: "#f5b81f", pants: "#2d4b73", backDraw: true, hairStyle: "curly", hair: "#2a1a14", shoes: "#c9543c" },
+  umsinan: { turn: true, gown: 150, outfit: "abaya", backDraw: true, hat: "veil", hatCol: "#3f6b82", chinWrap: "#3f6b82", hairStyle: "ghutraBack", dress: "#c9704a", shoes: "#2a2320" },
+  jiddo:   { turn: true, gown: 140, outfit: "dish", top: "#cfd8c8", backDraw: true, hat: "kufi", hairStyle: "bald", beard: "#f1eee6", moustache: "#f1eee6", glasses: "round", browCol: "#c9c4ba", shoes: "#5a3b2a" },
   // ---------- folk tales: السعلوة (all new; turn: true = always drawn by the turning rig, where their cloth hats and scarves live; gown = a long garment: longer body, less leg) ----------
   ali:      { turn: true, kid: true, gown: 84, outfit: "dish", top: "#d3e6f3", stripe: "#8fb6d9", backDraw: true, hair: "#1e1714", cowlick: "#1e1714", shoes: "#8a5a2b" },
   zainab:   { turn: true, kid: true, gown: 34, outfit: "frock", top: "#f2c94c", print: "#e2453c", backDraw: true, hairStyle: "pigtails", hair: "#3a2418", shoes: "#b8332b" },
@@ -3487,7 +3524,7 @@ export const CASTX = {
 const K_CH = 1.1;
 export const drawChar = (g, who, o = {}) => { const c = CASTX[who] || CASTX.cit1; if (c.rig) { g.save(); g.translate(300, 975); RIGS[c.rig](g, c, o); g.restore(); return; }   // creatures: their own rig
   g.save(); g.translate(300, o.pose === "sit" ? 790 : 975); g.scale(K_CH, K_CH);
-  if (NEEDS_TURN(o) || c.pro || c.turn) { rickTurn(g, c, o); g.restore(); return; }   // pro details only exist in the turning rig
+  if (NEEDS_TURN(o) || c.pro || c.turn || ["veil", "shmagh", "ghutra"].includes(c.hat)) { rickTurn(g, c, o); g.restore(); return; }   // pro details only exist in the turning rig
   rick(g, c, o);
   if (c.pin) { const by = (o.pose === "sit" ? -225 : -480) + 74; ell(g, 40, by, 10, 10, "#f0c040", 3); ell(g, 40, by, 4.5, 4.5, "#e0641a", 0); }
   g.restore(); };
