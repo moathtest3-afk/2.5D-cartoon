@@ -378,3 +378,9 @@ ffmpeg -framerate 30 -i fr/f%05d.jpg -c:v libx264 -crf 17 -pix_fmt yuv420p out.m
 ## قصر الهان وجرة الزلازل (`palace.js`) — مشروع `jar/`
 
 `USE: ['palace']`: قاعة عرش وجرة بثمان تنانين وضفادع، `H.drop(i, t)` يطيّح كرة. الشخصيات `zhang emperor court1 court2 rider`. حالياً لقطات تجريبية فقط (`jar/web/story.js`).
+
+
+### الجرة المنحوتة ببلندر
+- `x/web/models/jar.glb` تنبني بـ`python3 jar/blender/jar.py x/web/models/jar.glb` (يحتاج `pip install bpy`): جسم برونز منقوش، 8 رؤوس تنانين، 8 ضفادع، كرة. العتمة والزنجار مخبوزة بألوان الرؤوس.
+- `x/web/palace.js` يحمّلها بمعدن لامع (خريطة انعكاس مرسومة) وإضاءة درامية. العيب المعروف: ما عليها حدود حبرية بقصد، لأن الحبر يشوّه التفاصيل.
+- درس: `clone()` يحوّل `userData.nd` لنص JSON، فحطّه بعد النسخ.
