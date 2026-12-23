@@ -5,7 +5,7 @@ import * as STORY from './story.js';
 import { buildSets } from './sets.js';
 await Promise.all([document.fonts.load('900 80px Cairo'), document.fonts.load('80px Lantx')]);
 
-const W = +(new URLSearchParams(location.search).get('w') || 1080), H = Math.round(W * 16 / 9);
+const QP = new URLSearchParams(location.search), W = +(QP.get('w') || 1080), H = +(QP.get('h') || Math.round(W * 16 / 9)); // ?w&h&k: أغلفة بأي قياس (x/cover.mjs)
 const canvas = document.getElementById('c');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, preserveDrawingBuffer: true });
 renderer.setPixelRatio(1); renderer.setSize(W, H, false);
@@ -164,7 +164,7 @@ if (E.use && E.use.includes('house')) Object.assign(SETS, await (await import('.
 if (E.use && E.use.includes('town')) Object.assign(SETS, await (await import('./town.js')).buildTown(E));
 for (const k in SETS) world.add(SETS[k].g);
 // ---------- cards ----------
-const CW = 1200, CH = 2000, CM = 2.25; // canvas px, card height in metres (design 600x1000 -> 2.25 m)
+const KQ = +(QP.get('k') || 1), CW = 1200 * KQ, CH = 2000 * KQ, CM = 2.25; // canvas px, card height in metres (design 600x1000 -> 2.25 m)
 const cardGeo = new THREE.PlaneGeometry(CM * 0.6, CM); cardGeo.translate(0, CM / 2 - CM * 0.025, 0);
 const blobTex = P.tex(P.radial('20,14,30', 0.6));
 class Card {
@@ -317,11 +317,11 @@ window.renderFrame = (f) => {
   scene.fog = fog; renderer.shadowMap.enabled = sm; renderer.shadowMap.autoUpdate = true;
   if (window.DEBUG_ND) { const dm = new THREE.MeshBasicMaterial({ map: rtNd.texture }); const ds = fs(dm); renderer.setRenderTarget(null); renderer.render(ds, fsCam); return true; }
   // ink + grade
-  inkU.px.value = STORY.SOFT_INK ? 1.7 : 2.5; inkU.flash.value = window.DEBUG_E ? -1 : (C.flash || 0); inkU.vig.value = L.vig ?? 0.22;
+  inkU.px.value = (STORY.SOFT_INK ? 1.7 : 2.5) * (QP.get('h') ? Math.min(W, H) / 1080 : 1); inkU.flash.value = window.DEBUG_E ? -1 : (C.flash || 0); inkU.vig.value = L.vig ?? 0.22;
   renderer.setRenderTarget(rtInk); renderer.render(inkScene, fsCam);
   dofU.bk.value = L.bloom || 0; if (L.bloom) { brU.th.value = L.bloomTh ?? 1.02; bloomPass(); }
   // lens
-  dofU.focus.value = D.focus; dofU.cinf.value = D.cinf; dofU.near.value = D.near ?? 1;
+  dofU.focus.value = D.focus; dofU.cinf.value = D.cinf * (QP.get('h') ? Math.min(W, H) / 1080 : 1); dofU.near.value = D.near ?? 1;
   renderer.setRenderTarget(null); renderer.render(dofScene, fsCam);
   return true;
 };
