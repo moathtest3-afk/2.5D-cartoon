@@ -2,7 +2,6 @@
 # python3 x/blender/city.py <ground|food|robo|house|million> [فريمات]   -> <المشروع>/op/%05d.png     RES=720 SMP=10 OUT=مجلد/
 import sys, os, json, subprocess, math, random
 A='/root/c25d'; K=sys.argv[1]; N=int(os.environ.get('N','36')); fr=[int(a) for a in sys.argv[2].split(',')] if len(sys.argv)>2 else range(N)
-sys.path.insert(0,A+'/blender/props'); sys.path.insert(0,'/root/2.5D/blender/props')
 for p in ('house','robo','food','ground'): sys.path.insert(0,f'{A}/{p}/blender')
 import bpy; from mathutils import Vector
 bpy.ops.wm.read_factory_settings(use_empty=True); import houses as h, giant, sham, robo as rb
@@ -131,7 +130,7 @@ if K=='million':
     def num(x,y,n,s=1.0,c='2ff0c0'):       # عدّاد فوگ الراس
         bpy.ops.object.text_add(location=(x,y-.06,3.35*s if s<1.2 else 3.5),rotation=(pi/2,0,0)); t=bpy.context.object; t.data.body=n; t.data.size=.42; t.data.align_x='CENTER'; t.data.align_y='CENTER'; t.data.extrude=.01; t.data.materials.append(m(c,3.0)); h.box(x,y,t.location.z,1.95,.08,.62,m('141a20'),.05); return t
     for w,x,y,v,n in (('mayyar',2.0,3.4,-40,'748,201'),('abuali',-2.1,6.4,40,'412,530'),('umsinan',1.4,9.5,-30,'561,088'),('hammoudi',-1.0,12.5,20,'998,450'),('jiddo',2.4,15,-40,'90,310'),('bibi',-2.4,18,40,'37,905')): who(w,x,y,0,v,expr='smile',L='hang',R='hang'); num(x,y,n)
-    who('sinan',-.3,-1.4,0,anim=wave)
+    who('zero',-.3,-1.4,0,anim=wave)
     CAM=((.2,-5.7,1.8),(-.1,-1,1.75),(1.9,-21,14.5),(0,12,2.2),27,25)
 if K=='robo':
     for x,y,rz,s in ((3.0,2.5,-.5,1.0),(-3.2,7.5,.5,1.05),(2.6,13,-.4,1.1)):

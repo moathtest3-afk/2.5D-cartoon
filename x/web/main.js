@@ -167,6 +167,7 @@ if (E.use && E.use.includes('robo')) Object.assign(SETS, await (await import('./
 if (E.use && E.use.includes('food')) Object.assign(SETS, await (await import('./food.js')).buildFood(E));
 if (E.use && E.use.includes('house')) Object.assign(SETS, await (await import('./house.js')).buildHouse(E));
 if (E.use && E.use.includes('town')) Object.assign(SETS, await (await import('./town.js')).buildTown(E));
+if (E.cfg.extra) await (await import('./extra.js')).buildExtra(E, SETS); // أغراض إضافية: سبورة، بسطات، باب ذكي، مكانس، دفتر، كتاب، تمر، شخاط، لمبات عرس (H.x)
 for (const k in SETS) world.add(SETS[k].g);
 // ---------- cards ----------
 const KQ = +(QP.get('k') || 1), CW = 1200 * KQ, CH = 2000 * KQ, CM = 2.25; // canvas px, card height in metres (design 600x1000 -> 2.25 m)
@@ -344,7 +345,7 @@ const _ids = new WeakMap(); let _n = 0; const idOf = (o, k) => { if (!_ids.has(o
 const _reg = {}; const b64 = (a) => { const u = new Uint8Array(a.buffer, a.byteOffset, a.byteLength); let s = ''; for (let i = 0; i < u.length; i += 32768) s += String.fromCharCode.apply(null, u.subarray(i, i + 32768)); return btoa(s); };
 window.exportFrame = (f) => {
   window._sceneOnly = true; window.renderFrame(f); window._sceneOnly = false; scene.updateMatrixWorld(true); const S = STORY.shotAt(f), L = STORY.lightFor(S, f), D = STORY.dofAt(f), objs = [], lights = [];
-  const tx = (t) => { if (!t || !t.image) return null; const k = idOf(t, 't'); _reg[k] = t; return [k, t.repeat.x, t.repeat.y, t.offset.x, t.offset.y]; };
+  const tx = (t) => { if (!t || !t.image) return null; const k = idOf(t, 't'); _reg[k] = t; return t.flipY === false ? [k, t.repeat.x, -t.repeat.y, t.offset.x, 1 - t.offset.y] : [k, t.repeat.x, t.repeat.y, t.offset.x, t.offset.y]; }; // خامات glTF مقلوبة عمودياً
   scene.traverseVisible((o) => {
     if (o.isPointLight) { const p = new THREE.Vector3().setFromMatrixPosition(o.matrixWorld); lights.push([p.toArray(), o.color.toArray(), o.intensity]); return; }
     if (!o.isMesh || o === sky || o === water || o.userData.sky) return; const m = o.material; if (o.userData.ndSkip && m.map === blobTex) return; if (m.isShaderMaterial) return;

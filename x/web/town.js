@@ -38,7 +38,7 @@ export async function buildTown(E) {
   // pharmacy at the far end
   add(box(7, 3.6, 1), col('#d7e6dc'), 0, 1.8, -60, g); add(box(2.2, 2.3, 0.1), col('#2f7f6a'), 0, 1.15, -59.45, g); sign('صيدلية', 3.6, 0.9, g, 0, 3.05, -59.4, { bg: '#1f8a5a', fg: '#ffffff' });
   // street signs with the handle, placed in a few places only
-  sign('\u200E@muathtest\u200E', 1.5, 0.42, g, -4.18, 2.2, -9.4, { bg: '#fff1c4', fg: '#7a2a2a' }).rotation.y = PI / 2;
+  sign('\u200E' + E.at + '\u200E', 1.5, 0.42, g, -4.18, 2.2, -9.4, { bg: '#fff1c4', fg: '#7a2a2a' }).rotation.y = PI / 2;
   sign('فرن أبو حيدر', 2.1, 0.6, g, 4.16, 2.75, -4.6, { bg: '#c9461f', fg: '#fff0c8' }).rotation.y = -PI / 2;
   sign('شربت زبيب', 2.0, 0.6, g, -4.16, 2.75, -2.2, { bg: '#14506e', fg: '#ffe08a' }).rotation.y = PI / 2;
   for (const [n, x, z, ry] of [['bench', -3.6, -7, PI / 2], ['box_A', 3.6, -7.6, 0.4], ['box_B', 3.55, -12, 0.2], ['bush', -3.7, -12.5, 0], ['bush', 3.75, -2, 0], ['trash_A', -3.6, -24, 0], ['box_A', -3.6, 1.5, 0.2]]) await kit.put('city', n, g, x, 0, z, n === 'bench' ? 4 : 3.6, ry);
@@ -50,7 +50,7 @@ export async function buildTown(E) {
   // stone rubble for the frozen man
   const rubble = new THREE.Group(); g.add(rubble); for (let i = 0; i < 14; i++) { const r = add(new THREE.DodecahedronGeometry(0.1 + rnd() * 0.13), col(i % 2 ? '#8d8a93' : '#a5a2ab'), (rnd() - 0.5) * 1.1, 0.08, (rnd() - 0.5) * 0.7, rubble); r.rotation.set(rnd() * 3, rnd() * 3, 0); }
   // cloth banner with the handle, hung across the alley (hidden unless a shot asks for it)
-  const banner = new THREE.Group(); g.add(banner); sign('\u200E@muathtest\u200E', 3.0, 0.8, banner, 0, 0, 0.03, { bg: '#fff1c4', fg: '#b03a26' }); for (const s of [-1, 1]) add(box(0.05, 0.3, 0.05), col('#5a3a26'), s * 1.35, 0.52, 0, banner, { cast: false }); banner.position.set(0, 4.1, -5.8); banner.visible = false;
+  const banner = new THREE.Group(); g.add(banner); sign('\u200E' + E.at + '\u200E', 3.0, 0.8, banner, 0, 0, 0.03, { bg: '#fff1c4', fg: '#b03a26' }); for (const s of [-1, 1]) add(box(0.05, 0.3, 0.05), col('#5a3a26'), s * 1.35, 0.52, 0, banner, { cast: false }); banner.position.set(0, 4.1, -5.8); banner.visible = false;
   // ball
   const ball = add(new THREE.SphereGeometry(0.22, 18, 12), col('#e2543c'), 0, 0.22, 0, g);
   const ct = counters(g);
@@ -59,10 +59,11 @@ export async function buildTown(E) {
   // ---------- room ----------
   const r = new THREE.Group(); E.scene.add(r); const rc = counters(r);
   for (let i = -8; i <= 8; i++) add(box(0.78, 0.1, 14), col(i % 2 ? '#a8743f' : '#97663a'), i * 0.8, -0.05, -3, r, { cast: false });
+  add(box(30, 0.1, 30), col('#6e4a2a'), 0, -0.14, 0, r, { cast: false });
   add(tbox(14, 6, 0.3), toon({ map: M.plaster.map, color: '#9fbfb4' }), 0, 3, -5.2, r); add(box(14, 0.25, 0.1), col('#6a4a34'), 0, 0.12, -5, r);
   for (const s of [-1, 1]) add(tbox(0.3, 6, 12), toon({ map: M.plaster.map, color: '#8fb0a6' }), s * 4.6, 3, 0, r);
   add(box(1.5, 1.5, 0.08), col('#5a3a26'), -1.7, 2.7, -5.02, r); const sky_ = add(box(1.3, 1.3, 0.1), new THREE.MeshBasicMaterial({ color: '#23345e' }), -1.7, 2.7, -5.0, r); add(new THREE.SphereGeometry(0.17, 16, 12), new THREE.MeshBasicMaterial({ color: '#fff3c4' }), -1.45, 2.95, -4.95, r); add(box(0.07, 1.3, 0.14), col('#5a3a26'), -1.7, 2.7, -4.95, r); add(box(1.3, 0.07, 0.14), col('#5a3a26'), -1.7, 2.7, -4.95, r);
-  sign('\u200E@muathtest\u200E', 1.5, 0.55, r, 1.35, 3.0, -4.95, { bg: '#f6ead0', fg: '#7a3f2a' });
+  sign('\u200E' + E.at + '\u200E', 1.5, 0.55, r, 1.35, 3.0, -4.95, { bg: '#f6ead0', fg: '#7a3f2a' });
   const bed = new THREE.Group(); r.add(bed); add(box(1.5, 0.45, 2.3), col('#7a5434'), 0, 0.28, 0, bed); add(box(1.4, 0.2, 2.2), col('#f2ead8'), 0, 0.6, 0, bed); add(box(1.45, 0.14, 1.45), col('#b8485a'), 0, 0.72, 0.4, bed); add(box(1.0, 0.2, 0.5), col('#ffffff'), 0, 0.78, -0.75, bed); add(box(1.55, 1.1, 0.12), col('#5a3a26'), 0, 0.75, -1.15, bed);
   await kit.put('furniture', 'rug_rectangle_stripes_A', r, 0, 0.01, -0.6, 1.3, 0); await kit.put('furniture', 'table_small', r, 2.3, 0, -3.6, 0.8, 0); await kit.put('furniture', 'lamp_table', r, 2.3, 0.8, -3.6, 0.8, 0); await kit.put('furniture', 'cabinet_medium_decorated', r, -3.2, 0, -4.4, 0.9, 0); await kit.put('furniture', 'cactus_medium_A', r, 3.6, 0, -4.2, 0.9, 0);
   // cake

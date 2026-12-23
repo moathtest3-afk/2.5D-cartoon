@@ -82,7 +82,7 @@ for f in fr:
     for k,ob in OB.items():
         if ob.hide_render!=(k not in vis): ob.hide_render=k not in vis
     co.matrix_world=C@mt4(d['cam']); cam.angle_y=math.radians(d['fov']); az,el=math.radians(L['az']),math.radians(L['el']); D=C.to_3x3()@Vector((math.cos(el)*math.cos(az),math.sin(el),math.cos(el)*math.sin(az))); so.rotation_euler=D.to_track_quat('Z','Y').to_euler()
-    S.energy=L['sunI']*float(os.environ.get('SUN','1.55')); S.color=lin(L['sun']); top,hor=lin(L['skyTop']),lin(L['skyHor']); amb=lin(L['sky']); rp.color_ramp.elements[0].color=(*hor,1); rp.color_ramp.elements[1].color=(*top,1); bg.inputs[1].default_value=float(os.environ.get('SKYI','.95'))*(L['hemi']/1.2)
+    S.energy=L['sunI']*float(os.environ.get('SUN','1.55'))*L.get('bsun',1); S.color=lin(L['sun']); top,hor=lin(L['skyTop']),lin(L['skyHor']); amb=lin(L['sky']); rp.color_ramp.elements[0].color=(*hor,1); rp.color_ramp.elements[1].color=(*top,1); bg.inputs[1].default_value=float(os.environ.get('SKYI','.95'))*(L['hemi']/1.2)*L.get('bsky',1)
     HZC=tuple(lin(L['fog'])*.92)
     if HZC!=LH:
         LH=HZC

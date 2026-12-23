@@ -39,6 +39,7 @@ export async function buildHouse(E) {
   // ---------- inside ----------
   const r = new THREE.Group(); E.scene.add(r); const rc = counters(r);
   for (let i = -7; i <= 7; i++) add(box(0.78, 0.1, 9), col(i % 2 ? '#b07c4a' : '#9f6d3e'), i * 0.8, -0.05, -0.5, r, { cast: false });
+  add(box(30, 0.1, 30), col('#74502e'), 0, -0.14, 0, r, { cast: false });
   add(tbox(12, 7, 0.3), toon({ map: M.plaster.map, color: '#e2b98e' }), 0, 3.5, -3.6, r); add(box(12, 0.24, 0.1), col('#7a4a2c'), 0, 0.12, -3.4, r);
   for (const s of [-1, 1]) add(tbox(0.3, 7, 9), toon({ map: M.plaster.map, color: '#d3a67c' }), s * 3.5, 3.5, 0, r);
   const ceil = new THREE.Group(); r.add(ceil); add(box(7, 0.25, 7.6), col('#c98f55'), 0, 0.13, 0, ceil); for (let z = -3; z <= 3; z += 1) add(box(6.9, 0.2, 0.22), col('#8a5a38'), 0, -0.1, z, ceil); ceil.traverse((o) => (o.castShadow = false));
