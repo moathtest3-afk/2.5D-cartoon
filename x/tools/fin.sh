@@ -1,0 +1,3 @@
+# fin.sh <proj> <dur> "<اسم الملف>"
+cd /root/c25d/$1; ffmpeg -v error -y -framerate 24 -start_number 0 -i frames/f%05d.jpg -i mix.wav -vf "scale=1080:1920:flags=lanczos,unsharp=5:5:0.4,ass=cap.ass:fontsdir=web/fonts" -c:v libx264 -preset medium -crf 20 -maxrate 8M -bufsize 16M -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart -t $2 "/home/claude/$3.mp4"
+F="/home/claude/$3.mp4"; ffprobe -v error -show_entries format=duration,size -of csv=p=0 "$F"; ffmpeg -v info -i "$F" -vn -af ebur128=peak=true -f null - 2>&1 | grep -E "^\s+(I|Peak):"; ffmpeg -v error -y -i "$F" -vf "fps=48/$2,scale=200:356,tile=12x4" -frames:v 1 sheet.jpg

@@ -8,7 +8,7 @@ export function film({ S, DUR, LT, tint = {}, shakes = [], pre = {}, follow = {}
   const at = (f) => { const t = f / FPS; let i = S.length - 1; while (S[i][0] > t + 1e-6) i--; const end = i + 1 < S.length ? S[i + 1][0] : DUR; return { i, t, u: cl((t - S[i][0]) / (end - S[i][0])), s: S[i] }; };
   const camAt = (f) => { const { s, u, t } = at(f), k = 1 - (1 - u) ** 1.7, mix = (a, b) => a.map((v, j) => lerp(v, b[j], k)); const pos = mix(s[2], s[3]), look = mix(s[4], s[5]); if (follow[s[0]]) follow[s[0]](pos, look, t, u);
     for (const [t0, a] of shakes) { const d = t - t0; if (d > 0 && d < .45) { const q = a * (1 - d / .45); pos[0] += Math.sin(d * 90) * q; pos[1] += Math.cos(d * 77) * q; } } return { pos, look, fov: s[6], roll: 0, shadowAt: shadowAt[s[1]] || look }; };
-  return { STARTS: S.map((s) => s[0]), shotAt: (f) => { const { i, s } = at(f); return { id: 's' + i, set: s[1], i }; }, lightFor: (sh) => LT[S[sh.i][9]?.L || sh.set], camAt,
+  return { STARTS: S.map((s) => s[0]), shotAt: (f) => { const { i, s } = at(f); return { id: 's' + i, set: s[1], i, a: Math.ceil(s[0] * 24), b: Math.floor((S[i + 1] ? S[i + 1][0] : DUR) * 24) - 1 }; }, lightFor: (sh) => LT[S[sh.i][9]?.L || sh.set], camAt,
     dofAt: (f) => { const c = camAt(f), s = at(f).s; return { focus: Math.hypot(...c.pos.map((v, i) => v - c.look[i])), cinf: s[9]?.cinf ?? cinfOf[s[1]] ?? cinf, near: .35 }; },
     actorsAt: (f, T) => { const { s, t } = at(f), A = []; SET = s[1]; if (s[7]) s[7](A, T, camAt(f).pos, t); return A; },
     animate: (f, SETS) => { const { s, t, u } = at(f), h = SETS[s[1]].H; if (pre[s[1]]) pre[s[1]](h, t, u, s[9] || {}); if (s[8]) s[8](h, u, t); } }; }

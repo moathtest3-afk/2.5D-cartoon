@@ -497,6 +497,21 @@ ffmpeg -framerate 30 -i fr/f%05d.jpg -c:v libx264 -crf 17 -pix_fmt yuv420p out.m
 - الأغراض من `<مشروع>/blender/*.py` (تحتاج `jar/blender/palace.py`). شخصيات: `malik1/2` `alim1/2` `munadi` `waladz` `sahib` `munafis` `sijeen` `baheth` `haris1/2` `nabulyun` `sahibr` `laeib` `nabil1/2`، وقبعات `taj` و`bicorne`.
 - دروس: ضوء قريب من السقف أو من سطح فاتح يحرگ الصورة، خلّيه تحت 12 وبعيد عن الحيطان. النيون الشفاف يتغبّش ويّا الخلفية. الكادر العمودي: عرض المشهد ≈ نص بُعد الكاميرا.
 
+## خمس قصص بلمسات Cycles: الأثاث، منجم الذهب، الجرة، حافة الفضاء، الزنزانة الحجرية
+
+![الصف الفوگ من المحرك والتحت من بلندر](docs/story5.jpg)
+
+- **`x/blender/kit.py`**: عدّة نمذجة مشتركة. `exec` بأول السكربت، بعدها `OUT.append(join([...],'اسم'))` وبالنهاية `bake()`. دوال: `box` `lathe` `ell` `tube` `bar` `cyl` `curve` `rockb` (صخرة) `rot` `mapv`. التشغيل: `C25D=$PWD python3 <مشروع>/blender/<مشروع>.py x/web/models/<مشروع>.glb`.
+- **`x/blender/ins.py`**: لقطة Cycles تنحط مكان فريمات بالقصة: `setup(عرض, طول, عينات)` `area` `sunl` `pmat` `look` `shoot(أول, آخر, دالة, '<مشروع>/frames', خطوة)`. الخطوة 3 ترندر فريم من كل 3 والباقي تدفّق بصري. فحص: `TEST=535,566` يطلّع بـ`ins/`. الأمثلة `<مشروع>/blender/ins1.py`: بيت دمية، طاسة ذهب، ميدالية تذوب بجرة زجاج، بالون فوگ الأرض، وتد يشگ الحجر.
+- **`x/tools/`**: `mids.sh` (لقطة من كل مشهد بورقة وحدة)، `postkit.py` (كابشن ومؤثرات ومكساج)، `runq.sh` (طابور رندر)، `fin.sh` (تركيب وورقة فحص). مكتوبة لمجلد شغل `/root/c25d`.
+- `USE: ['athath']`: `ahal` هول وقنفة تزحف، `akit` مطبخ وثلاجة، `aqur` غرفة نوم، `aout` بيت من برا، `alok` باب بأقفال، `akey` مفتاح.
+- `USE: ['dhahab']`: `dwal` (حايط صخر: `H.gold` رش ذهب، `H.fall` ينهار، `H.veiny` عرگ) `dtun` نفق وسكة، `dout` مدخل المنجم، `dlen` عدسة، `dcut` مقطع بالأرض.
+- `USE: ['nobel']`: `nlab` مختبر برفوف وشباك وباب، `njar` جرة شفافة (`H.medal` `H.bub` `H.rain`)، `nst` شارع كوبنهاگن، `nmed` منصة ومكبس، `natom` ذرات (`H.lat`)، `nship` سفينة بالليل.
+- `USE: ['quffaz']`: `qgon` سلة البالون فوگ كرة الأرض، `qsky` (`H.up` `H.fall` `H.swirl` `H.clouds`)، `qbase` قاعدة صحراء، `qhand` قفاز ينتفخ (`H.gl.set(0..1)`)، `qctl` غرفة سيطرة. تنگلب الشخصية بـ`a:{roll}`.
+- `USE: ['saqi']`: `scell` زنزانة حجر (`H.open` فتحة بالحايط، `H.pegs` `H.hold` `H.water` `H.moon`)، `scor` ممر مشاعل، `sdoor` باب بالمطر، `sout` قلعة، `spot` بقعة ضوه، `smud` غرفة المدير.
+- شخصيات: `harami` `harami2` `abukarar` `umkarar` `bnayya` `munaqib` `sahibm` `zangeen` `khabir` `kimyai` `alim3/4` `jundi1/2` (بلا شعارات) `jo` `jobela` `joshayeb` `qafiz` `muhandisf` `sajin` `haris3/4` `mudeers`. قبعات: `khudha` `fadaa` (خوذة فضاء) `sammaa` (سماعة) `hadeed` `beret`.
+- دروس: لا تسمّي مقبض بالمشهد `H.s` (المحرك حاجزه). زجاج بالمحرك: عتمة 0.13 ولون غامق، وإلا يبيضّ. بـCycles: `visible_shadow=False` للزجاج والسائل حتى يوصل الضوه للي جوّه.
+
 ## لوك «برو» وجسر بلندر: القصة كلها بضوه بلندر
 
 ![bridge](docs/bridge.jpg)
