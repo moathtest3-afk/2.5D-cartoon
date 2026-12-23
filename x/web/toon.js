@@ -2789,7 +2789,7 @@ const rickTurnBody = (g, o, opts = {}) => {
     return { s, hx, kn, ft, toe, d: Z(hx, 0) + Z(kn[0], kn[2]) * 0.2 }; }).sort((p, q) => p.d - q.d);
   const drawLeg = ({ hx, kn, ft, s, toe }) => { const h = [X(hx, 0), bodyBot - 10], k = [X(kn[0], kn[2]), kn[1]], f = [X(ft[0], ft[2]), ft[1]]; limbStroke(g, qc(h, [1.8 * k[0] - 0.4 * (h[0] + f[0]), 1.8 * k[1] - 0.4 * (h[1] + f[1])], f, 12), limb, limb * 0.92, FC);
     const len = 12 * s * cs + 13 * sn; g.save(); g.translate(f[0] + len, f[1] + 1); g.rotate(toe * sn * 0.9); if (o.pro) proShoe(g, sn + 0.22 * s * cs, weight, o.shoes ?? FC); else ell(g, 0, 0, (17 + 5 * Math.abs(sn)) * weight, 9.5 * weight, o.shoes ?? FC, 0); g.restore(); };
-  legs.forEach(drawLeg);
+  const ONLY = opts.only; if (ONLY !== "head") legs.forEach(drawLeg);   // only: "head" | "body" splits the drawing in two cards (a long neck runs between them)
   // ----- arms in 3D -----
   const sh = (s) => [s * (BW0 - 8), bodyTop + 52], ARM = {
     hang: (s) => [sh(s), [s * (BW0 + 16), bodyTop + 120], [s * (BW0 + 12), bodyTop + 190]], hip: (s) => [sh(s), [s * (BW0 + 50), bodyTop + 110], [s * (BW0 - 2), bodyTop + 150]], wave: (s) => [sh(s), [s * (BW0 + 52), bodyTop + 20], [s * (BW0 + 62), bodyTop - 70]],
@@ -2802,16 +2802,16 @@ const rickTurnBody = (g, o, opts = {}) => {
     const q = (ARM[p] ?? ARM.hang)(s), z = ARMZ[p] ?? ARMZ.hang; return [[...q[0], 0], [...q[1], z[0]], [...q[2], z[1]]]; };
   const arm3 = (s, p) => { if (p && typeof p === "object") { const A = pts3(s, p.a), B = pts3(s, p.b); return A.map((v, i) => v.map((x, j) => x + (B[i][j] - x) * p.t)); } return pts3(s, p); };
   const pname = (p) => (p && typeof p === "object" ? (p.t < 0.5 ? p.a : p.b) : p);
-  const arms = [[-1, L, propL], [1, R, propR]].map(([s, p, pr]) => { const q = arm3(s, p), v = q.map(([x, y, z]) => [X(x, z), y]); return { s, p, pr, q, v, d: Z(q[1][0], q[1][2]) * 0.5 + Z(q[2][0], q[2][2]) * 0.5 }; });
+  const arms = [[-1, L, propL], [1, R, propR]].map(([s, p, pr]) => { const q = arm3(s, p), v = q.map(([x, y, z]) => [X(x, z), y]); return { s, p, pr, q, v, d: Z(q[1][0], q[1][2]) * 0.5 + Z(q[2][0], q[2][2]) * 0.5 }; }).filter(() => ONLY !== "head");
   const drawArm = ({ s, p, pr, q, v }) => { const ap = qc(v[0], v[1], v[2], 10); limbStroke(g, ap, limb, limb * 0.9); const [hx, hy] = v[2], dp = () => { if (pr && PROPS[pr] && pr !== "pipe") PROPS[pr](g, hx, hy); };
     if (o.pro) proHand(g, ap, weight, limb, [sn - s * cs * 0.7, -0.15], o.cuff === false ? null : (o.cuff ?? o.shirt ?? "#f6f3ee"), dp); else { dp(); ell(g, hx, hy, 10.5 * weight, 10.5 * weight, FC, 0); }
     const n = pname(p); if (n === "point") line(g, [[hx, hy], [hx + X(s * 22, 8), hy - 3]], 7, FC); if (n === "fwd") line(g, [[hx, hy], [hx + X(0, 22), hy - 3]], 7, FC); if (n === "thumb") line(g, [[hx, hy], [hx + s * 4 * cs, hy - 22]], 7, FC); };
   const pack = () => { const px = X(0, -46), w = Math.hypot((BW0 + 20) * cs, 44 * sn); const q = sup(px, bodyTop + BH * 0.42, w, BH * 0.4, 3, 3); softShade(g, q, px, bodyTop + BH * 0.4, w * 1.4, o.backpack, mulc(o.backpack, 0.72)); inkRing(g, q, 9 * weight, 0.3, Math.PI * 0.5, FC);
     if (cs < -0.2) { const p2 = sup(px, bodyTop + BH * 0.56, w * 0.62, BH * 0.17, 4, 4); P(g, p2); fillLine(g, mulc(o.backpack, 0.88), 4, FC); line(g, qc([px - 14, bodyTop + BH * 0.04], [px, bodyTop - 12], [px + 14, bodyTop + BH * 0.04]), 5, FC); } };
-  if (o.backpack && cs >= -0.2) pack();
+  if (o.backpack && cs >= -0.2 && ONLY !== "head") pack();
   arms.filter((a) => a.d < -4).sort((a, c) => a.d - c.d).forEach(drawArm);
   // ----- body -----
-  const bcy = (bodyTop + bodyBot) / 2, pill = sup(0, bcy, BW, BH / 2, 2.2, 2.5).map(([x, y]) => [x * (1 + 0.13 * (y - bcy) / (BH / 2)), y]), WB = BW * 1.14;
+  if (ONLY !== "head") { const bcy = (bodyTop + bodyBot) / 2, pill = sup(0, bcy, BW, BH / 2, 2.2, 2.5).map(([x, y]) => [x * (1 + 0.13 * (y - bcy) / (BH / 2)), y]), WB = BW * 1.14;
   g.save(); P(g, pill); g.clip(); wrapTurn(g, 0, WB, bodyTop - 8, bodyBot + 8, th, (k) => { k.save(); k.beginPath(); k.rect(-WB, bodyTop - 8, 2 * WB, BH + 16); k.clip(); OUTFIT[o.outfit ?? "tee"](k, b, o); if (o.pin && !o.pro) { ell(k, 40, bodyTop + 74, 10, 10, "#f0c040", 3); ell(k, 40, bodyTop + 74, 4.5, 4.5, "#e0641a", 0); } k.restore(); }, 76 * D2R);
   if ((o.pro || o.backDraw) && OUTFIT_BACK[o.outfit] && cs < 0.86) wrapTurn(g, 4, WB, bodyTop - 8, bodyBot + 8, normA(th + Math.PI), (k) => { k.save(); k.beginPath(); k.rect(-WB, bodyTop - 8, 2 * WB, BH + 16); k.clip(); OUTFIT_BACK[o.outfit](k, b, o); k.restore(); });
   const shg = g.createLinearGradient(-BW, 0, BW, 0); shg.addColorStop(0, "rgba(255,255,255,0.20)"); shg.addColorStop(0.55, "rgba(0,0,0,0)"); shg.addColorStop(1, "rgba(30,15,40,0.22)"); g.fillStyle = shg; g.fillRect(-BW - 14, bodyTop - 10, 2 * BW + 28, BH + 20);
@@ -2820,11 +2820,11 @@ const rickTurnBody = (g, o, opts = {}) => {
   inkRing(g, pill, 11 * weight, 0.35, Math.PI * 0.5, FC);
   if (false && o.pro && o.tie && OUTFIT_BACK[o.outfit] && Math.abs(sn) > 0.8 && cs > -0.4) { const f = sn < 0 ? -1 : 1, am = Math.min(1, (Math.abs(sn) - 0.8) / 0.14) * Math.min(1, (cs + 0.4) / 0.3), hw = (y) => { const t = (y - bcy) / (BH / 2); return BW * Math.pow(1 - Math.pow(Math.abs(t), t < 0 ? 2.2 : 2.5), 1 / (t < 0 ? 2.2 : 2.5)) * (1 + 0.13 * t); }, ys = Array.from({ length: 13 }, (_, i) => bodyTop + 44 + i * 4.6);
     const tp = [...ys.map((y, i) => [f * (hw(y) + (1.5 + 5.5 * Math.sin(Math.PI * Math.pow(i / 12, 0.6))) * am), y]), ...[...ys].reverse().map((y) => [f * (hw(y) - 4), y])]; P(g, tp); fillLine(g, o.tie, 3 * weight, FC); }   // the tie stands proud of the chest, so the profile still says "suit and tie"
-  if (o.backpack && cs < -0.2) pack();
+  if (o.backpack && cs < -0.2) pack(); }
   const front = arms.filter((a) => a.d >= -4).sort((a, c) => a.d - c.d), atFace = (a) => ["chin", "mouth"].includes(pname(a.p)) || a.v[2][1] < bodyTop + 6; front.filter((a) => !atFace(a)).forEach(drawArm);
   // ----- head ----- (opts.headView turns the head on its own: a look over the shoulder)
   const _hth = opts.headView ? normA((view + opts.headView) * D2R) : th;
-  const NK = opts.neck || 0, NB = opts.neckBend || 0; g.save();
+  if (ONLY !== "body") { const NK = opts.neck || 0, NB = opts.neckBend || 0; g.save();
   if (NK > 2) { const y0 = bodyTop + 26, y1 = hcy - NK + 60, xx = (t) => hcx * t + NB * t * t * (3 - 2 * t) + (opts.neckWave || 0) * Math.sin(t * Math.PI * 2), w = 25 - Math.min(5, NK / 160), N = 40, Lp = [], Rp = []; for (let i = 0; i <= N; i++) { const t = i / N, y = y0 + (y1 - y0) * t, ww = w + 7 * Math.pow(1 - t, 6) + 5 * Math.pow(t, 8); Lp.push([xx(t) - ww, y]); Rp.push([xx(t) + ww, y]); }
     const q = [...Lp, ...Rp.reverse()]; P(g, q); g.fillStyle = HEAD; g.fill(); clip(g, q, () => { for (let i = 0; i < N; i++) { const t = i / N, y = y0 + (y1 - y0) * t; g.fillStyle = "rgba(150,158,184,0.42)"; g.fillRect(xx(t) + w * 0.25, y + (y1 - y0) / N - 1, w * 1.4, Math.abs(y1 - y0) / N + 2); } for (let y = y0 - 34; y > y1 + 30; y -= 46) { const t = (y - y0) / (y1 - y0), x = xx(t); line(g, qc([x - w * 0.62, y - 4], [x, y + 6], [x + w * 0.62, y - 4]), 3.2, "#a9afc2"); } });
     line(g, Lp, 10 * weight, FC); line(g, Rp, 10 * weight, FC); if (cs > -0.2 && o.outfit === "zero") line(g, qc([-34, bodyTop + 16], [0, bodyTop + 38], [34, bodyTop + 16]), 13, mulc(o.top ?? "#ff7a1a", 0.72)); g.translate(NB, -NK); }
@@ -2840,6 +2840,13 @@ const rickTurnBody = (g, o, opts = {}) => {
     softShade(g, bp, bx, top + 40, 90, bc, mulc(bc, 0.82)); inkRing(g, bp, 9 * weight, 0.3, Math.PI * 0.5, FC); if (!cw) for (const dx of [-36, -12, 12, 36]) line(g, Bp(qc([dx, top + 34], [dx * 1.15, top + 62], [dx * 0.9, top + 88])), 3, mulc(bc, 0.78)); };
   if ((o.beard || o.chinWrap) && cs <= -0.45 && cs > -0.85) beard();
   if (!back) behind(); if (o.braid && Z(90, 36) <= -18) { const n = 7; for (let i = n - 1; i >= 0; i--) { const t = i / (n - 1); ell(g, X(96 - 14 * t, 26 + 20 * t) + (i % 2 ? 4 : -4), 34 + 124 * t, 17 - 5 * t, 14, i % 2 ? o.braid : mulc(o.braid, 1.12), 5); } }
+  // spiky hair: real locks on the head sphere, standing up in every direction, so any angle agrees. [azimuth, elevation, length, half width, tip azimuth, tip elevation]
+  const SPK = o.spikes ? [[0, 84, 74, 30, -30, 78], [60, 70, 78, 29, 62, 66], [-62, 70, 76, 29, -70, 62], [180, 70, 74, 30, 176, 58], [118, 62, 72, 28, 112, 46], [-122, 62, 74, 28, -116, 44], [24, 60, 66, 25, 34, 76], [-26, 60, 68, 25, -34, 72],
+    [92, 40, 66, 26, 92, 30], [-92, 40, 66, 26, -94, 28], [150, 36, 66, 28, 146, 18], [-150, 36, 68, 28, -148, 20], [180, 24, 62, 28, 184, 2], [126, 14, 54, 24, 122, -4], [-126, 14, 54, 24, -124, -6], [162, -4, 46, 24, 160, -26], [-162, -4, 48, 24, -164, -28],
+    [-38, 47, 44, 20, -46, 14], [-14, 50, 40, 19, -22, 12], [12, 50, 44, 20, 22, 14], [38, 47, 40, 19, 50, 18]].map(([a, e, L, w, a2, e2], i) => { const D3 = (A, E) => { const q = A * D2R + th, r = E * D2R; return [Math.cos(r) * Math.sin(q), Math.sin(r), Math.cos(r) * Math.cos(q)]; }, b = D3(a, e), t = D3(a2, e2), B = [b[0] * 94, -4 - b[1] * 90], T = [B[0] + t[0] * L, B[1] - t[1] * L], z = b[2] * 94 + t[2] * L * 0.4, dx = T[0] - B[0], dy = T[1] - B[1], l = Math.hypot(dx, dy) || 1, k = Math.max(0.55, Math.min(1, l / L + 0.2)), nx = -dy / l * w * k, ny = dx / l * w * k, sg = i % 2 ? 1 : -1;
+      const P0 = [B[0] + nx - dx * 0.12, B[1] + ny - dy * 0.12], P1 = [B[0] - nx - dx * 0.12, B[1] - ny - dy * 0.12]; return { z, l, p: [...qc(P0, [B[0] + nx * 0.62 + dx * 0.5 + sg * nx * 0.16, B[1] + ny * 0.62 + dy * 0.5 + sg * ny * 0.16], T, 9), ...qc(T, [B[0] - nx * 0.62 + dx * 0.5 + sg * nx * 0.16, B[1] - ny * 0.62 + dy * 0.5 + sg * ny * 0.16], P1, 9)], c: qc([B[0] + dx * 0.12 - nx * 0.25, B[1] + dy * 0.12 - ny * 0.25], [B[0] + dx * 0.45 - nx * 0.22, B[1] + dy * 0.45 - ny * 0.22], [B[0] + dx * 0.78, B[1] + dy * 0.78], 7) }; }).sort((p, q) => p.z - q.z) : null;
+  const spikes = (q) => { g.lineJoin = "round"; for (const k of q) { P(g, k.p); g.lineWidth = 15; g.strokeStyle = FC; g.stroke(); } for (const k of q) { P(g, k.p); g.fillStyle = hc; g.fill(); } g.save(); g.globalAlpha = 0.9; for (const k of q) if (k.l > 24) line(g, k.c, 5, mulc(hc, 1.75)); g.restore(); };
+  if (SPK) spikes(SPK.filter((k) => k.z < 8));
   const hp = sup(0, 0, 102 - 3 * Math.abs(sn), 95, 2.05, 2.25, 80); softShade(g, hp, 0, 0, 100, HEAD, "#bfc4d2"); inkRing(g, hp, 14 * weight, 0.35, Math.PI * 0.5, FC);
   // ear (only when turned) so the side reads at a glance
   for (const s of [-1, 1]) { const ez = Z(s * 100, -4); if (ez > 22) { const ex = X(s * 97, -4), w = 11 * Math.min(1, ez / 80); if (o.pro) { const f = sn < 0 ? -1 : 1, we = 15 * Math.min(1, ez / 70), x0 = ex + f * we * 0.45, arc = Array.from({ length: 15 }, (_, i) => { const t = (-90 + i * 180 / 14) * D2R; return [x0 - f * we * Math.cos(t) * (1 - 0.18 * Math.sin(t)), 4 + 15.5 * Math.sin(t)]; });
@@ -2896,11 +2903,12 @@ const rickTurnBody = (g, o, opts = {}) => {
     else { g.save(); g.translate(0, -FT[0]); g.scale(FT[1] * (cs < 0 ? -1 : 1) * (hat === "sidara" ? 1 - 0.0 * Math.abs(sn) : 1), 1); HATS[hat](g, 0, 0, o); g.restore(); }
     if (vis && cs >= -0.1 && (hat === "cap" || hat === "flatcap" || Math.abs(sn) > 0.3)) drawVisor(); }
   if (o.cowlick) for (const [x0, dx, dy] of [[-22, -16, -30], [2, 4, -40], [26, 24, -28]]) { const bx = X(x0, 0), q = [[bx - 11, -92], ...qc([bx - 11, -92], [bx + dx * 0.2 - 8, -100 + dy * 0.7], [bx + X(dx, 0), -98 + dy]), ...qc([bx + X(dx, 0), -98 + dy], [bx + dx * 0.4 + 10, -100 + dy * 0.4], [bx + 11, -92])]; P(g, q); fillLine(g, o.cowlick, 6.5, FC); }
+  if (SPK) spikes(SPK.filter((k) => k.z >= 8));
   if (o.loop) { const lx = X(4, 6), tl = 0.16 + 0.1 * sn, q = []; for (let i = 0; i <= 40; i++) { const a = i / 40 * 2 * Math.PI, ex = 25 * Math.cos(a), ey = 37 * Math.sin(a); q.push([lx + 8 + ex * Math.cos(tl) - ey * Math.sin(tl), -148 + ex * Math.sin(tl) + ey * Math.cos(tl)]); }
     P(g, [[lx - 20, -92], ...qc([lx - 20, -92], [lx - 10, -104], [lx - 5, -122]), [lx + 11, -118], ...qc([lx + 11, -118], [lx + 12, -104], [lx + 26, -92])]); fillLine(g, o.loop, 6, FC); g.lineJoin = "round"; g.lineCap = "round"; for (const [w, c] of [[25, FC], [14, o.loop]]) { g.beginPath(); q.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.closePath(); g.lineWidth = w; g.strokeStyle = c; g.stroke(); } g.globalAlpha = 0.5; line(g, q.slice(22, 29), 4.5, "#ffffff"); g.globalAlpha = 1; }
   if (hk && hk !== "bald" && hs !== "parted") shine();
   if (o.laurel) HATS.laurel(g, 0, 0, o); if (propL === "pipe" || propR === "pipe") PROPS.pipe(g, X(30, 60), 30); g.restore(); }
-  g.restore();
+  g.restore(); }
   front.filter(atFace).forEach(drawArm);
 };
 export const rickTurn = (g, o, opts = {}) => { const q = opts.squash || 0; g.save(); if (q) g.scale(1 + q, 1 - q); if (opts.lean) g.rotate(opts.lean * D2R * Math.sin((opts.view || 0) * D2R)); rickTurnBody(g, o, opts); g.restore(); };
@@ -3516,9 +3524,10 @@ Object.assign(CASTX, {
 });
 
 // ---------- زيرو: البطل الثابت لسلسلة «بهالمدينة» (لا يتغيّر شكله بين الفيديوهات) ----------
-const zeroMark = (g, x, y) => { ell(g, x, y, 37, 41, "#fff8ea", 5.5); g.save(); g.lineWidth = 12.5; g.strokeStyle = FC; g.beginPath(); g.ellipse(x, y, 14.5, 21.5, 0, 0, 7); g.stroke(); g.restore(); };
-const zeroCloth = (g, b, o, back) => { const c = o.top ?? "#ff7a1a", d = mulc(c, 0.72); g.fillStyle = c; g.fillRect(b.x0 - 20, b.y0 - 20, b.w + 40, b.h + 40); g.fillStyle = o.pants ?? "#27406b"; g.fillRect(b.x0 - 20, b.y1 - 42, b.w + 40, 80); line(g, [[b.x0 - 20, b.y1 - 42], [b.x1 + 20, b.y1 - 42]], 5, FC); line(g, [[b.x0 - 20, b.y1 - 51], [b.x1 + 20, b.y1 - 51]], 7, d); if (!back) line(g, [[b.cx, b.y1 - 38], [b.cx, b.y1 + 8]], 4, FC); line(g, qc([b.cx - 34, b.y0 - 4], [b.cx, b.y0 + (back ? 10 : 24)], [b.cx + 34, b.y0 - 4]), 13, d); zeroMark(g, b.cx, b.y0 + 77); };
+const zeroCloth = (g, b, o, back) => { const c = o.top ?? "#17171d", lt = "#3a3a46"; g.fillStyle = c; g.fillRect(b.x0 - 20, b.y0 - 20, b.w + 40, b.h + 40); g.fillStyle = o.pants ?? "#4679b8"; g.fillRect(b.x0 - 20, b.y1 - 40, b.w + 40, 80); line(g, [[b.x0 - 20, b.y1 - 40], [b.x1 + 20, b.y1 - 40]], 5, FC); if (!back) line(g, [[b.cx, b.y1 - 36], [b.cx, b.y1 + 8]], 4, FC);
+  line(g, qc([b.cx - 34, b.y0 - 4], [b.cx, b.y0 + (back ? 10 : 24)], [b.cx + 34, b.y0 - 4]), 9, lt); for (const s of [-1, 1]) line(g, qc([b.cx + s * 50, b.y0 + 104], [b.cx + s * 44, b.y0 + 116], [b.cx + s * 34, b.y0 + 122]), 3.5, lt);
+  g.save(); g.direction = "rtl"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillStyle = "#ffffff"; g.font = '800 46px C8, Cairo, "Cairo8", sans-serif'; g.fillText("زيرو", b.cx, b.y0 + 72); g.restore(); };
 OUTFIT.zero = (g, b, o) => zeroCloth(g, b, o, false); OUTFIT_BACK.zero = (g, b, o) => zeroCloth(g, b, o, true);
 Object.assign(CASTX, {
-  zero:     { turn: true, kid: true, outfit: "zero", top: "#ff7a1a", pants: "#27406b", backDraw: true, hair: "#1e1714", loop: "#1e1714", shoes: "#f4f1ea" },
+  zero:     { turn: true, kid: true, outfit: "zero", top: "#17171d", pants: "#4679b8", backDraw: true, hair: "#24222c", spikes: true, shoes: "#f4f1ea" },
 });

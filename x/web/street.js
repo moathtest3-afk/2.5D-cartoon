@@ -78,10 +78,10 @@ export async function buildStreet(E) {
   const puffG = mergeGeometries([[0, 0, 0, 1], [.85, -.1, .1, .68], [-.8, -.15, .15, .72], [.3, .65, 0, .66], [-.42, .55, .1, .6], [.1, -.2, .75, .6]].map(([x, y, z, s]) => SG(s, 14, 10).translate(x, y, z)));
   const smoke = pool(12, puffG, col('#f2eef6')), dust = pool(40, puffG, toon({ color: '#f3e3c6', emissive: '#b79f7c', emissiveIntensity: .45 })), bang = pool(14, new THREE.ConeGeometry(.5, 2, 5), col('#ffd23f')), crumbs = pool(8, SG(1, 8, 6), col('#8bcf52'));
   // clouds
-  const clouds = []; { const r = P.rng(4); for (let i = 0; i < 9; i++) { const g = new THREE.Group(); g.position.set(-80 + i * 20 + r() * 8, 46 + r() * 46, -190 - r() * 30); g0.add(g); const m = new THREE.MeshToonMaterial({ gradientMap: grad, color: '#fff', fog: false, emissive: '#cfd6ee', emissiveIntensity: .75 }); for (let j = 0; j < 6; j++) { const b = add(SG(5 + r() * 4), m, (j - 2.5) * 5.5, Math.sin(j / 5 * PI) * 4, 0, g); b.castShadow = b.receiveShadow = false; b.userData.ndSkip = true; b.scale.y = .75; } clouds.push(g); } }
+  const clouds = [], cloudMats = []; { const r = P.rng(4); for (let i = 0; i < 9; i++) { const g = new THREE.Group(); g.position.set(-80 + i * 20 + r() * 8, 46 + r() * 46, -190 - r() * 30); g0.add(g); const m = new THREE.MeshToonMaterial({ gradientMap: grad, color: '#fff', fog: false, emissive: '#cfd6ee', emissiveIntensity: .75 }); cloudMats.push(m); for (let j = 0; j < 6; j++) { const b = add(SG(5 + r() * 4), m, (j - 2.5) * 5.5, Math.sin(j / 5 * PI) * 4, 0, g); b.castShadow = b.receiveShadow = false; b.userData.ndSkip = true; b.scale.y = .75; } clouds.push(g); } }
 
   // ---------- handles + ambient life ----------
-  const H = { burger, crate, toms: TOM, taxi, wheels, farCar, stand, palms, flags, pigeons, smoke, dust, bang, crumbs, s: {} };
+  const H = { burger, crate, toms: TOM, taxi, wheels, farCar, stand, palms, flags, pigeons, smoke, dust, bang, crumbs, cloudMats, s: {} };
   const set = (o, x, y, z, s) => { if (s <= .004) return; o.visible = true; o.position.set(x, y, z); o.scale.setScalar(s); };
   const hsh = (i) => { const x = Math.sin(i * 91.7) * 4375.85; return x - Math.floor(x); };
   let dn = 0; H.set = set; H.rand = hsh;

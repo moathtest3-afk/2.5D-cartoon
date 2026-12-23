@@ -56,7 +56,7 @@ class Part:
         """leaf-shaped locks: each one bends along the flow, dark at the root and bright at the tip"""
         T = np.array([t for f in F for t in ((f[0], f[1], f[2]), (f[0], f[2], f[3]))] if len(F[0]) == 4 else F); A, B, C_ = V[T[:, 0]], V[T[:, 1]], V[T[:, 2]]; ar = np.linalg.norm(np.cross(B-A, C_-A), axis=1); i = R.choice(len(T), n, p=ar/ar.sum()); u, v = R.random(n), R.random(n); k = u+v > 1; u[k], v[k] = 1-u[k], 1-v[k]
         P = A[i]+(B-A)[i]*u[:, None]+(C_-A)[i]*v[:, None]; M = N[T[i, 0]]+(N[T[i, 1]]-N[T[i, 0]])*u[:, None]+(N[T[i, 2]]-N[T[i, 0]])*v[:, None]; M /= np.linalg.norm(M, axis=1, keepdims=True)
-        ok = np.array([R.random() < keep(p, q) for p, q in zip(P, M)]); P, M = P[ok], M[ok]; rings = 6; VV, FF, CC = [], [], []
+        ok = np.array([R.random() < keep(p, q) for p, q in zip(P, M)]); P, M = P[ok], M[ok]; rings = 4; VV, FF, CC = [], [], []
         for p, m in zip(P, M):
             f = np.asarray(flow(p, m), float); f = f-m*(f@m); f = f/(np.linalg.norm(f)+1e-6); sw = np.cross(m, f); cl = .55*nz(p, 3.1, seed); d = m*out*(1+.5*nz(p, 2.2, 5))+f+sw*(cl+R.normal(0, .16)); d /= np.linalg.norm(d); sd = np.cross(d, m); sd /= np.linalg.norm(sd)+1e-6
             l = L(p)*R.uniform(.72, 1.25); ww = w*R.uniform(.75, 1.3)*(.6+.4*l/.22); up = np.cross(sd, d); b0 = len(VV); br = R.uniform(.82, 1.15); r0, t0 = root(p), tip(p)

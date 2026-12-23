@@ -136,6 +136,7 @@ const SETS = buildSets(E);
 if (E.use && E.use.includes('palace')) Object.assign(SETS, await (await import('./palace.js')).buildPalace(E)); // قصر الهان
 if (E.use && E.use.includes('sammaa')) E.sammaa = await (await import('./sammaa.js')).buildSammaa(E); // الوحش السمّاع (بلندر)
 if (E.use && E.use.includes('street')) SETS.street = await (await import('./street.js')).buildStreet(E); // loaded only when a story asks for it
+if (E.use && E.use.includes('bihal')) await (await import('./bihal.js')).buildBihal(E, SETS); // أغراض ومشهد وادي «بهالمدينة» (بلندر)
 if (E.use && E.use.includes('canyon')) Object.assign(SETS, await (await import('./canyon.js')).buildCanyon(E)); // وادي السكة والمحطة
 if (E.use && E.use.some((u) => ['cabin', 'terminal', 'flight'].includes(u))) Object.assign(SETS, await (await import('./air.js')).buildAir(E)); // المطار والطيارة
 if (E.use && E.use.includes('snowtown')) Object.assign(SETS, await (await import('./snowtown.js')).buildSnowtown(E)); // المدينة الثلجية القديمة
@@ -209,7 +210,7 @@ const dofScene = fs(new THREE.ShaderMaterial({ uniforms: dofU, vertexShader: `va
     float c0 = coc(vUv);
     if (cinf < .5 || c0 < .6) { gl_FragColor = linearToOutputTexel(vec4(texture2D(src, vUv).rgb, 1.)); return; }
     vec3 acc = vec3(0.); float wsum = 0.;
-    for (int i=0;i<48;i++){ float fi = float(i); float r = sqrt((fi+.5)/48.); float a = fi*2.39996;
+    for (int i=0;i<16;i++){ float fi = float(i); float r = sqrt((fi+.5)/16.); float a = fi*2.39996;
       vec2 o = vec2(cos(a), sin(a))*r*c0/res; float cs = coc(vUv+o);
       float w = smoothstep(r*c0-1.5, r*c0+.5, cs + .5);
       acc += texture2D(src, vUv+o).rgb*w; wsum += w; }
