@@ -137,6 +137,7 @@ if (E.use && E.use.includes('palace')) Object.assign(SETS, await (await import('
 if (E.use && E.use.includes('nihon')) Object.assign(SETS, await (await import('./nihon.js')).buildNihon(E)); // الشركة اليابانية
 if (E.use && E.use.includes('sammaa')) E.sammaa = await (await import('./sammaa.js')).buildSammaa(E); // الوحش السمّاع (بلندر)
 if (E.use && E.use.includes('street')) SETS.street = await (await import('./street.js')).buildStreet(E); // loaded only when a story asks for it
+if (E.use && E.use.includes('hay')) SETS.street = await (await import('./hay.js')).buildHay(E); // حي بغدادي مرتب بنفس مقاسات الشارع، بلا زحمة
 if (E.use && E.use.includes('bihal')) await (await import('./bihal.js')).buildBihal(E, SETS); // أغراض ومشهد وادي «بهالمدينة» (بلندر)
 if (E.use && E.use.includes('canyon')) Object.assign(SETS, await (await import('./canyon.js')).buildCanyon(E)); // وادي السكة والمحطة
 if (E.use && E.use.some((u) => ['cabin', 'terminal', 'flight'].includes(u))) Object.assign(SETS, await (await import('./air.js')).buildAir(E)); // المطار والطيارة
@@ -175,7 +176,7 @@ const cards = []; const getCard = (i) => cards[i] || (cards[i] = new Card());
 
 // ---------- render targets & post ----------
 const rtColor = new THREE.WebGLRenderTarget(W, H, { samples: 4, type: THREE.HalfFloatType });
-const rtNd = new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter });
+const rtNd = new THREE.WebGLRenderTarget(W, H, { type: STORY.FINE_INK ? THREE.FloatType : THREE.HalfFloatType, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter });
 const rtInk = new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType });
 const fsCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1), fsGeo = new THREE.PlaneGeometry(2, 2);
 const fs = (mat) => { const s = new THREE.Scene(); s.add(new THREE.Mesh(fsGeo, mat)); return s; };
