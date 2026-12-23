@@ -398,3 +398,11 @@ Object.assign(CASTX, {
   court2:  { outfit: "robe", top: "#3f6b52", trim: "#d9a93a", hat: "guan", goatee: "#8a8478", moustache: "#8a8478" },
   rider:   { outfit: "robe", top: "#6a4a32", trim: "#a12a34", hat: "guan", hatCol: "#4a2a1a" },
 });
+
+// ---------- زيرو: البطل الثابت لسلسلة «بهالمدينة» (لا يتغيّر شكله بين الفيديوهات) ----------
+const zeroMark = (g, x, y) => { ell(g, x, y, 37, 41, "#fff8ea", 5.5); g.save(); g.lineWidth = 12.5; g.strokeStyle = FC; g.beginPath(); g.ellipse(x, y, 14.5, 21.5, 0, 0, 7); g.stroke(); g.restore(); };
+const zeroCloth = (g, b, o, back) => { const c = o.top ?? "#ff7a1a", d = mulc(c, 0.72); g.fillStyle = c; g.fillRect(b.x0 - 20, b.y0 - 20, b.w + 40, b.h + 40); g.fillStyle = o.pants ?? "#27406b"; g.fillRect(b.x0 - 20, b.y1 - 42, b.w + 40, 80); line(g, [[b.x0 - 20, b.y1 - 42], [b.x1 + 20, b.y1 - 42]], 5, FC); line(g, [[b.x0 - 20, b.y1 - 51], [b.x1 + 20, b.y1 - 51]], 7, d); if (!back) line(g, [[b.cx, b.y1 - 38], [b.cx, b.y1 + 8]], 4, FC); line(g, qc([b.cx - 34, b.y0 - 4], [b.cx, b.y0 + (back ? 10 : 24)], [b.cx + 34, b.y0 - 4]), 13, d); zeroMark(g, b.cx, b.y0 + 77); };
+OUTFIT.zero = (g, b, o) => zeroCloth(g, b, o, false); OUTFIT_BACK.zero = (g, b, o) => zeroCloth(g, b, o, true);
+Object.assign(CASTX, {
+  zero:     { turn: true, kid: true, outfit: "zero", top: "#ff7a1a", pants: "#27406b", backDraw: true, hair: "#1e1714", loop: "#1e1714", shoes: "#f4f1ea" },
+});

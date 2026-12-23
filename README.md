@@ -398,3 +398,14 @@ ffmpeg -framerate 30 -i fr/f%05d.jpg -c:v libx264 -crf 17 -pix_fmt yuv420p out.m
 
 ### الحجاب واليشماغ
 رسم جديد `drawHeadCloth` بـ`characters/rick_views.js`: قماش واحد مرتب يلتف ويّا الراس. بالجانب الكامل اليشماغ ينزل من ورا بس، وما بيه قطعة قدّام الوجه. الورقة: `docs/headcloth.jpg`.
+
+## سلسلة «بهالمدينة»: زيرو والوحش السمّاع (`bihalmadina/`)
+
+![الشخصيات](docs/zero_people.jpg)
+![المشاهد](docs/bihalmadina.jpg)
+
+- **زيرو (`zero`) هو البطل الثابت بكل فيديوهات السلسلة.** لا تغيّر شكله ولا تسوّي بطل غيره: كذلة على شكل 0 (`loop`)، تيشيرت برتقالي بيه 0 (`outfit: "zero"`). الباقين بأسماء عربية: `hammoudi` `zainab` `bibi` `abuali` `mukhtar`. الورقة: `x/sheets/zero.json`.
+- **قاعدة معاذ: الوحوش والأغراض المهمة دائماً مجسمات 3D من بلندر، مو رسم 2D.** البشر يبقون 2D.
+- **الوحش السمّاع:** `python3 bihalmadina/blender/sammaa.py x/web/models/sammaa.glb` (يحتاج `pip install bpy`، حوالي 40 ثانية). أعمى، أذان خفاش، فرو خصل، 12 قطعة بمفاصلها. بالقصة: `USE: ['street', 'sammaa']` و`E.sammaa.pose({ x, z, h, s, jaw, head, ear, armL, foreL, ... })` داخل `animate(f, SETS, E)`، و`E.sammaa.hide()`. الخيارات مكتوبة بأول `x/web/sammaa.js`.
+- **الرگبة الطويلة:** لأي شخصية `turn: true`: `neck` (الطول)، `neckBend`، `neckWave`. الأطول من 250 يطلع برّا الكارت، فارسم الشخصية مصغّرة وكبّر `s` (المثال بـ`act(..., s, k)` داخل `bihalmadina/web/story.js`).
+- عيوب معروفة: الغيوم تبقى فاتحة بالليل، وحدود الفرو بلا حبر بقصد.

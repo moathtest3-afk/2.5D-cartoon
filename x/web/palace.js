@@ -103,7 +103,8 @@ export async function buildPalace(E) {
     q.direction = 'ltr'; q.font = '900 34px Cairo'; q.fillStyle = 'rgba(60,35,20,.75)'; q.fillText('@muathtest', 730, 1520);
     mt.needsUpdate = true; };
   // small name plaques inside the world
-  sign('\u200e@muathtest', 0.62, 0.16, g, 0.38, 0.12, 0.6, { bg: '#c9963f', fg: '#2a1408', frameCol: '#4a2410', frame: 0.05 });
-  sign('\u200e@muathtest', 0.9, 0.26, gate, -1.55, 0.75, -3.6, { bg: '#d9b56a', fg: '#2a1408', frameCol: '#4a2410' });
+  H.plaque = sign('\u200e@muathtest', 0.62, 0.16, g, 0.38, 0.12, 0.6, { bg: '#c9963f', fg: '#2a1408', frameCol: '#4a2410', frame: 0.05 });
+  const gatePlaque = sign('\u200e@muathtest', 0.9, 0.26, gate, -1.55, 0.75, -3.6, { bg: '#d9b56a', fg: '#2a1408', frameCol: '#4a2410' });
+  gH.plaque = gatePlaque;
   return { map: { g: map, H: { draw: drawMap }, anim: () => {} }, palace: { g, H, anim: () => {} }, gate: { g: gate, H: gH, anim: () => {} }, inside: { g: inside, H: iH, anim: () => {} } };
 }
