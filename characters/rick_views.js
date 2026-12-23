@@ -96,6 +96,10 @@ const rickTurnBody = (g, o, opts = {}) => {
   const front = arms.filter((a) => a.d >= -4).sort((a, c) => a.d - c.d), atFace = (a) => ["chin", "mouth"].includes(pname(a.p)) || a.v[2][1] < bodyTop + 6; front.filter((a) => !atFace(a)).forEach(drawArm);
   // ----- head ----- (opts.headView turns the head on its own: a look over the shoulder)
   const _hth = opts.headView ? normA((view + opts.headView) * D2R) : th;
+  const NK = opts.neck || 0, NB = opts.neckBend || 0; g.save();
+  if (NK > 2) { const y0 = bodyTop + 26, y1 = hcy - NK + 60, xx = (t) => hcx * t + NB * t * t * (3 - 2 * t) + (opts.neckWave || 0) * Math.sin(t * Math.PI * 2), w = 25 - Math.min(5, NK / 160), N = 40, Lp = [], Rp = []; for (let i = 0; i <= N; i++) { const t = i / N, y = y0 + (y1 - y0) * t, ww = w + 7 * Math.pow(1 - t, 6) + 5 * Math.pow(t, 8); Lp.push([xx(t) - ww, y]); Rp.push([xx(t) + ww, y]); }
+    const q = [...Lp, ...Rp.reverse()]; P(g, q); g.fillStyle = HEAD; g.fill(); clip(g, q, () => { for (let i = 0; i < N; i++) { const t = i / N, y = y0 + (y1 - y0) * t; g.fillStyle = "rgba(150,158,184,0.42)"; g.fillRect(xx(t) + w * 0.25, y + (y1 - y0) / N - 1, w * 1.4, Math.abs(y1 - y0) / N + 2); } for (let y = y0 - 34; y > y1 + 30; y -= 46) { const t = (y - y0) / (y1 - y0), x = xx(t); line(g, qc([x - w * 0.62, y - 4], [x, y + 6], [x + w * 0.62, y - 4]), 3.2, "#a9afc2"); } });
+    line(g, Lp, 10 * weight, FC); line(g, Rp, 10 * weight, FC); if (cs > -0.2 && o.outfit === "zero") line(g, qc([-34, bodyTop + 16], [0, bodyTop + 38], [34, bodyTop + 16]), 13, mulc(o.top ?? "#ff7a1a", 0.72)); g.translate(NB, -NK); }
   { const th = _hth, sn = Math.sin(th), cs = Math.cos(th), thF = Math.sign(th) * FACETURN(Math.abs(th) / D2R) * D2R, X = (x, z) => x * cs + z * sn, Z = (x, z) => z * cs - x * sn;
   g.save(); if (headTilt) { g.translate(hcx, hcy + 90); g.rotate(headTilt * D2R); g.translate(-hcx, -(hcy + 90)); } g.translate(hcx, hcy);
   const hs = o.hairStyle, hat = o.hat, hair = o.hair, back = cs < -0.2, hc = hair ?? (hs === "curly" ? "#1e1714" : hs === "long" ? "#6b4226" : "#3a2a22");
@@ -164,8 +168,11 @@ const rickTurnBody = (g, o, opts = {}) => {
     else { g.save(); g.translate(0, -FT[0]); g.scale(FT[1] * (cs < 0 ? -1 : 1) * (hat === "sidara" ? 1 - 0.0 * Math.abs(sn) : 1), 1); HATS[hat](g, 0, 0, o); g.restore(); }
     if (vis && cs >= -0.1 && (hat === "cap" || hat === "flatcap" || Math.abs(sn) > 0.3)) drawVisor(); }
   if (o.cowlick) for (const [x0, dx, dy] of [[-22, -16, -30], [2, 4, -40], [26, 24, -28]]) { const bx = X(x0, 0), q = [[bx - 11, -92], ...qc([bx - 11, -92], [bx + dx * 0.2 - 8, -100 + dy * 0.7], [bx + X(dx, 0), -98 + dy]), ...qc([bx + X(dx, 0), -98 + dy], [bx + dx * 0.4 + 10, -100 + dy * 0.4], [bx + 11, -92])]; P(g, q); fillLine(g, o.cowlick, 6.5, FC); }
+  if (o.loop) { const lx = X(4, 6), tl = 0.16 + 0.1 * sn, q = []; for (let i = 0; i <= 40; i++) { const a = i / 40 * 2 * Math.PI, ex = 25 * Math.cos(a), ey = 37 * Math.sin(a); q.push([lx + 8 + ex * Math.cos(tl) - ey * Math.sin(tl), -148 + ex * Math.sin(tl) + ey * Math.cos(tl)]); }
+    P(g, [[lx - 20, -92], ...qc([lx - 20, -92], [lx - 10, -104], [lx - 5, -122]), [lx + 11, -118], ...qc([lx + 11, -118], [lx + 12, -104], [lx + 26, -92])]); fillLine(g, o.loop, 6, FC); g.lineJoin = "round"; g.lineCap = "round"; for (const [w, c] of [[25, FC], [14, o.loop]]) { g.beginPath(); q.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.closePath(); g.lineWidth = w; g.strokeStyle = c; g.stroke(); } g.globalAlpha = 0.5; line(g, q.slice(22, 29), 4.5, "#ffffff"); g.globalAlpha = 1; }
   if (hk && hk !== "bald" && hs !== "parted") shine();
   if (o.laurel) HATS.laurel(g, 0, 0, o); if (propL === "pipe" || propR === "pipe") PROPS.pipe(g, X(30, 60), 30); g.restore(); }
+  g.restore();
   front.filter(atFace).forEach(drawArm);
 };
 export const rickTurn = (g, o, opts = {}) => { const q = opts.squash || 0; g.save(); if (q) g.scale(1 + q, 1 - q); if (opts.lean) g.rotate(opts.lean * D2R * Math.sin((opts.view || 0) * D2R)); rickTurnBody(g, o, opts); g.restore(); };

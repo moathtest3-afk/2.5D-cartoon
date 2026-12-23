@@ -6,13 +6,13 @@ set -e
 R="$(cd "$(dirname "$0")" && pwd)"
 T="${C25D:-$HOME/c25d}"; W="${C25W:-/home/claude/w}"; S="${C25S:-/home/claude/scripts}"; F="${C25F:-/home/claude/fonts}"
 mkdir -p "$T" "$S" "$F" "$W/photos" "$W/deliver" "$W/frames" "$W/tr" "$W/vo"
-for d in characters engine x fig khor nego rail offer burger views gaps; do mkdir -p "$T/$d"; cp -a "$R/$d/." "$T/$d/"; done
+for d in characters engine x fig khor nego rail offer burger views gaps bihalmadina; do mkdir -p "$T/$d"; cp -a "$R/$d/." "$T/$d/"; done
 cp -a "$R/scripts/." "$S/"
 cp -a "$R/assets/fonts/." "$F/"
 cp -a "$R/assets/photos/." "$W/photos/"
 cp "$R/data/fixes.json" "$W/"
 cp "$R"/data/tr/*.json "$W/tr/"
-for p in khor nego rail offer burger views gaps fig; do bash "$T/x/link.sh" "$p"; done
+for p in khor nego rail offer burger views gaps bihalmadina fig; do bash "$T/x/link.sh" "$p"; done
 cd "$T/x"
 # playwright: النسخة العامة إذا موجودة (تطابق المتصفح المنصّب)، وإلا تنزيل
 if [ ! -e node_modules/playwright ]; then
