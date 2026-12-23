@@ -146,6 +146,7 @@ if (E.use && E.use.includes('amlaq')) SETS.amlaq = await (await import('./amlaq.
 if (E.use && E.use.includes('ship')) Object.assign(SETS, await (await import('./ship.js')).buildShip(E)); // سفينة وبحر متحرك
 if (E.use && E.use.includes('ground')) Object.assign(SETS, await (await import('./ground.js')).buildGround(E));
 if (E.use && E.use.includes('robo')) Object.assign(SETS, await (await import('./robo.js')).buildRobo(E));
+if (E.use && E.use.includes('food')) Object.assign(SETS, await (await import('./food.js')).buildFood(E));
 if (E.use && E.use.includes('house')) Object.assign(SETS, await (await import('./house.js')).buildHouse(E));
 if (E.use && E.use.includes('town')) Object.assign(SETS, await (await import('./town.js')).buildTown(E));
 for (const k in SETS) world.add(SETS[k].g);

@@ -452,3 +452,13 @@ ffmpeg -framerate 30 -i fr/f%05d.jpg -c:v libx264 -crf 17 -pix_fmt yuv420p out.m
 
 - الموديلات: `python3 blender/props/robo.py x/web/models/robo.glb`. لقطة الروبوت يحترق مخه: `blender/props/blow.py`.
 - درس: قطعة GLB بيها دوران أصلي لازم تنحط داخل مجموعة قبل ما تدوّرها (التروس والبرغي).
+
+## شارع الأكل الممنوع وشمشوم (`food.js`)
+
+![food](docs/food.jpg)
+
+`USE: ['food']` يرجّع `street5` (عمارات شبابيكها مسدودة بالخشب، محل فلافل، سيارة وتكسي، سفرة طويلة `H.cloth` و`H.dishes`، كراسي `H.seats`، ريحة تمشي `H.wisps`) و`cellar` (سرداب بقبب وصينية أكل). المخلوق: `H.beast.set({ x, y, z, s, ry, lid, look, mouth, sniff, ns, sad, ear, l, r, wag, sq, lean })`؛ `s` 0.3 بگد البزونة و2 فوك.
+
+- الموديلات: `python3 blender/props/sham.py x/web/models/sham.glb`. لقطة يكبر أعلى من العمارة ويفتح حلگه: `blender/props/sham_giant.py` (`OUT=مجلد/`).
+- الحدود الحبرية تغمّق الفرو لما يكون المخلوق صغير وبعيد، فقرّب الكاميرا.
+- الگعدة: `pose: 'sit'` بارتفاع 0.02 والكرسي وراه شوية.
