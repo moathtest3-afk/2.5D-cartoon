@@ -565,3 +565,8 @@ ffmpeg -framerate 30 -i fr/f%05d.jpg -c:v libx264 -crf 17 -pix_fmt yuv420p out.m
 - الأغراض: `C25D=$PWD python3 qaa/blender/qaa.py x/web/models/qaa.glb`.
 - الشمس بلوك برو: `az≈236` تضوي اللي وجهه لـ `-z`، و`az≈45` تضوي اللي وجهه لـ `+z`.
 - `bash x/zmids.sh <مشروع> out.jpg .6`: لقطة من كل مشهد بقصص zkit.
+
+## مدينة الألوان ووحش الغيمة (`color.js`)
+- `USE: ['hay','color']` و`CFG.pro`. القصة تنادي `E.C.reset()` أول `animate`.
+- `E.C.mon({x,y,z,s,mouth,look,lid,brow,wide,shake,eat,noTail,t})` وحش غيمة ببلندر، `stream` تيار لون بين نقطتين، `fire` `water` `bolt` نار وماي وبرق، `rainbow(k,مكان,قطر)`، `grill` منقلة كباب، `phones` موبايلات تدور، `orb` كرة سودا تنفتح لألوان.
+- بـzkit: `A(..., { gray: 0..1, tint })` يرمّد شخصية وحدها، والعالم كله بـ`sat` داخل `lightFor`. وكل لافتة `X.sign` تبقى داخل الكادر لحالها (`free: true` يلغيها).
