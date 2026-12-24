@@ -42,5 +42,5 @@ if DO=='mix':
     M.done(V)
 if DO=='enc':
     F=f'/home/claude/{NAMES[key]}.mp4'
-    subprocess.run(['ffmpeg','-v','error','-y','-framerate','24','-start_number','0','-i',f'/root/cube/{P}/fr{K}/f%05d.jpg','-i','mix.wav','-vf','scale=1080:1920:flags=lanczos,unsharp=5:5:0.45,ass=cap.ass:fontsdir=/root/c25d/saqi/web/fonts','-c:v','libx264','-preset','medium','-crf','20','-maxrate','8M','-bufsize','16M','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-movflags','+faststart','-t',str(END),F],check=True)
+    subprocess.run(['ffmpeg','-v','error','-y','-framerate','24','-start_number','0','-i',f'/root/cube/{P}/fr{K}/f%05d.jpg','-i','mix.wav','-vf','scale=1080:1920:flags=lanczos,unsharp=5:5:0.45,ass=cap.ass:fontsdir=/root/c25d/saqi/web/fonts','-c:v','libx264','-preset','medium','-crf','20','-maxrate','8M','-bufsize','16M','-pix_fmt','yuv420p','-af','alimiter=limit=0.8:level=disabled','-c:a','aac','-b:a','192k','-movflags','+faststart','-t',str(END),F],check=True)
     print(subprocess.run(f'ffprobe -v error -show_entries format=duration,size -of csv=p=0 "{F}"; ffmpeg -v info -i "{F}" -vn -af ebur128=peak=true -f null - 2>&1 | grep -E "^ +(I|Peak):"; ffmpeg -v error -y -i "{F}" -vf "fps=60/{END},scale=190:338,tile=12x5" -frames:v 1 sheet.jpg',shell=True,capture_output=True,text=True).stdout,F)
