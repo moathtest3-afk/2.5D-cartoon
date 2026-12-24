@@ -163,7 +163,7 @@ if (E.use && E.use.includes('treeroad')) Object.assign(SETS, await (await import
 if (E.use && E.use.includes('amlaq')) SETS.amlaq = await (await import('./amlaq.js')).buildAmlaq(E); // قرية العملاق النايم
 if (E.use && E.use.includes('ship')) Object.assign(SETS, await (await import('./ship.js')).buildShip(E)); // سفينة وبحر متحرك
 if (E.use && E.use.includes('color')) E.C = await (await import('./color.js')).buildColor(E); // مدينة الألوان ووحش الغيمة
-for (const n of ['qaa']) if (E.use && E.use.includes(n)) Object.assign(SETS, await (await import('./' + n + '.js')).build(E, SETS)); // البحر اللي ينسحب
+for (const n of ['qaa', 'door']) if (E.use && E.use.includes(n)) Object.assign(SETS, await (await import('./' + n + '.js')).build(E, SETS)); // البحر اللي ينسحب
 if (E.use && E.use.includes('ground')) Object.assign(SETS, await (await import('./ground.js')).buildGround(E));
 if (E.use && E.use.includes('robo')) Object.assign(SETS, await (await import('./robo.js')).buildRobo(E));
 if (E.use && E.use.includes('food')) Object.assign(SETS, await (await import('./food.js')).buildFood(E));

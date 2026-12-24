@@ -570,3 +570,11 @@ ffmpeg -framerate 30 -i fr/f%05d.jpg -c:v libx264 -crf 17 -pix_fmt yuv420p out.m
 - `USE: ['hay','color']` و`CFG.pro`. القصة تنادي `E.C.reset()` أول `animate`.
 - `E.C.mon({x,y,z,s,mouth,look,lid,brow,wide,shake,eat,noTail,t})` وحش غيمة ببلندر، `stream` تيار لون بين نقطتين، `fire` `water` `bolt` نار وماي وبرق، `rainbow(k,مكان,قطر)`، `grill` منقلة كباب، `phones` موبايلات تدور، `orb` كرة سودا تنفتح لألوان.
 - بـzkit: `A(..., { gray: 0..1, tint })` يرمّد شخصية وحدها، والعالم كله بـ`sat` داخل `lightFor`. وكل لافتة `X.sign` تبقى داخل الكادر لحالها (`free: true` يلغيها).
+
+## باب البيت والبستان بالليل (`door.js`)
+- `USE: ['door']` وكل لقطة `set: 'door'`، و`CFG.pro`. القصة تنادي `SETS.door.reset()` أول `animate`.
+- جوّه z>0 (مدخل دافي)، برّا z<0 (شارع وبستان نخيل)، ودائرة شغل عند x=60. الكاميرا برّا لازم z أقل من -0.4 حتى ما تدخل بالباب.
+- `H.open(0..1)` `H.lock(زاوية)` `H.shake(t, قوة)` `H.clock(ساعة, دقيقة)` `H.warm(k)` `H.phone(موقع, دوران, حجم, اسم)` `H.slice` `H.melon`.
+- `H.beast({ x, z, ry, walk, arm, fore, head, mask })` مخلوق البستان بمفاصله (وجهه +z). `mask`: 0 قناع كامل، ويكبر حتى يتكسر ويوگع، و`null` بلا قناع.
+- `H.peep(camAt(f), 1)` منظر العين السحرية. `bigSmile(g, عرض, تشقق, ميلان)` ابتسامة فوگ وجه أي كارت: `A(who, p, h, o, { over: (g) => bigSmile(g, 1), ok: 'مفتاح' })`، بلا squash حتى ما تنزاح.
+- المجسمات: `python3 door/blender/door.py` يطلع `door.py.glb`، انقله لـ`x/web/models/door.glb`.
