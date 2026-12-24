@@ -578,3 +578,35 @@ ffmpeg -framerate 30 -i fr/f%05d.jpg -c:v libx264 -crf 17 -pix_fmt yuv420p out.m
 - `H.beast({ x, z, ry, walk, arm, fore, head, mask })` مخلوق البستان بمفاصله (وجهه +z). `mask`: 0 قناع كامل، ويكبر حتى يتكسر ويوگع، و`null` بلا قناع.
 - `H.peep(camAt(f), 1)` منظر العين السحرية. `bigSmile(g, عرض, تشقق, ميلان)` ابتسامة فوگ وجه أي كارت: `A(who, p, h, o, { over: (g) => bigSmile(g, 1), ok: 'مفتاح' })`، بلا squash حتى ما تنزاح.
 - المجسمات: `python3 door/blender/door.py` يطلع `door.py.glb`، انقله لـ`x/web/models/door.glb`.
+
+## عدّة block3d (`block3d/`): عوالم بلندر مخبوزة + شخصيات 2D أو 3D
+
+الگاع والبيوت تنبني ببلندر (`blender/setkit.py`) وتنخبز إضاءتها بـCycles مرة وحدة، وبعدها المتصفح يرندر ~0.7 ثانية/فريم (720×1280، ويتكبّر بالتركيب).
+
+| المشهد | شنو بيه | الأمزجة المخبوزة |
+|---|---|---|
+| `hara` | محلّة بغدادية: زقاق بشناشيل، مخبز، حايط طويل، سياج وحديقة (x=0) · مدرسة بأعمدة وبوابة (x=90) · مكب وغرفة من برّه (x=-90) · غرفة كتب من جوه (x=180) · غرفة ولد (x=-180) | day, night |
+| `balda` | مدينة حوالين دائرة كونكريت، شارع بيوت، بساتين وحفرة (x=-90)، غرفة كهرباء (x=140) | lit, blk, day |
+| `saha` | ساحة مدوّرة ملونة بتمثال ودكاكين | day, dusk, night |
+| `street` / `home` / `klass` / `mine` | شارع بيوت، بيت من جوه، صف، منجم ونفق | حسب `web/models/<اسم>.json` |
+
+**مجسمات بلندر** (`blender/props.py`، تنسحب بـ`part('اسم',{ألوان})`): العملاق `gi_*`، وحش الحلگ `mo_*`، مخلوق الورق `wr_*` (كلهم على هيكل `Tall` بـ`web/tall.js`)، سيارة زبالة `zbala`، سيارة، هليكوبتر، كشاف، رافعة، سرير...
+
+```bash
+cd block3d
+STORY=$PWD/demo node render.mjs demo shots /tmp/shots     # صورة من نص كل لقطة
+STORY=$PWD/demo bash rend.sh demo /tmp/frames 2           # رندر كامل، يكمّل من وين وگف
+EMS=0 SPP=10 python3 blender/hara.py                      # إعادة خبز مشهد (pip install bpy pyoidn)
+```
+
+- القصة ملف `اسم.js` + `اسم.json` (كلمات الصوت بأوقاتها، يطلعهن `tools/asr.py` ثم `tools/prep.py`). اللقطة: `[رقم الكلمة, {set, mood, sr, fl, cam:[[موقع,هدف,عدسة],[...]]}, c=>{...}]`. المثال `demo/demo.js`، والأدوات `web/kit.js`.
+- شخصيات 2D: `{card:1, who:'layth5'}` من `x/web/cast.js`. بعد أي شخصية جديدة شغّل `python3 x/build_toon.py`.
+- الطاقم الجديد: `layth5 maryam5 um5 majhul5 samun5 rana5 anas5 hallaq5 samir7 jasim7 ummi7 mukht7 haris7 mudhia7 nas5a-c nas7a-f` وطاقم `karrar3… ahl3a-h` و`salma4 ab4 nas4a-f`.
+
+دروس:
+- three ينسخ `map` و`alphaTest` من المادة الأصلية لمادة الظل، فظل الكارت چان مربع. لازم ينحطن على المادة نفسها (`card.js`).
+- لا تخبز ويا رندرين سوا: الذاكرة 8 گيگا تنملي.
+- لقطات قريبة: الراس المرسوم عرضه ~0.55م، و`cu(S)` يوسّع العدسة لحاله.
+- لا تخلي أمبيانس هوا/مطر/صراصر طول الفيديو: يطلع «وشوشة» من تسكت باقي المؤثرات. نظّف أي تسجيل قبل ما تستخدمه.
+
+عيوب معروفة: حدود المشاهد البعيدة بسيطة، وشخصيات الخلفية بلا حبر على المجسمات.

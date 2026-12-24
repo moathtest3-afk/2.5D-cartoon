@@ -520,3 +520,119 @@ Object.assign(CASTX, {
   haris4:  { turn: true, outfit: "haras", top: "#2f5a7a", pants: "#4a5264", hat: "hadeed", hatCol: "#9a8a74", hair: "#2a201c", beard: "#2a201c", shoes: "#3a261c" },
   mudeers: { turn: true, outfit: "robe", top: "#5a2348", trim: "#e8b84a", hat: "beret", hair: "#3a2a22", moustache: "#3a2a22", mst: "handlebar", goatee: "#3a2a22", shoes: "#17131a" },
 });
+
+// ---------- قصص الترند بعالم block3d: أغراض وشخصيات مدينة الچيس ----------
+PROPS.chis = (g, x, y) => { P(g, [[x - 34, y - 46], [x + 34, y - 46], [x + 36, y + 40], [x - 36, y + 40]]); fillLine(g, "#d2ab74", 4, FC); line(g, [[x - 34, y - 28], [x + 34, y - 28]], 3, "#8a6636"); line(g, [[x, y - 28], [x, y + 38]], 2.4, "#a9824e"); };
+PROPS.juga = (g, x, y) => { P(g, [[x - 26, y - 30], [x + 26, y - 30], [x + 34, y + 10], [x + 30, y + 58], [x - 30, y + 58], [x - 34, y + 10]]); fillLine(g, "#bfe6f2", 4, FC); P(g, [[x - 32, y + 8], [x + 32, y + 8], [x + 29, y + 55], [x - 29, y + 55]]); fillLine(g, "#5fb4dc", 0); ell(g, x, y - 38, 14, 8, "#c8503a", 3); };
+PROPS.shovel = (g, x, y) => { line(g, [[x, y - 130], [x, y + 120]], 13, FC); line(g, [[x, y - 130], [x, y + 120]], 7, "#b07a44"); line(g, [[x - 20, y - 130], [x + 20, y - 130]], 14, FC); line(g, [[x - 20, y - 130], [x + 20, y - 130]], 8, "#b07a44"); P(g, [[x - 32, y + 112], [x + 32, y + 112], [x + 28, y + 170], [x, y + 192], [x - 28, y + 170]]); fillLine(g, "#aab4c0", 5, FC); };
+PROPS.bucket = (g, x, y) => { line(g, qc([x - 34, y + 34], [x, y - 24], [x + 34, y + 34]), 5, FC); P(g, [[x - 38, y + 30], [x + 38, y + 30], [x + 28, y + 92], [x - 28, y + 92]]); fillLine(g, "#9aa6b4", 5, FC); ell(g, x, y + 30, 36, 9, "#f6f2e6", 4); };
+PROPS.brush = (g, x, y) => { line(g, [[x, y - 60], [x, y + 20]], 13, FC); line(g, [[x, y - 60], [x, y + 20]], 7, "#b07a44"); P(g, [[x - 24, y - 96], [x + 24, y - 96], [x + 20, y - 58], [x - 20, y - 58]]); fillLine(g, "#f6f2e6", 4.5, FC); };
+PROPS.wallet = (g, x, y) => { P(g, [[x - 34, y - 22], [x + 34, y - 22], [x + 34, y + 22], [x - 34, y + 22]]); fillLine(g, "#8a4f2a", 4.5, FC); line(g, [[x - 30, y - 4], [x + 30, y - 4]], 2.6, "#5a3018"); ell(g, x + 20, y + 2, 5, 5, "#f0c23a", 2); };
+PROPS.blanket = (g, x, y) => { P(g, sup(x, y + 10, 52, 42, 2.4, 2.4)); fillLine(g, "#7ab0d8", 5, FC); line(g, qc([x - 34, y - 8], [x, y + 14], [x + 34, y - 6]), 3, "#4f86ae"); };
+Object.assign(CASTX, {
+  sayf2:   { turn: true, kid: true, outfit: "hoodie", top: "#3f9a62", pants: "#46506a", hat: "curly", hairStyle: "curly", hair: "#2a1c16", browCol: "#2a1c16", shoes: "#f0e8d8" },
+  umsayf2: { turn: true, outfit: "coat", top: "#4a78b8", hairStyle: "bun", hair: "#2c1a12", browCol: "#2c1a12", pants: "#3a3f58", shoes: "#c8503a" },
+  jidda2:  { turn: true, gown: 150, outfit: "abaya", backDraw: true, hat: "veil", hatCol: "#d8c8a0", hairStyle: "ghutraBack", dress: "#6a5a9a", glasses: "round", shoes: "#4a3428" },
+  farran2: { turn: true, outfit: "apron", top: "#b8543a", hairStyle: "bald", hair: "#5a3a22", moustache: "#5a3a22", mst: "walrus", pants: "#5a4a40", shoes: "#3a2a20" },
+  baqqal2: { turn: true, outfit: "vest", top: "#3a7a52", hairStyle: "parted", hair: "#2a1a12", glasses: "round", pants: "#3a4250", shoes: "#2a2420" },
+  jara2:   { turn: true, gown: 60, outfit: "dress", top: "#d8b04a", hairStyle: "bun", hair: "#7a4a24", browCol: "#7a4a24", shoes: "#8a4a30" },
+  jara3:   { turn: true, gown: 150, outfit: "abaya", dress: "#c8a0e0", backDraw: true, hat: "veil", hatCol: "#7a5ab0", hairStyle: "ghutraBack", shoes: "#3a2a3a" },
+  walad2a: { turn: true, kid: true, outfit: "tee", top: "#e88a2a", hairStyle: "curly", hat: "curly", hair: "#1c1412", pants: "#3a6a86", shoes: "#2c2c34" },
+  bint2a:  { turn: true, kid: true, gown: 34, outfit: "frock", top: "#4a9ab0", print: "#fff", backDraw: true, hairStyle: "pigtails", hair: "#b8622a", browCol: "#8a4418", shoes: "#fff" },
+  bint2b:  { turn: true, kid: true, gown: 34, outfit: "frock", top: "#e07a9a", print: "#fff", backDraw: true, hairStyle: "bun", hair: "#8a5a30", browCol: "#8a5a30", shoes: "#c8503a" },
+  walad2b: { turn: true, kid: true, outfit: "hoodie", top: "#d8a03a", hair: "#1c1412", pants: "#3a4a6a", shoes: "#eee" },
+  rajul2a: { turn: true, outfit: "tee", top: "#b8543a", hair: "#8a5a30", moustache: "#8a5a30", pants: "#3a3f4c", shoes: "#3a2a20" },
+  rajul2b: { turn: true, outfit: "hoodie", top: "#4a8a9a", hat: "curly", hairStyle: "curly", hair: "#1c1412", pants: "#5a5040", shoes: "#3a2a20" },
+  rajul2c: { turn: true, outfit: "vest", top: "#d8b04a", hat: "cap", hatCol: "#3a5a8a", moustache: "#2a1a12", pants: "#3a3f4c", shoes: "#3a2a20" },
+  raees2:  { turn: true, outfit: "suit", top: "#38304a", shirt: "#f8f5ee", tie: "#c8283a", hairStyle: "bald", hair: "#e4dcd4", shoes: "#16121c" },
+  jad2:    { turn: true, outfit: "coat", top: "#7a5a3a", hat: "curly", hairStyle: "curly", hair: "#2a1c16", moustache: "#2a1c16", pants: "#46506a", shoes: "#4a3428" },
+  timthal2:{ turn: true, outfit: "coat", top: "#9aa2a2", hat: "curly", hairStyle: "curly", hair: "#8a9292", browCol: "#6a7272", pants: "#8e9696", shoes: "#7e8686" },
+});
+
+// ---------- قصة المدينة اللي تمشي وهي نايمة ----------
+// بجامة مقلّمة بياقة وأزرار وجيب
+OUTFIT.bijama = (g, b, o) => { const c = o.top ?? "#f4efe2"; g.fillStyle = c; g.fillRect(b.x0 - 20, b.y0 - 20, b.w + 40, b.h + 40); for (let x = b.cx - 105; x <= b.cx + 105; x += 21) { g.fillStyle = o.stripe ?? "#3f7fc0"; g.fillRect(x - 3.5, b.y0 - 20, 7, b.h + 40); } g.fillStyle = o.pants ?? "#33527e"; g.fillRect(b.x0 - 20, b.y1 - 30, b.w + 40, 60); line(g, [[b.x0 - 20, b.y1 - 30], [b.x1 + 20, b.y1 - 30]], 4, FC); line(g, [[b.cx, b.y0 + 30], [b.cx, b.y1 - 30]], 3, FC); for (let y = b.y0 + 50; y < b.y1 - 36; y += 28) ell(g, b.cx + 7, y, 4.5, 4.5, "#fff", 2.5); for (const s of [-1, 1]) { P(g, [[b.cx, b.y0 + 32], [b.cx + s * 40, b.y0 + 34], [b.cx + s * 46, b.y0 + 4], [b.cx, b.y0 + 4]]); fillLine(g, "#ffffff", 3, FC); } };
+OUTFIT_BACK.bijama = (g, b, o) => { const c = o.top ?? "#f4efe2"; g.fillStyle = c; g.fillRect(b.x0 - 20, b.y0 - 20, b.w + 40, b.h + 40); for (let x = b.cx - 105; x <= b.cx + 105; x += 21) { g.fillStyle = o.stripe ?? "#3f7fc0"; g.fillRect(x - 3.5, b.y0 - 20, 7, b.h + 40); } g.fillStyle = o.pants ?? "#33527e"; g.fillRect(b.x0 - 20, b.y1 - 30, b.w + 40, 60); line(g, [[b.x0 - 20, b.y1 - 30], [b.x1 + 20, b.y1 - 30]], 4, FC); };
+PROPS.asir = (g, x, y) => { P(g, [[x - 24, y - 34], [x + 24, y - 34], [x + 19, y + 34], [x - 19, y + 34]]); fillLine(g, "#ffa32e", 4.5, FC); P(g, [[x - 22, y - 30], [x + 22, y - 30], [x + 21, y - 18], [x - 21, y - 18]]); fillLine(g, "#ffe6bd", 0); line(g, [[x + 4, y - 20], [x + 20, y - 62]], 6, "#e84a5a"); };
+PROPS.maay = (g, x, y) => { P(g, [[x - 24, y - 34], [x + 24, y - 34], [x + 19, y + 34], [x - 19, y + 34]]); fillLine(g, "#d6f0fa", 4.5, FC); P(g, [[x - 21, y - 16], [x + 21, y - 16], [x + 18, y + 31], [x - 18, y + 31]]); fillLine(g, "#5cb6e4", 0); line(g, [[x - 11, y - 10], [x - 9, y + 22]], 4, "rgba(255,255,255,.8)"); };
+PROPS.kharita = (g, x, y) => { P(g, [[x - 58, y - 40], [x + 58, y - 40], [x + 58, y + 40], [x - 58, y + 40]]); fillLine(g, "#fdf3d8", 4.5, FC); line(g, qc([x - 44, y + 24], [x - 10, y - 30], [x + 34, y - 8]), 5, "#d8483a"); line(g, [[x + 26, y - 18], [x + 44, y + 2]], 6, "#d8483a"); line(g, [[x + 44, y - 18], [x + 26, y + 2]], 6, "#d8483a"); P(g, [[x - 50, y + 32], [x - 36, y + 8], [x - 20, y + 32]]); fillLine(g, "#8a7a6a", 3, FC); };
+PROPS.sura = (g, x, y) => { P(g, [[x - 34, y - 44], [x + 34, y - 44], [x + 34, y + 44], [x - 34, y + 44]]); fillLine(g, "#ffffff", 4.5, FC); P(g, [[x - 26, y - 36], [x + 26, y - 36], [x + 26, y + 26], [x - 26, y + 26]]); fillLine(g, "#8fb8cc", 0); ell(g, x, y - 2, 15, 15, "#fff", 3); line(g, qc([x - 13, y + 8], [x, y + 1], [x + 13, y + 8]), 6, "#8a8078"); ell(g, x - 5, y - 4, 2, 3, FC, 0); ell(g, x + 5, y - 4, 2, 3, FC, 0); P(g, [[x - 14, y - 12], [x + 14, y - 12], [x + 9, y - 26], [x - 9, y - 26]]); fillLine(g, "#2c2c34", 0); P(g, sup(x, y + 22, 18, 9, 2, 2)); fillLine(g, "#e8dcc0", 0); };
+Object.assign(CASTX, {
+  karrar3: { turn: true, kid: true, outfit: "bijama", backDraw: true, stripe: "#3f7fc0", pants: "#33527e", hat: "beanie", hatCol: "#e0483a", hair: "#20160f", browCol: "#20160f", shoes: "#d8c8b0" },
+  zaynab3: { turn: true, outfit: "hoodie", top: "#7a4fa8", pants: "#3c3658", backDraw: true, hairStyle: "pigtails", hair: "#3a2014", browCol: "#3a2014", shoes: "#e8dcc8", glove: "#ffc23c" },
+  najm3:   { turn: true, gown: 60, outfit: "dish", top: "#a8cfc0", backDraw: true, hat: "kufi", hatCol: "#f4efe2", hair: "#efebe2", browCol: "#d8d2c6", beard: "#efebe2", moustache: "#efebe2", shoes: "#8a5a3a" },
+  gharib3: { turn: true, gown: 60, outfit: "dish", top: "#a8cfc0", backDraw: true, hat: "kufi", hatCol: "#f4efe2", hair: "#1c1614", browCol: "#1c1614", moustache: "#1c1614", mst: "handlebar", glasses: "round", shoes: "#8a5a3a" },
+  hazim3:  { turn: true, outfit: "vest", top: "#e8622a", hat: "hardhat", hatCol: "#f2f2ee", hair: "#2a1a12", moustache: "#2a1a12", mst: "walrus", browCol: "#2a1a12", pants: "#2c3444", shoes: "#241c18" },
+  hars3a:  { turn: true, outfit: "vest", top: "#2f5f9a", hat: "hardhat", hatCol: "#f0b42e", hair: "#2a1a12", pants: "#2c3444", shoes: "#241c18" },
+  hars3b:  { turn: true, outfit: "vest", top: "#2f5f9a", hat: "hardhat", hatCol: "#f0b42e", hair: "#8a5a30", beard: "#8a5a30", pants: "#2c3444", shoes: "#241c18" },
+  ummi3:   { turn: true, gown: 80, outfit: "dress", top: "#3aa08a", backDraw: true, hairStyle: "bun", hair: "#5a3018", browCol: "#5a3018", shoes: "#e8c8a8" },
+  mukht3:  { turn: true, outfit: "suit", top: "#e4d2a8", shirt: "#ffffff", tie: "#2f7f5a", hat: "faisaliya", hair: "#8a8078", moustache: "#8a8078", mst: "handlebar", browCol: "#8a8078", pants: "#d8c498", shoes: "#5a3a24" },
+  ahl3a:   { turn: true, outfit: "bijama", backDraw: true, stripe: "#c8503a", pants: "#8a3a30", hair: "#6a4224", moustache: "#6a4224", shoes: "#d8c0a0" },
+  ahl3b:   { turn: true, gown: 80, outfit: "frock", top: "#f0a0b8", print: "#fff", backDraw: true, hairStyle: "bun", hair: "#1c1412", shoes: "#fff" },
+  ahl3c:   { turn: true, outfit: "tee", top: "#f2ead8", pants: "#6a86b0", hairStyle: "bald", hair: "#8a7a6a", moustache: "#8a7a6a", shoes: "#6a4a34" },
+  ahl3d:   { turn: true, kid: true, outfit: "bijama", backDraw: true, stripe: "#4aa860", pants: "#2f6a40", hat: "curly", hairStyle: "curly", hair: "#8a4a1e", shoes: "#eee" },
+  ahl3e:   { turn: true, kid: true, gown: 40, outfit: "frock", top: "#ffd25a", print: "#e8803a", backDraw: true, hairStyle: "pigtails", hair: "#241812", shoes: "#c8503a" },
+  ahl3f:   { turn: true, gown: 150, outfit: "abaya", dress: "#8ac0d8", backDraw: true, hat: "veil", hatCol: "#e8e0f0", hairStyle: "ghutraBack", shoes: "#4a3a34" },
+  ahl3g:   { turn: true, outfit: "tee", top: "#5a7a4a", pants: "#c8b48a", hair: "#1c1412", beard: "#1c1412", shoes: "#3a2a20" },
+  ahl3h:   { turn: true, outfit: "bijama", backDraw: true, stripe: "#8a6ac0", pants: "#4a3a78", hairStyle: "curly", hat: "curly", hair: "#e0a848", browCol: "#a87a28", shoes: "#d8c8b8" },
+});
+
+// ---------- قصة العملاق اللي يبچي ----------
+Object.assign(CASTX, {
+  salma4:  { turn: true, kid: true, gown: 34, outfit: "overalls", top: "#ffd25a", pants: "#3f7fa8", backDraw: true, hairStyle: "bun", hair: "#5a2f18", browCol: "#5a2f18", shoes: "#d8483a" },
+  ab4:     { turn: true, outfit: "overalls", top: "#e8e0cc", pants: "#4a5a78", hat: "flatcap", hatCol: "#6a4a34", hair: "#3a2418", moustache: "#3a2418", mst: "walrus", browCol: "#3a2418", shoes: "#3a2a20" },
+  hajiya4: { turn: true, gown: 150, outfit: "abaya", dress: "#c8485a", backDraw: true, hat: "veil", hatCol: "#f0e6d4", hairStyle: "ghutraBack", glasses: "round", shoes: "#4a3428" },
+  jar4:    { turn: true, outfit: "tee", top: "#4a9a8a", hairStyle: "bald", hair: "#6a4a34", beard: "#6a4a34", moustache: "#6a4a34", pants: "#8a6a4a", shoes: "#3a2a20" },
+  nas4a:   { turn: true, outfit: "coat", top: "#8a5ab0", hairStyle: "curly", hat: "curly", hair: "#2a1a14", pants: "#3a3448", shoes: "#2a2020" },
+  nas4b:   { turn: true, gown: 70, outfit: "dress", top: "#e8783a", backDraw: true, hairStyle: "bun", hair: "#c89a4a", browCol: "#9a7030", shoes: "#8a3a2a" },
+  nas4c:   { turn: true, outfit: "suit", top: "#5a6a7a", shirt: "#fff", tie: "#e8b83a", hairStyle: "parted", hair: "#1c1412", glasses: "round", shoes: "#1a1614" },
+  nas4d:   { turn: true, kid: true, outfit: "tee", top: "#d8483a", hair: "#a8622a", hat: "cap", hatCol: "#3a6ab0", pants: "#3a4a6a", shoes: "#fff" },
+  nas4e:   { turn: true, kid: true, gown: 40, outfit: "frock", top: "#7ac0a0", print: "#fff", backDraw: true, hairStyle: "pigtails", hair: "#1c1412", shoes: "#c8503a" },
+  nas4f:   { turn: true, outfit: "vest", top: "#3a7ab0", hat: "hardhat", hatCol: "#f0e8d8", hair: "#2a1a12", moustache: "#2a1a12", pants: "#4a4238", shoes: "#2a2018" },
+  tayar4:  { turn: true, outfit: "pilot", hat: "pilot", hair: "#3a2a20", moustache: "#3a2a20", shoes: "#1a1614" },
+});
+
+// ---------- طاقم المحلّة البغدادية ----------
+Object.assign(CASTX, {
+  layth5:  { turn: true, kid: true, outfit: "hoodie", top: "#f0b43c", pants: "#3a4668", hairStyle: "spiky", hair: "#6b3318", browCol: "#6b3318", shoes: "#d8483a" },
+  maryam5: { turn: true, gown: 60, outfit: "coat", top: "#2f8f86", backDraw: true, hairStyle: "curly", hat: "curly", hair: "#6b3318", browCol: "#6b3318", pants: "#2c3a52", shoes: "#4a2c1c" },
+  um5:     { turn: true, gown: 95, outfit: "dress", top: "#a8506a", backDraw: true, hairStyle: "bun", hair: "#4a2614", browCol: "#4a2614", shoes: "#5a3428" },
+  um5c:    { turn: true, gown: 120, outfit: "coat", top: "#565a72", backDraw: true, hairStyle: "bun", hair: "#4a2614", browCol: "#4a2614", pants: "#565a72", shoes: "#2a2430" },
+  majhul5: { turn: true, gown: 120, outfit: "coat", top: "#565a72", backDraw: true, hairStyle: "bun", hair: "#2c2838", hat: "flatcap", hatCol: "#2c2838", pants: "#565a72", shoes: "#2a2430" },
+  samun5:  { turn: true, outfit: "tabbakh", hairStyle: "bald", hair: "#2a1a12", moustache: "#2a1a12", mst: "walrus", browCol: "#2a1a12", pants: "#8a7a68", shoes: "#3a2a20" },
+  mualima5:{ turn: true, gown: 80, outfit: "dress", top: "#4a6ab0", backDraw: true, hairStyle: "bun", hair: "#1c1412", glasses: "round", shoes: "#2a2430" },
+  rana5:   { turn: true, kid: true, gown: 44, outfit: "frock", top: "#b07ad8", print: "#fff", backDraw: true, hairStyle: "pigtails", hair: "#c8843a", browCol: "#9a6028", shoes: "#f0e8e0" },
+  anas5:   { turn: true, kid: true, outfit: "tee", top: "#4a9ad0", pants: "#4a3a30", hat: "cap", hatCol: "#d8483a", hair: "#1c1412", shoes: "#f0f0f0" },
+  hallaq5: { turn: true, outfit: "tailored", top: "#c8443a", hairStyle: "parted", hair: "#1c1412", moustache: "#1c1412", mst: "handlebar", pants: "#2a2c38", shoes: "#1a1614" },
+  walad5:  { turn: true, kid: true, outfit: "tee", top: "#5aa85a", pants: "#6a5a48", hairStyle: "curly", hat: "curly", hair: "#1c1412", shoes: "#c8503a" },
+  bint5a:  { turn: true, kid: true, gown: 40, outfit: "frock", top: "#e86a7a", print: "#ffe", backDraw: true, hairStyle: "pigtails", hair: "#2a1a14", shoes: "#fff" },
+  bint5b:  { turn: true, kid: true, gown: 40, outfit: "frock", top: "#5ab0b8", print: "#ffe", backDraw: true, hairStyle: "bun", hair: "#8a4a24", shoes: "#fff" },
+  nas5a:   { turn: true, gown: 150, outfit: "abaya", dress: "#6a4a9a", backDraw: true, hat: "veil", hatCol: "#2a2634", hairStyle: "ghutraBack", shoes: "#2a2430" },
+  nas5b:   { turn: true, outfit: "dish", hat: "ghutra", hairStyle: "ghutraBack", hair: "#1c1412", moustache: "#1c1412", shoes: "#5a3a24" },
+  nas5c:   { turn: true, outfit: "tee", top: "#8a5a3a", hairStyle: "bald", hair: "#6a6a6a", moustache: "#6a6a6a", pants: "#3a4250", shoes: "#2a2420" },
+});
+// ---------- طاقم المحلّة ٢: مدرسة، سايق، مذيعة، حارس ----------
+Object.assign(CASTX, {
+  samir7:  { turn: true, kid: true, outfit: "suit", top: "#2f4f8f", shirt: "#ffffff", tie: "#e8b83a", hairStyle: "parted", hair: "#2a1810", browCol: "#2a1810", pants: "#4a5060", shoes: "#2a1a14" },
+  samir7b: { turn: true, kid: true, outfit: "hivis", top: "#e8883a", hairStyle: "parted", hair: "#2a1810", browCol: "#2a1810", pants: "#4a5060", shoes: "#2a1a14" },
+  jasim7:  { turn: true, outfit: "overalls", top: "#e8d8b8", pants: "#3f7a5a", hat: "flatcap", hatCol: "#2f5a44", hair: "#c8c4bc", moustache: "#c8c4bc", beard: "#c8c4bc", browCol: "#a8a49c", shoes: "#3a2a20" },
+  jasim7m: { turn: true, outfit: "suit", top: "#4a3a5a", shirt: "#fff", tie: "#c8443a", hairStyle: "parted", hair: "#5a5650", moustache: "#5a5650", glasses: "round", browCol: "#5a5650", pants: "#3a2e48", shoes: "#1a1614" },
+  ummi7:   { turn: true, gown: 80, outfit: "dress", top: "#d8605a", backDraw: true, hairStyle: "bun", hair: "#2a1810", browCol: "#2a1810", shoes: "#8a3a2a" },
+  mukht7:  { turn: true, outfit: "suit", top: "#7a2f3f", shirt: "#fff", tie: "#e8c050", hairStyle: "bald", hair: "#3a2a22", moustache: "#3a2a22", mst: "handlebar", browCol: "#3a2a22", pants: "#5a2430", shoes: "#1a1614" },
+  mudir7:  { turn: true, outfit: "suit", top: "#5a6a4a", shirt: "#fff", tie: "#2a4a6a", hairStyle: "parted", hair: "#8a8a8a", glasses: "round", browCol: "#6a6a6a", pants: "#4a563e", shoes: "#1a1614" },
+  haris7:  { turn: true, outfit: "shurta", hat: "cap", hatCol: "#2a3a5a", hair: "#1c1412", moustache: "#1c1412", mst: "walrus", pants: "#2a3a5a", shoes: "#1a1614" },
+  mudhia7: { turn: true, gown: 50, outfit: "coat", top: "#e05a8a", backDraw: true, hairStyle: "curly", hat: "curly", hair: "#e8b050", browCol: "#a87a28", pants: "#3a2a4a", shoes: "#c8305a" },
+  ibnw7:   { turn: true, kid: true, outfit: "suit", top: "#8a7ab0", shirt: "#fff", tie: "#3a2a4a", hairStyle: "spiky", hair: "#e0b060", pants: "#6a5a90", shoes: "#1a1614" },
+  arm7:    { turn: true, gown: 150, outfit: "abaya", dress: "#4a7a8a", backDraw: true, hat: "veil", hatCol: "#d8d0c0", hairStyle: "ghutraBack", shoes: "#4a3a34" },
+  sadiq7a: { turn: true, kid: true, outfit: "suit", top: "#2f4f8f", shirt: "#ffffff", tie: "#e8b83a", hat: "curly", hairStyle: "curly", hair: "#8a4a24", pants: "#4a5060", shoes: "#2a1a14" },
+  sadiq7b: { turn: true, kid: true, gown: 40, outfit: "frock", top: "#2f4f8f", print: "#e8b83a", backDraw: true, hairStyle: "bun", hair: "#1c1412", shoes: "#2a1a14" },
+  nas7a:   { turn: true, outfit: "tee", top: "#e8a03a", pants: "#3a4a6a", hairStyle: "spiky", hair: "#1c1412", glasses: "round", shoes: "#fff" },
+  nas7b:   { turn: true, gown: 70, outfit: "dress", top: "#4ab0a0", backDraw: true, hairStyle: "bun", hair: "#6a3420", browCol: "#6a3420", shoes: "#2a4a4a" },
+  nas7c:   { turn: true, outfit: "coat", top: "#5a7ab8", hairStyle: "bald", hair: "#3a2a22", beard: "#3a2a22", moustache: "#3a2a22", pants: "#3a3448", shoes: "#2a2020" },
+  nas7d:   { turn: true, kid: true, gown: 40, outfit: "frock", top: "#f08a5a", print: "#fff", backDraw: true, hairStyle: "pigtails", hair: "#c8843a", shoes: "#fff" },
+  nas7e:   { turn: true, kid: true, outfit: "tee", top: "#6ab04a", pants: "#4a3a30", hairStyle: "curly", hat: "curly", hair: "#2a1810", shoes: "#d8483a" },
+  nas7f:   { turn: true, gown: 60, outfit: "coat", top: "#a87ac8", backDraw: true, hairStyle: "bun", hair: "#7a3a1c", pants: "#3a3448", shoes: "#4a2a40" },
+});
+
+// هاتف رافعه لفوگ، وقنينة/ملصق نجوم
+PROPS.mic = (g, x, y) => { line(g, [[x, y - 6], [x + 4, y + 34]], 13, FC); line(g, [[x, y - 6], [x + 4, y + 32]], 7, "#3a3448"); ell(g, x - 1, y - 20, 17, 19, FC, 0); ell(g, x - 1, y - 20, 12, 14, "#c8ccd4", 0); };

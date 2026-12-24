@@ -36,3 +36,5 @@ cinematic/scenes/*/stills/
 cinematic/scenes/*/frames/
 !cinematic/scenes/*/demo.mp4
 *.blend
+!/block3d/web/lib/
+!/block3d/web/fonts/
