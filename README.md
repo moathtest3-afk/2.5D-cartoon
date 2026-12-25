@@ -612,6 +612,14 @@ EMS=0 SPP=10 python3 blender/hara.py                      # إعادة خبز م
 
 عيوب معروفة: حدود المشاهد البعيدة بسيطة، وشخصيات الخلفية بلا حبر على المجسمات.
 
+### جديد block3d: الهور والبنك
+- **`hor`** (`blender/hor.py`): بيت طين بالهور (x=0)، ساحة نخل وحقل (x=100)، غرفة طين من جوه (x=200)، ممر بيت حديث (x=300)، عتبة بيت حديث (x=400). أمزجة: `night`, `dusk`, `day`.
+- **`web/kit_hor.js`**: عشب ونخل يتحركون بالهوا، `sf` المخلوق (جسم جذع نخلة، 8م)، `Hand`/`under` إيد بأصابع تتحرك، `lz` چلب (`stand run walk lie chew sit`)، عظام وهيكل وچيس. تجربة: `STORY=demo node render.mjs hor_demo shots out/`.
+- **`bank`** (`blender/bank.py`) قاعة بنك بغدادية (x=0) ومدخل (x=60)، وأغراضها `bankp.glb` (بزونة `dc_*`، مجهر، كاميرا سينما، كتاب، سلة، استكان، عداد).
+- المحرك: غيوم بالسما: `cloud:[لون, قوة]` بالمزاج.
+- شخصيات جديدة بـ`x/web/cast.js`: `hassan8 jiddo8 ibin8 abu8 jidab8 kabir8` و`sit9 khabir9 khabir9b jadid9 muw9a muw9b`. للگعدة استعمل النسخة اللي بآخرها `s`.
+- عيوب معروفة: الخَبز ياكل ذاكرة، فاخبز كل مزاج لوحده: `ONLY=night EMS=0 SPP=12 python3 blender/hor.py`.
+
 ## علبة أقلام التلوين والورقة العملاقة (`crayon.js`)
 - `USE: ['crayon']` وكل لقطة `set: 'crayon'`، و`CFG.pro`. القصة تنادي `SETS.crayon.reset()` أول `animate`. ميز طفل، علبة كارتون z≈-7..-3، والورقة x -8..8 وz 1..20.
 - `H.cr([{ id, col, x, y, z, h, len, lean, flip, L, R, walk, name, lab }])` أقلام شمع 3D (`len` يقصّر، `flip` مقلوب يرسم براسه). الوجه كارت 2D بـ`A.head(who, face(it, A.cp), h, ...)`.

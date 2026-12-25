@@ -636,3 +636,24 @@ Object.assign(CASTX, {
 
 // هاتف رافعه لفوگ، وقنينة/ملصق نجوم
 PROPS.mic = (g, x, y) => { line(g, [[x, y - 6], [x + 4, y + 34]], 13, FC); line(g, [[x, y - 6], [x + 4, y + 32]], 7, "#3a3448"); ell(g, x - 1, y - 20, 17, 19, FC, 0); ell(g, x - 1, y - 20, 12, 14, "#c8ccd4", 0); };
+
+// ---------- قصة أبو الصفير (الهور) ----------
+Object.assign(CASTX, {
+  hassan8:  { turn: true, kid: true, gown: 44, outfit: "dish", top: "#8fb8c8", backDraw: true, hairStyle: "spiky", hair: "#1e1410", browCol: "#1e1410", shoes: "#8a5a3a" },
+  jiddo8:   { turn: true, gown: 130, outfit: "dish", top: "#efe8d6", backDraw: true, hat: "ghutra", hatCol: "#f6f1e4", hairStyle: "ghutraBack", hair: "#e8e4da", browCol: "#cfcabf", beard: "#efebe2", moustache: "#efebe2", shoes: "#6a4630" },
+  ibin8:    { turn: true, gown: 110, outfit: "dish", top: "#b8733a", backDraw: true, hairStyle: "parted", hair: "#17100e", browCol: "#17100e", moustache: "#17100e", shoes: "#4a2c1c" },
+  abu8:     { turn: true, gown: 130, outfit: "dish", top: "#8a7a62", backDraw: true, hat: "ghutra", hatCol: "#e8dcc4", hairStyle: "ghutraBack", hair: "#3a2a22", moustache: "#3a2a22", mst: "walrus", shoes: "#4a2c1c" },
+  jidab8:   { turn: true, gown: 130, outfit: "dish", top: "#5a6a5a", backDraw: true, hat: "ghutra", hatCol: "#c8bfae", hairStyle: "ghutraBack", hair: "#8a8478", beard: "#8a8478", moustache: "#8a8478", browCol: "#6a645a", shoes: "#3a2418" },
+  kabir8:   { turn: true, outfit: "hoodie", top: "#b8503a", pants: "#34466a", hairStyle: "spiky", hair: "#1e1410", browCol: "#1e1410", beard: "#1e1410", moustache: "#1e1410", shoes: "#f0ece4" },
+});
+// نسخ الگعدة (الدشداشة تنثني بالرجلين)
+for (const [k, c] of [["hassan8", "#8fb8c8"], ["jiddo8", "#efe8d6"], ["ibin8", "#b8733a"]]) CASTX[k + "s"] = { ...CASTX[k], gown: 0, pants: c };
+// ---------- شخصيات البنك ----------
+Object.assign(CASTX, {
+  sit9:    { turn: true, gown: 60, outfit: "coat", top: "#8a2f3f", backDraw: true, hat: "veil", hatCol: "#4a9ab8", hairStyle: "ghutraBack", pants: "#3a2430", shoes: "#2a1a20" },
+  khabir9: { turn: true, outfit: "suit", top: "#34507a", shirt: "#ffffff", tie: "#c8443a", hairStyle: "parted", hair: "#1c1614", moustache: "#1c1614", mst: "handlebar", glasses: "round", browCol: "#1c1614", pants: "#2c4268", shoes: "#1a1614" },
+  khabir9b:{ turn: true, outfit: "tailored", top: "#f0ead8", hairStyle: "parted", hair: "#1c1614", moustache: "#1c1614", mst: "handlebar", glasses: "round", browCol: "#1c1614", pants: "#2c4268", shoes: "#1a1614" },
+  jadid9:  { turn: true, outfit: "suit", top: "#4f7a4a", shirt: "#fff6e0", tie: "#e8a83a", hairStyle: "curly", hat: "curly", hair: "#8a4a22", glasses: "round", browCol: "#8a4a22", goatee: "#8a4a22", pants: "#3f6240", shoes: "#2a1a14" },
+  muw9a:   { turn: true, outfit: "suit", top: "#2f6a5a", shirt: "#ffffff", tie: "#1c2a3a", hairStyle: "bald", hair: "#5a5048", glasses: "round", pants: "#2c3444", shoes: "#1a1614" },
+  muw9b:   { turn: true, outfit: "suit", top: "#6a5a3a", shirt: "#ffffff", tie: "#2f6a5a", hair: "#2a1a12", moustache: "#2a1a12", pants: "#4a4030", shoes: "#1a1614" },
+});
