@@ -304,7 +304,16 @@ const swapForNd = (on) => {
 };
 window.bitsIn = (f) => { window._bits = false; window._sceneOnly = true; window.renderFrame(f); window._sceneOnly = false; return window._bits ? 1 : 0; };
 window.signIn = (f) => { window._sceneOnly = window._atAll = true; window.renderFrame(f); window._sceneOnly = window._atAll = false; scene.updateMatrixWorld(true); const v = new THREE.Vector3(); let r = 0; scene.traverseVisible((o) => { if (!ATS.includes(o) && !o.mixAt) return; v.setFromMatrixPosition(o.matrixWorld).project(camera); if (v.z < 1 && Math.abs(v.x) < 1.9 && Math.abs(v.y) < 1.35) r = o.mixAt ? 2 : Math.max(r, 1); }); return r; };
+// طبقة وحش مرندرة ببلندر: CFG.mon = { dir, off } صورة شفافة لكل فريم بنفس الكاميرا، على لوح بعمق الوحش. المجسم القديم يبقى للظل بس
+const LAY = { f: -1, dead: new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false }), m: null, miss: new Set() };
+window.prep = async (f) => { const c = STORY.CFG && STORY.CFG.mon; if (!c) return; LAY.f = -1; if (LAY.m) LAY.m.visible = false; if (!c.has.some(([a, b]) => f >= a && f <= b)) return; const im = new Image(); im.src = `${c.dir}/f${String(f).padStart(5, '0')}.png`; try { await im.decode(); } catch { return; }
+  if (!LAY.m) { const t = LAY.t = new THREE.Texture(im); t.colorSpace = THREE.SRGBColorSpace; t.generateMipmaps = false; t.minFilter = THREE.LinearFilter; LAY.m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false, alphaTest: .01 })); LAY.m.frustumCulled = false; LAY.m.renderOrder = c.order || 0; if (c.fade) LAY.m.material.onBeforeCompile = (h) => { h.vertexShader = h.vertexShader.replace('void main() {', 'varying float wY; void main() { wY = (modelMatrix * vec4(position, 1.)).y;'); h.fragmentShader = h.fragmentShader.replace('void main() {', 'varying float wY; void main() {').replace('#include <alphatest_fragment>', `diffuseColor.a *= smoothstep(0., ${c.fade.toFixed(2)}, wY);\n#include <alphatest_fragment>`); }; LAY.m.userData.nd = new THREE.ShaderMaterial({ uniforms: { t: { value: t } }, vertexShader: `varying float vD; varying vec2 u; void main(){ u=uv; vec4 mv=modelViewMatrix*vec4(position,1.); vD=-mv.z; gl_Position=projectionMatrix*mv; }`, fragmentShader: `uniform sampler2D t; varying float vD; varying vec2 u; void main(){ if(texture2D(t,u).a<.5) discard; gl_FragColor=vec4(0.,0.,0.,vD); }` }); scene.add(LAY.m); }
+  LAY.t.dispose(); LAY.t.image = im; LAY.t.needsUpdate = true; LAY.f = f; };
+const layer = (f) => { if (!LAY.m) return; LAY.m.visible = false; if (LAY.f !== f || !window._mon) return; const G = window._monG; const keep = new Set(); if (window._monKeep) window._monKeep.traverse((o) => keep.add(o)); LAY.old = []; G.traverse((o) => { if ((o.isMesh || o.isSprite) && !keep.has(o)) { LAY.old.push([o, o.material, o.userData.nd, o.userData.ndSkip]); o.material = LAY.dead; o.userData.nd = LAY.dead; o.userData.ndSkip = true; } });
+  G.updateWorldMatrix(true, false); const p = new THREE.Vector3().setFromMatrixPosition(G.matrixWorld), d0 = new THREE.Vector3(); camera.getWorldDirection(d0); const o = window._mon, d = Math.max(.3, p.sub(camera.position).dot(d0) - (STORY.CFG.mon.off || 0) * (o.s || 1)), h = 2 * d * Math.tan(camera.fov * Math.PI / 360); LAY.m.visible = true; LAY.m.position.copy(camera.position).addScaledVector(d0, d); LAY.m.quaternion.copy(camera.quaternion); LAY.m.scale.set(h * camera.aspect, h, 1); };
+window.monIn = (f) => { window._mon = null; window._sceneOnly = true; window.renderFrame(f); window._sceneOnly = false; if (!window._mon) return null; camera.updateMatrixWorld(); return { o: window._mon, m: Array.from(camera.matrixWorld.elements), fov: camera.fov, a: STORY.shotAt(f).a }; };
 window.renderFrame = (f) => {
+  window._mon = null; for (const [o, m, nd, sk] of LAY.old || []) { o.material = m; o.userData.nd = nd; o.userData.ndSkip = sk; } LAY.old = null;
   const S = STORY.shotAt(f), L = STORY.lightFor(S, f), C = STORY.camAt(f);
   LNOW = L; applyLight(L, f);
   for (const k in SETS) SETS[k].g.visible = k === S.set;
@@ -318,6 +327,7 @@ window.renderFrame = (f) => {
   if (STORY.AT && !window._atAll) { const on = STORY.AT.some(([a, b]) => f / 24 >= a - 1e-6 && f / 24 < b - 1e-6); for (const o of ATS) { o.userData.atV = o.visible; if (!on) o.visible = false; } }
   { const Cs = PRO ? STORY.camAt((S.a + S.b) >> 1) : C; placeSun(L, new THREE.Vector3(...(Cs.shadowAt || Cs.look))); } // برو: الظل ثابت طول اللقطة حتى ما يرجف
   drawActors(STORY.actorsAt(f, T), camera);
+  layer(f);
   if (SETS[S.set].face) SETS[S.set].face(camera); // halos turn to the camera
   sky.position.copy(camera.position);
   if (window._sceneOnly) return true;

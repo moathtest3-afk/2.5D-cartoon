@@ -16,6 +16,7 @@ if (process.env.SIGNS) { const R = []; for (const f of frames) R.push([f, await 
 const t0 = Date.now(); let n = 0;
 const CARDS = !!process.env.CARDS; // CARDS=1: طبقة الشخصيات وحدها PNG شفاف
 for (const f of frames) { const fn = path.join(outdir, `f${String(f).padStart(5, '0')}.${CARDS ? 'png' : 'jpg'}`); if (fs.existsSync(fn)) continue;
+  await pg.evaluate((f) => window.prep && window.prep(f), f);
   const d = await pg.evaluate(([f, k]) => { if (k) { window.renderCards(f); return document.getElementById('c').toDataURL('image/png'); } window.renderFrame(f); return document.getElementById('c').toDataURL('image/jpeg', 0.95); }, [f, CARDS]);
   fs.writeFileSync(fn + '.tmp', Buffer.from(d.split(',')[1], 'base64')); fs.renameSync(fn + '.tmp', fn); n++; }
 console.log(`done ${n} frames, ${((Date.now() - t0) / Math.max(1, n) / 1000).toFixed(2)} s/frame`);

@@ -38,3 +38,4 @@ cinematic/scenes/*/frames/
 *.blend
 !/block3d/web/lib/
 !/block3d/web/fonts/
+/*/web/mon/
