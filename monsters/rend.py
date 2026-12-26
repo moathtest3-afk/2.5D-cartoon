@@ -8,7 +8,7 @@ for f in sorted(DAT):
     else: G.append([f,f])
 if __name__=='__main__':
     reset(); q=None; cm=cam_new(); W=arg('W',720); s=base(W,arg('spp',4)); lit=None
-    if P0=='color': import storm as M; q=M.Storm(arg('n',.75))
+    if P0=='color': import storm as M; q=M.Storm(arg('n',1.0))
     else: import root as M; q=M.Root(arg('n',.8))
     if arg('F',''): todo=[(int(x),next(g for g in G if g[0]<=int(x)<=g[1])) for x in arg('F','').split(',')]
     else: todo=[(f,g) for g in G for f in sorted(set(range(g[0],g[1]+1,1 if g[0] in FULL else 2))|{g[1]})]
