@@ -652,3 +652,18 @@ EMS=0 SPP=10 python3 blender/hara.py                      # إعادة خبز م
 - مهم: السريع هو طريقة الرندر بس. شكل كل وحش يجي من قصته، ولا تنسخ شكل وحش الأهوار ولا تحط شعر على الوجوه.
 - وحش جديد: كلاس بدالة `set(o)` ترجع نقاط الصندوق المحيط، والمشهد بالمحرّك يحط `window._mon = o` و`window._monG = المجموعة`.
 - العيوب: ظل الوحش على الأرض من المجسم القديم، والـ`rx` ما مطبّق بوحش الغيمة.
+
+### جديد block3d: أبو الصفير سينمائي (Cycles) فوك مشهد three.js
+الوحش يترندر ببلندر بتفاصيل عالية (كرب نخل، شعر، قبعة خوص، عيون تضوي)، ويتركب بمشهد three.js بنفس الكاميرا والحركة، ويّا عمق لكل بكسل (العشب والشخصيات تجي گدامه صح) وظله باقي. الملفات بـ`block3d/blender/safir/example/`:
+- `safir.py` الوحش واللقطة القريبة، و`safir_finish.py` سماها وضبابها وتوهجها. `safir_rig.py` نفس الوحش قطعة قطعة على حركة `sf` و`Hand` و`feet`. `rife_shots.py` يكمّل الصور الوسطية، و`safir_mix.py` يركّب.
+```bash
+pip install bpy opencv-python-headless scikit-image onnxruntime OpenImageIO scipy; export MON=~/mon; mkdir -p $MON
+cd block3d; node render.mjs <قصة> track $MON/track.json            # الكاميرا ومكان كل قطعة
+python3 -c "import json,os;p=os.environ['MON'];T=json.load(open(p+'/track.json'))['f'];json.dump([int(f) for f in T if T[f]['parts']],open(p+'/list.json','w'))"
+W=1080 node render.mjs <قصة> bg $MON/list.json $MON/bg              # المشهد بلا الوحش + العمق
+cd blender/safir/example; python3 phget.py tex 2k palm_tree_bark palm_bark bark_willow hessian_230; python3 phget.py hdri 1k moonlit_golf
+mkdir -p tex; python3 safir_rig.py shots=2,7 W=640 spp=5            # step=1 للإيد السريعة (كل الصور)
+python3 rife_shots.py; python3 safir_mix.py                         # الناتج $MON/fr
+```
+- أي وحش ثاني بنفس الطريقة: بدّل `make()` بـ`safir_rig.py`، والباقي يبقى. القطع تنعرف من اسمها (`sf_`).
+- عيوب معروفة: `rife_shots.py` يبدي من ثاني لقطة. الوحش الكامل ياخذ حوالي 2 گيگا ذاكرة، فلا تشغّل اثنين سوا على 8 گيگا. RIFE يشگ الأصابع إذا الحركة سريعة، استعمل `step=1`. الخامات من Poly Haven (CC0) وتنزل وقت الحاجة.
